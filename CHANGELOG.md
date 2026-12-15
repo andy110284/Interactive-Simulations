@@ -1,8 +1,11 @@
 # Changelog
 
-## Repository foundation — 2026-12-14
-- Established category directory structure, shared resource directories, documentation and library homepage.
-- Preserved existing Economics simulation and development compatibility test.
-- Recorded official Economics simulation as pending release testing.
+## Curriculum migration
 
-Future entries should identify simulation ID, version, date, changes and verification status.
+- Added 16 official MDE unit directories and competency records.
+- Renamed first simulation ID to NCCTC-SIM-U03-001; retained legacy redirect.
+- Updated homepage, registry and integration guidance. Release testing pending.
+
+## Initial infrastructure
+
+- Established subject folders and compatibility test.

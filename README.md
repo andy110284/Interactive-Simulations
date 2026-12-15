@@ -1,35 +1,26 @@
 # NCCTC Interactive Business Simulation Library
 
-Noxubee County Career & Technical Center • Innovation and Multimedia Business Laboratory
+Noxubee County Career & Technical Center — Innovation and Multimedia Business Laboratory.
 
-Reusable interactive instructional simulations for business, marketing, finance and workplace learning.
+[Library website](https://andy110284.github.io/Interactive-Simulations/) | [Registry](docs/SIMULATION-REGISTRY.md) | [Standards](docs/DEVELOPMENT-STANDARDS.md)
 
-[Open the library website](https://andy110284.github.io/Interactive-Simulations/)
+## 2025 MDE curriculum
 
-## Repository organization
+- [Unit 1: Orientation, Safety, and Leadership](01-Orientation-Safety-Leadership/README.md)
+- [Unit 2: Communication and Ethics](02-Communication-Ethics/README.md)
+- [Unit 3: Introduction to Economics](03-Introduction-to-Economics/README.md)
+- [Unit 4: Personal Finance: Decision-Making, Income, and Money Management](04-Personal-Finance-Income-Money/README.md)
+- [Unit 5: Personal Finance: Credit and Risk Management](05-Personal-Finance-Credit-Risk/README.md)
+- [Unit 6: Microeconomics](06-Microeconomics/README.md)
+- [Unit 7: Foundations of Marketing](07-Foundations-of-Marketing/README.md)
+- [Unit 8: Review of Workplace Safety and Security](08-Workplace-Safety-Security/README.md)
+- [Unit 9: Macroeconomics](09-Macroeconomics/README.md)
+- [Unit 10: Applied Human Resource Management](10-Applied-Human-Resource-Management/README.md)
+- [Unit 11: Strategic and Operations Management](11-Strategic-Operations-Management/README.md)
+- [Unit 12: Entrepreneurship](12-Entrepreneurship/README.md)
+- [Unit 13: Personal Finance—Purchasing and Financial Institutions](13-Personal-Finance-Purchasing-Institutions/README.md)
+- [Unit 14: Financial Accounting](14-Financial-Accounting/README.md)
+- [Unit 15: Managerial Accounting](15-Managerial-Accounting/README.md)
+- [Unit 16: Career Readiness and Employment Opportunities](16-Career-Readiness-Employment/README.md)
 
-- [ECON — Economics](ECON/): Scarcity, economic systems, GDP, trade and resource allocation.
-- [MICRO — Microeconomics](MICRO/): Markets, pricing, competition and inventory.
-- [FIN — Personal Finance](FIN/): Income, budgeting, savings and investments.
-- [RISK — Credit and Risk](RISK/): Credit decisions, insurance and consumer protection.
-- [MKT — Marketing](MKT/): Marketing mix, customers, branding and planning.
-- [ENT — Entrepreneurship](ENT/): Business ownership and startup planning.
-- [MGT — Business Management](MGT/): Leadership, operations and resource management.
-- [COMM — Business Communication](COMM/): Professional communication and customer service.
-- [ETH — Business Ethics](ETH/): Ethical decisions and social responsibility.
-- [IT — Information Technology](IT/): Security, privacy and technology decisions.
-- [SAFE — Workplace Safety](SAFE/): Hazard recognition and safe workplace decisions.
-- [MEDIA — Multimedia Production](MEDIA/): Podcasting, video and advertising production.
-- [WBL — Workplace Readiness](WBL/): Employability and professional skills.
-
-## Documentation
-
-- [Development standards](docs/DEVELOPMENT-STANDARDS.md)
-- [Simulation registry](docs/SIMULATION-REGISTRY.md)
-- [Testing procedures](docs/TESTING-PROCEDURES.md)
-- [Canvas integration](docs/CANVAS-INTEGRATION.md)
-- [Changelog](CHANGELOG.md)
-
-Official simulations require release testing. This public repository must not contain student records, submissions, credentials or confidential information. No license for third-party reuse is asserted by this starter package.
-
-LEARN • APPLY • ACHIEVE
+Public instructional code only. Never upload student information.
