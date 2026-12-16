@@ -1,0 +1,529 @@
+/* ==================================================
+   NCCTC MASTER INTERACTIVE LESSON STYLESHEET
+   Business, Marketing & Finance
+   Version: 1.0.0
+   ================================================== */
+
+/* 01. Institutional Branding */
+
+:root {
+    --navy: #040F26;
+    --gold: #BE902F;
+    --royal-blue: #2457A7;
+    --light-blue: #EAF0F6;
+    --light-gold: #F8F5ED;
+    --platinum: #D5DBE2;
+    --white: #FFFFFF;
+    --background: #F2F4F6;
+    --text: #222222;
+    --success: #287A45;
+    --error: #B42318;
+    --radius: 8px;
+}
+
+/* 02. Global Layout */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 16px;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.lesson-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+/* 03. Institutional Header */
+
+.lesson-header {
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 30px 20px;
+    border-bottom: 5px solid var(--gold);
+}
+
+.school-name {
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.course-name {
+    font-size: 22px;
+    margin: 12px 0;
+}
+
+.lesson-title {
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.lesson-identifier {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.lesson-duration {
+    font-size: 14px;
+}
+
+.gold-divider {
+    border: 0;
+    border-top: 2px solid var(--gold);
+    margin: 20px auto;
+    width: 85%;
+}
+
+/* 04. Main Lesson Content */
+
+.lesson-content {
+    padding: 25px;
+}
+
+h2 {
+    color: var(--navy);
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 8px;
+}
+
+h3, h4 {
+    color: var(--navy);
+}
+
+/* 05. Instructional Panels */
+
+.essential-question,
+.learning-objectives,
+.instructor-checkpoint {
+    background: var(--light-gold);
+    border-left: 5px solid var(--gold);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+.instructions,
+.learning-note,
+.guided-example {
+    background: var(--light-blue);
+    border-left: 5px solid var(--royal-blue);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+/* 06. Student Information */
+
+.student-information {
+    padding: 20px;
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 6px;
+}
+
+/* 07. Progress Indicator */
+
+.progress-container {
+    margin: 20px 0 25px;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    background: var(--platinum);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--gold);
+    transition: width 0.3s ease;
+}
+
+/* 08. Expandable Lesson Sections */
+
+.lesson-section {
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 18px;
+    background: var(--white);
+    color: var(--navy);
+    text-align: left;
+    border: 0;
+    cursor: pointer;
+}
+
+.section-header:hover {
+    background: var(--light-blue);
+}
+
+.section-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background: var(--navy);
+    color: var(--gold);
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+.section-heading {
+    flex: 1;
+}
+
+.section-title {
+    display: block;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.section-duration {
+    display: block;
+    color: #555555;
+    font-size: 13px;
+}
+
+.section-content {
+    padding: 20px;
+    border-top: 1px solid var(--platinum);
+}
+
+.section-content[hidden] {
+    display: none;
+}
+
+.lesson-section.completed {
+    border-color: var(--success);
+}
+
+.lesson-section.completed .section-number {
+    background: var(--success);
+    color: var(--white);
+}
+
+/* 09. Student Response Fields */
+
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #929CAA;
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 16px;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: var(--royal-blue);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid var(--royal-blue);
+    outline-offset: 2px;
+}
+
+.response-group {
+    margin-bottom: 20px;
+}
+
+/* 10. Vocabulary and Graphic Organizers */
+
+.vocabulary-card,
+.organizer-card {
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin: 15px 0;
+}
+
+.vocabulary-term {
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.organizer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+/* 11. Instructional Tables */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th {
+    background: var(--navy);
+    color: var(--white);
+    text-align: left;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid var(--platinum);
+    vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+    background: var(--background);
+}
+
+/* 12. Instructional Videos */
+
+.video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--navy);
+    overflow: hidden;
+    border-radius: var(--radius);
+    margin: 20px 0;
+}
+
+.video-container iframe,
+.video-container video {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* 13. Buttons and Navigation */
+
+button {
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-primary {
+    background: var(--royal-blue);
+    color: var(--white);
+}
+
+.btn-secondary {
+    background: var(--white);
+    color: var(--navy);
+    border-color: var(--navy);
+}
+
+.btn-success {
+    background: var(--success);
+    color: var(--white);
+}
+
+.btn-reset {
+    background: var(--white);
+    color: var(--error);
+    border-color: var(--error);
+}
+
+.btn-full {
+    width: 100%;
+    margin-top: 12px;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--royal-blue);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+/* 14. Feedback and Validation */
+
+.feedback {
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 6px;
+}
+
+.feedback-success {
+    background: #E8F5EC;
+    color: var(--success);
+    border-left: 4px solid var(--success);
+}
+
+.feedback-error {
+    background: #FDECEC;
+    color: var(--error);
+    border-left: 4px solid var(--error);
+}
+
+.invalid-response {
+    border: 2px solid var(--error) !important;
+}
+
+/* 15. Lesson Submission */
+
+.submission-panel {
+    background: var(--light-gold);
+    padding: 25px;
+    border: 1px solid var(--platinum);
+    border-top: 4px solid var(--gold);
+    border-radius: var(--radius);
+    margin-top: 30px;
+}
+
+.report-output {
+    min-height: 250px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: var(--white);
+}
+
+.save-status {
+    font-size: 13px;
+    color: #555555;
+}
+
+/* 16. Institutional Footer */
+
+.lesson-footer {
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 25px 15px;
+    border-top: 5px solid var(--gold);
+}
+
+.footer-motto {
+    color: var(--gold);
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.footer-program {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+/* 17. Responsive Design */
+
+@media (max-width: 600px) {
+    body {
+        padding: 5px;
+    }
+
+    .lesson-content {
+        padding: 15px;
+    }
+
+    .lesson-title {
+        font-size: 25px;
+    }
+
+    .course-name {
+        font-size: 19px;
+    }
+
+    .section-header {
+        padding: 12px;
+    }
+
+    .section-content {
+        padding: 15px;
+    }
+
+    .organizer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .button-group .btn {
+        width: 100%;
+    }
+}
+
+/* 18. Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* END OF MASTER LESSON STYLESHEET */
