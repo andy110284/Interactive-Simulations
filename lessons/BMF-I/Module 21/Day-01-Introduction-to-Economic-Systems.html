@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<!-- NCCTC Module 21 Day 01 | Version 1.0.0 | Standards: 2025 Mississippi Business, Marketing and Finance curriculum, Unit 03 Competency 2, DOK 2; suggested objectives a and introductory b. Source design: approved Module 20 Day 01; shared lesson.css v1.0.0 and lesson.js v1.1.0. Dormant offline fallbacks mirror shared assets. --><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1" name="viewport"><title>BMF I | Module 21 | Introduction to Economic Systems</title><style id="ncctc-style-fallback" media="not all">/* ==================================================
+   NCCTC MASTER INTERACTIVE LESSON STYLESHEET
+   Business, Marketing & Finance
+   Version: 1.0.0
+   ================================================== */
+
+/* 01. Institutional Branding */
+
+:root {
+    --navy: #040F26;
+    --gold: #BE902F;
+    --royal-blue: #2457A7;
+    --light-blue: #EAF0F6;
+    --light-gold: #F8F5ED;
+    --platinum: #D5DBE2;
+    --white: #FFFFFF;
+    --background: #F2F4F6;
+    --text: #222222;
+    --success: #287A45;
+    --error: #B42318;
+    --radius: 8px;
+}
+
+/* 02. Global Layout */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 16px;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.lesson-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+/* 03. Institutional Header */
+
+.lesson-header {
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 30px 20px;
+    border-bottom: 5px solid var(--gold);
+}
+
+.school-name {
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.course-name {
+    font-size: 22px;
+    margin: 12px 0;
+}
+
+.lesson-title {
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.lesson-identifier {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.lesson-duration {
+    font-size: 14px;
+}
+
+.gold-divider {
+    border: 0;
+    border-top: 2px solid var(--gold);
+    margin: 20px auto;
+    width: 85%;
+}
+
+/* 04. Main Lesson Content */
+
+.lesson-content {
+    padding: 25px;
+}
+
+h2 {
+    color: var(--navy);
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 8px;
+}
+
+h3, h4 {
+    color: var(--navy);
+}
+
+/* 05. Instructional Panels */
+
+.essential-question,
+.learning-objectives,
+.instructor-checkpoint {
+    background: var(--light-gold);
+    border-left: 5px solid var(--gold);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+.instructions,
+.learning-note,
+.guided-example {
+    background: var(--light-blue);
+    border-left: 5px solid var(--royal-blue);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+/* 06. Student Information */
+
+.student-information {
+    padding: 20px;
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 6px;
+}
+
+/* 07. Progress Indicator */
+
+.progress-container {
+    margin: 20px 0 25px;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    background: var(--platinum);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--gold);
+    transition: width 0.3s ease;
+}
+
+/* 08. Expandable Lesson Sections */
+
+.lesson-section {
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 18px;
+    background: var(--white);
+    color: var(--navy);
+    text-align: left;
+    border: 0;
+    cursor: pointer;
+}
+
+.section-header:hover {
+    background: var(--light-blue);
+}
+
+.section-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background: var(--navy);
+    color: var(--gold);
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+.section-heading {
+    flex: 1;
+}
+
+.section-title {
+    display: block;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.section-duration {
+    display: block;
+    color: #555555;
+    font-size: 13px;
+}
+
+.section-content {
+    padding: 20px;
+    border-top: 1px solid var(--platinum);
+}
+
+.section-content[hidden] {
+    display: none;
+}
+
+.lesson-section.completed {
+    border-color: var(--success);
+}
+
+.lesson-section.completed .section-number {
+    background: var(--success);
+    color: var(--white);
+}
+
+/* 09. Student Response Fields */
+
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #929CAA;
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 16px;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: var(--royal-blue);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid var(--royal-blue);
+    outline-offset: 2px;
+}
+
+.response-group {
+    margin-bottom: 20px;
+}
+
+/* 10. Vocabulary and Graphic Organizers */
+
+.vocabulary-card,
+.organizer-card {
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin: 15px 0;
+}
+
+.vocabulary-term {
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.organizer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+/* 11. Instructional Tables */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th {
+    background: var(--navy);
+    color: var(--white);
+    text-align: left;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid var(--platinum);
+    vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+    background: var(--background);
+}
+
+/* 12. Instructional Videos */
+
+.video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--navy);
+    overflow: hidden;
+    border-radius: var(--radius);
+    margin: 20px 0;
+}
+
+.video-container iframe,
+.video-container video {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* 13. Buttons and Navigation */
+
+button {
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-primary {
+    background: var(--royal-blue);
+    color: var(--white);
+}
+
+.btn-secondary {
+    background: var(--white);
+    color: var(--navy);
+    border-color: var(--navy);
+}
+
+.btn-success {
+    background: var(--success);
+    color: var(--white);
+}
+
+.btn-reset {
+    background: var(--white);
+    color: var(--error);
+    border-color: var(--error);
+}
+
+.btn-full {
+    width: 100%;
+    margin-top: 12px;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--royal-blue);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+/* 14. Feedback and Validation */
+
+.feedback {
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 6px;
+}
+
+.feedback-success {
+    background: #E8F5EC;
+    color: var(--success);
+    border-left: 4px solid var(--success);
+}
+
+.feedback-error {
+    background: #FDECEC;
+    color: var(--error);
+    border-left: 4px solid var(--error);
+}
+
+.invalid-response {
+    border: 2px solid var(--error) !important;
+}
+
+/* 15. Lesson Submission */
+
+.submission-panel {
+    background: var(--light-gold);
+    padding: 25px;
+    border: 1px solid var(--platinum);
+    border-top: 4px solid var(--gold);
+    border-radius: var(--radius);
+    margin-top: 30px;
+}
+
+.report-output {
+    min-height: 250px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: var(--white);
+}
+
+.save-status {
+    font-size: 13px;
+    color: #555555;
+}
+
+/* 16. Institutional Footer */
+
+.lesson-footer {
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 25px 15px;
+    border-top: 5px solid var(--gold);
+}
+
+.footer-motto {
+    color: var(--gold);
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.footer-program {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+/* 17. Responsive Design */
+
+@media (max-width: 600px) {
+    body {
+        padding: 5px;
+    }
+
+    .lesson-content {
+        padding: 15px;
+    }
+
+    .lesson-title {
+        font-size: 25px;
+    }
+
+    .course-name {
+        font-size: 19px;
+    }
+
+    .section-header {
+        padding: 12px;
+    }
+
+    .section-content {
+        padding: 15px;
+    }
+
+    .organizer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .button-group .btn {
+        width: 100%;
+    }
+}
+
+/* 18. Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* END OF MASTER LESSON STYLESHEET */
+</style><link href="../../../assets/css/lesson.css" rel="stylesheet" onerror="document.getElementById('ncctc-style-fallback').media='all'"><script id="ncctc-engine-fallback" type="text/plain">/* ==================================================
+   NCCTC MASTER INTERACTIVE LESSON ENGINE
+   Business, Marketing & Finance
+   Version: 1.1.0
+   ================================================== */
+
+"use strict";
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const sections = Array.from(
+        document.querySelectorAll(".lesson-section")
+    );
+
+    if (!sections.length) return;
+
+    const studentName = document.getElementById("student-name");
+    const progressFill = document.getElementById("progress-fill");
+    const progressText = document.getElementById("progress-text");
+    const reportOutput = document.getElementById("report-output");
+    const generateButton = document.getElementById("generate-report");
+    const copyButton = document.getElementById("copy-report");
+    const resetButton = document.getElementById("reset-lesson");
+    const saveStatus = document.getElementById("save-status");
+
+    const storageKey = "NCCTC-LESSON:" + window.location.pathname;
+
+    const completed = new Set();
+
+    const fields = Array.from(
+        document.querySelectorAll("[data-response]")
+    );
+
+    /* 01. Expandable Lesson Sections */
+
+    function openSection(index) {
+        sections.forEach((section, i) => {
+            const content = section.querySelector(".section-content");
+            const header = section.querySelector(".section-header");
+            const isOpen = i === index;
+
+            if (content) content.hidden = !isOpen;
+
+            if (header) {
+                header.setAttribute("aria-expanded", String(isOpen));
+            }
+        });
+    }
+
+    sections.forEach((section, index) => {
+        const header = section.querySelector(".section-header");
+
+        if (header) {
+            header.addEventListener("click", () => {
+                const content = section.querySelector(".section-content");
+                if (content) {
+                    openSection(content.hidden ? index : -1);
+                }
+            });
+        }
+    });
+
+    /* 02. Response Validation */
+
+    function hasResponse(field) {
+        if (field.type === "checkbox") {
+            return field.checked;
+        }
+
+        if (field.type === "radio") {
+            return fields.some(item =>
+                item.type === "radio" &&
+                item.name === field.name &&
+                item.checked
+            );
+        }
+
+        return String(field.value).trim().length > 0 &&
+               field.checkValidity();
+    }
+
+    function validateSection(section) {
+        const required = Array.from(
+            section.querySelectorAll("[data-response][required]")
+        );
+
+        let valid = true;
+        let firstInvalid = null;
+
+        required.forEach(field => {
+            const answered = hasResponse(field);
+
+            field.classList.toggle("invalid-response", !answered);
+
+            if (!answered) {
+                valid = false;
+                if (!firstInvalid) firstInvalid = field;
+            }
+        });
+
+        if (firstInvalid) firstInvalid.focus();
+
+        return valid;
+    }
+
+    /* 03. Progress Tracking */
+
+    function updateProgress() {
+        const percentage = Math.round(
+            completed.size / sections.length * 100
+        );
+
+        if (progressFill) {
+            progressFill.style.width = percentage + "%";
+            progressFill.setAttribute("aria-valuenow", percentage);
+        }
+
+        if (progressText) {
+            progressText.textContent = percentage + "%";
+        }
+
+        sections.forEach((section, index) => {
+            section.classList.toggle(
+                "completed",
+                completed.has(index)
+            );
+        });
+
+        if (generateButton) {
+            generateButton.disabled =
+                completed.size !== sections.length ||
+                !studentName ||
+                !studentName.value.trim();
+        }
+    }
+
+    /* 04. Complete and Continue */
+
+    sections.forEach((section, index) => {
+        const button = section.querySelector("[data-complete]");
+
+        if (!button) return;
+
+        button.addEventListener("click", () => {
+            if (!validateSection(section)) {
+                alert("Please complete all required responses.");
+                return;
+            }
+
+            completed.add(index);
+
+            updateProgress();
+            saveDraft();
+
+            if (index < sections.length - 1) {
+                openSection(index + 1);
+                sections[index + 1].scrollIntoView({
+                    block: "start"
+                });
+            } else {
+                openSection(-1);
+
+                const submission = document.querySelector(
+                    ".submission-panel"
+                );
+
+                if (submission) {
+                    submission.scrollIntoView({
+                        block: "start"
+                    });
+                }
+            }
+        });
+    });
+
+    /* 05. Automatic Session Saving */
+
+    function saveDraft() {
+        try {
+            const draft = {
+                studentName: studentName ? studentName.value : "",
+                completed: Array.from(completed),
+                responses: fields.map(field => ({
+                    id: field.id,
+                    value: field.value,
+                    checked: field.checked
+                }))
+            };
+
+            sessionStorage.setItem(
+                storageKey,
+                JSON.stringify(draft)
+            );
+
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Draft saved for this browser session.";
+            }
+
+        } catch (error) {
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Automatic saving is unavailable.";
+            }
+        }
+    }
+
+    function restoreDraft() {
+        try {
+            const saved = sessionStorage.getItem(storageKey);
+
+            if (!saved) return;
+
+            const draft = JSON.parse(saved);
+
+            if (studentName) {
+                studentName.value = draft.studentName || "";
+            }
+
+            (draft.responses || []).forEach(response => {
+                const field = fields.find(
+                    item => item.id === response.id
+                );
+
+                if (!field) return;
+
+                field.value = response.value;
+
+                if (
+                    field.type === "checkbox" ||
+                    field.type === "radio"
+                ) {
+                    field.checked = response.checked;
+                }
+            });
+
+            (draft.completed || []).forEach(index => {
+                if (
+                    sections[index] &&
+                    Array.from(sections[index].querySelectorAll(
+                        "[data-response][required]"
+                    )).every(hasResponse)
+                ) {
+                    completed.add(index);
+                }
+            });
+
+        } catch (error) {
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Previous draft could not be restored.";
+            }
+        }
+    }
+
+    /* 06. Monitor Response Changes */
+
+    function clearReport() {
+        if (reportOutput) reportOutput.value = "";
+        if (copyButton) copyButton.disabled = true;
+    }
+
+    function responseChanged(field) {
+        field.classList.remove("invalid-response");
+
+        const section = field.closest(".lesson-section");
+        const index = sections.indexOf(section);
+
+        if (index >= 0) {
+            completed.delete(index);
+        }
+
+        clearReport();
+        updateProgress();
+        saveDraft();
+    }
+
+    fields.forEach(field => {
+        field.addEventListener("input", () => responseChanged(field));
+        field.addEventListener("change", () => responseChanged(field));
+    });
+
+    if (studentName) {
+        studentName.addEventListener("input", () => {
+            clearReport();
+            updateProgress();
+            saveDraft();
+        });
+    }
+
+    /* 07. Practice Knowledge Check Feedback */
+
+    document.querySelectorAll("[data-check-answer]").forEach(button => {
+        button.addEventListener("click", () => {
+            const question = button.closest("[data-question]");
+
+            if (!question) return;
+
+            const selected = question.querySelector(
+                'input[type="radio"]:checked'
+            );
+
+            const feedback = question.querySelector(".feedback");
+
+            if (!feedback) return;
+
+            feedback.hidden = false;
+
+            if (!selected) {
+                feedback.textContent = "Select an answer first.";
+                feedback.className = "feedback feedback-error";
+                return;
+            }
+
+            const correct = selected.dataset.correct === "true";
+
+            feedback.textContent = correct
+                ? "Correct. Well done!"
+                : "Review the instructional material and try again.";
+
+            feedback.className = correct
+                ? "feedback feedback-success"
+                : "feedback feedback-error";
+        });
+    });
+
+    /* 08. Generate Student Response Report */
+
+    function generateReport() {
+        if (!studentName || !studentName.value.trim()) {
+            alert("Please enter your full name.");
+            if (studentName) studentName.focus();
+            return;
+        }
+
+        if (completed.size !== sections.length) {
+            alert("Complete every lesson section first.");
+            return;
+        }
+
+        for (let i = 0; i < sections.length; i++) {
+            const required = Array.from(
+                sections[i].querySelectorAll(
+                    "[data-response][required]"
+                )
+            );
+
+            if (!required.every(hasResponse)) {
+                completed.delete(i);
+                openSection(i);
+                validateSection(sections[i]);
+                updateProgress();
+                saveDraft();
+                return;
+            }
+        }
+
+        const lessonTitle =
+            document.querySelector(".lesson-title")?.textContent.trim()
+            || document.title;
+
+        const lessonIdentifier =
+            document.querySelector(".lesson-identifier")?.textContent.trim()
+            || "";
+
+        const lines = [
+            "NCCTC INTERACTIVE LESSON RESPONSE REPORT",
+            "========================================",
+            "",
+            "Student: " + studentName.value.trim(),
+            "Lesson: " + lessonTitle,
+            "Identifier: " + lessonIdentifier,
+            "Report Generated: " + new Date().toLocaleString(),
+            "Sections Completed: " + completed.size +
+                " of " + sections.length,
+            ""
+        ];
+
+        sections.forEach((section, index) => {
+            const title =
+                section.querySelector(".section-title")?.textContent.trim()
+                || "Section " + (index + 1);
+
+            lines.push("----------------------------------------");
+            lines.push((index + 1) + ". " + title);
+            lines.push("");
+
+            section.querySelectorAll("[data-response]").forEach(field => {
+
+                if (field.type === "radio" && !field.checked) return;
+
+                const label =
+                    field.dataset.label ||
+                    field.name ||
+                    field.id ||
+                    "Response";
+
+                let answer = field.value.trim();
+
+                if (field.type === "checkbox") {
+                    answer = field.checked ? "Yes" : "No";
+                }
+
+                lines.push(label + ":");
+                lines.push(answer || "Not answered");
+                lines.push("");
+            });
+        });
+
+        lines.push("END OF STUDENT RESPONSE REPORT");
+        lines.push("LEARN • APPLY • ACHIEVE");
+
+        if (reportOutput) {
+            reportOutput.value = lines.join("\n");
+        }
+
+        if (copyButton) copyButton.disabled = false;
+
+        saveDraft();
+    }
+
+    if (generateButton) {
+        generateButton.addEventListener("click", generateReport);
+    }
+
+    /* 09. Copy Report for Canvas Submission */
+
+    if (copyButton) {
+        copyButton.addEventListener("click", async () => {
+            if (!reportOutput || !reportOutput.value) return;
+
+            try {
+                await navigator.clipboard.writeText(
+                    reportOutput.value
+                );
+
+                alert(
+                    "Report copied. Paste it into your Canvas assignment."
+                );
+
+            } catch (error) {
+                reportOutput.focus();
+                reportOutput.select();
+
+                alert(
+                    "Press Ctrl+C or Command+C to copy your selected report."
+                );
+            }
+        });
+    }
+
+    /* 10. Reset Lesson */
+
+    if (resetButton) {
+        resetButton.addEventListener("click", () => {
+
+            const confirmed = confirm(
+                "Reset this lesson? All current responses will be erased."
+            );
+
+            if (!confirmed) return;
+
+            fields.forEach(field => {
+                if (
+                    field.type === "checkbox" ||
+                    field.type === "radio"
+                ) {
+                    field.checked = false;
+                } else {
+                    field.value = "";
+                }
+
+                field.classList.remove("invalid-response");
+            });
+
+            if (studentName) studentName.value = "";
+
+            document.querySelectorAll(".feedback").forEach(feedback => {
+                feedback.textContent = "";
+                feedback.hidden = true;
+            });
+
+            completed.clear();
+            clearReport();
+
+            try {
+                sessionStorage.removeItem(storageKey);
+            } catch (error) {
+                // Continue resetting if storage is unavailable.
+            }
+
+            updateProgress();
+            openSection(0);
+
+            if (saveStatus) {
+                saveStatus.textContent = "Lesson reset.";
+            }
+
+            window.scrollTo(0, 0);
+        });
+    }
+/* 10A. Finish Lesson and Clear Responses */
+
+const submissionPanel = document.querySelector(".submission-panel");
+
+if (submissionPanel && resetButton) {
+
+    const finishPanel = document.createElement("div");
+
+    finishPanel.className = "instructions";
+    finishPanel.style.marginTop = "25px";
+
+    finishPanel.innerHTML = `
+        <h3>Finish Your Lesson</h3>
+
+        <p>After submitting your student response report
+        in Canvas, confirm your submission below.</p>
+
+        <label style="display:flex; align-items:flex-start;
+                      gap:10px; font-weight:normal;">
+
+            <input type="checkbox"
+                   id="confirm-canvas-submission"
+                   style="margin-top:6px;">
+
+            <span>I have successfully submitted my
+            assignment in Canvas.</span>
+
+        </label>
+
+        <button type="button"
+                id="finish-lesson"
+                class="btn btn-success btn-full"
+                disabled>
+
+            Finish Lesson and Clear Responses
+
+        </button>
+
+        <p id="finish-status"
+           role="status"
+           aria-live="polite"></p>
+    `;
+
+    submissionPanel.appendChild(finishPanel);
+
+    const confirmation = document.getElementById(
+        "confirm-canvas-submission"
+    );
+
+    const finishButton = document.getElementById(
+        "finish-lesson"
+    );
+
+    const finishStatus = document.getElementById(
+        "finish-status"
+    );
+
+    function updateFinishButton() {
+        finishButton.disabled =
+            !confirmation.checked ||
+            completed.size !== sections.length ||
+            !reportOutput ||
+            !reportOutput.value.trim();
+    }
+
+    confirmation.addEventListener(
+        "change", updateFinishButton
+    );
+
+    if (generateButton) {
+        generateButton.addEventListener(
+            "click", updateFinishButton
+        );
+    }
+
+    fields.forEach(field => {
+        field.addEventListener("input", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+
+        field.addEventListener("change", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+    });
+
+    if (studentName) {
+        studentName.addEventListener("input", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+    }
+
+    resetButton.addEventListener("click", () => {
+        confirmation.checked = false;
+        finishStatus.textContent = "";
+        updateFinishButton();
+    });
+
+    finishButton.addEventListener("click", () => {
+
+        if (finishButton.disabled) return;
+
+        const confirmed = confirm(
+            "Have you successfully submitted your report " +
+            "in Canvas? Your lesson responses will now " +
+            "be permanently cleared from this session."
+        );
+
+        if (!confirmed) return;
+
+        fields.forEach(field => {
+
+            if (
+                field.type === "checkbox" ||
+                field.type === "radio"
+            ) {
+                field.checked = false;
+            } else {
+                field.value = "";
+            }
+
+            field.classList.remove("invalid-response");
+        });
+
+        if (studentName) studentName.value = "";
+
+        document.querySelectorAll(".feedback")
+            .forEach(feedback => {
+                feedback.textContent = "";
+                feedback.hidden = true;
+            });
+
+        completed.clear();
+        clearReport();
+
+        try {
+            sessionStorage.removeItem(storageKey);
+        } catch (error) {
+            // Continue clearing visible responses.
+        }
+
+        confirmation.checked = false;
+
+        updateProgress();
+        updateFinishButton();
+        openSection(-1);
+
+        if (saveStatus) {
+            saveStatus.textContent = "Lesson responses cleared.";
+        }
+
+        finishStatus.className =
+            "feedback feedback-success";
+
+        finishStatus.textContent =
+            "Lesson finished. Your responses have been " +
+            "cleared. You may proceed to your next " +
+            "Canvas activity.";
+    });
+}
+
+    /* 11. Initialize Lesson */
+
+    restoreDraft();
+    clearReport();
+    updateProgress();
+
+    const firstIncomplete = sections.findIndex(
+        (section, index) => !completed.has(index)
+    );
+
+    openSection(firstIncomplete);
+
+});
+
+/* END OF MASTER INTERACTIVE LESSON ENGINE */
+</script><script defer src="../../../assets/js/lesson.js" onerror="var fallback=document.createElement('script');fallback.textContent=document.getElementById('ncctc-engine-fallback').textContent;document.head.appendChild(fallback);"></script></head><body><div class="lesson-container"><header class="lesson-header"><p class="school-name">Noxubee County Career &amp; Technical Center</p><p class="course-name">Business, Marketing &amp; Finance I</p><hr class="gold-divider"><h1 class="lesson-title">Introduction to Economic Systems</h1><p class="lesson-identifier">Module 21 | Day 01</p><p class="lesson-duration">45 Minutes • Instructor-Led Lesson • 25 Daily Points</p></header><main class="lesson-content"><noscript>JavaScript is required to complete this lesson. Contact your instructor.</noscript><div class="essential-question"><strong>Essential Question</strong><p>Why do societies need economic systems, and how do they decide what, how, and for whom to produce?</p></div><div class="learning-objectives"><strong>Learning Objectives</strong><p>Explain why societies need economic systems, identify the three basic economic questions and four major economic systems, and apply resource allocation to a Business Lab decision and your existing business venture.</p></div><div class="student-information"><label for="student-name">Student Name</label><input autocomplete="off" id="student-name" required="" type="text"><p class="save-status" id="save-status" role="status">Draft saving is limited to this browser session. On a shared computer, select Finish Lesson and Clear Responses after confirming submission in Canvas, then close the tab when finished.</p></div><div class="progress-container"><div class="progress-heading"><span>Lesson Progress</span><span id="progress-text">0%</span></div><div class="progress-track"><div aria-label="Lesson completion" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="progress-fill" id="progress-fill" role="progressbar"></div></div></div><section class="lesson-section"><button aria-controls="section-1" aria-expanded="true" class="section-header" type="button"><span class="section-number">01</span><span class="section-heading"><span class="section-title">Bell Ringer</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-1"><p>The Business Lab receives two requests before the career fair. A team has just <strong>8 hours</strong> available to complete both requests.</p>
+<div class="table-wrapper"><table><caption>Requested work and time needed</caption><thead><tr><th scope="col">Request</th><th scope="col">Time per item</th><th scope="col">Quantity</th></tr></thead><tbody><tr><td>Event posters</td><td>30 minutes (0.5 hour)</td><td>12</td></tr><tr><td>Short interview clips</td><td>1 hour</td><td>6</td></tr></tbody></table></div><div class="response-group"><label for="bell">How many total hours would the two requests require? How many hours short is the team? Show your calculations.</label><textarea data-label="How many total hours would the two requests require? How many hours short is the team? Show your calculations." data-response="" id="bell" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-2" aria-expanded="false" class="section-header" type="button"><span class="section-number">02</span><span class="section-heading"><span class="section-title">Know and Want to Know</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" hidden="" id="section-2"><div class="response-group"><label for="know">What do you already know about how people or businesses decide what to do when money, time, or supplies are limited?</label><textarea data-label="What do you already know about how people or businesses decide what to do when money, time, or supplies are limited?" data-response="" id="know" required></textarea></div><div class="response-group"><label for="want">What do you want to learn about how a society makes economic decisions?</label><textarea data-label="What do you want to learn about how a society makes economic decisions?" data-response="" id="want" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-3" aria-expanded="false" class="section-header" type="button"><span class="section-number">03</span><span class="section-heading"><span class="section-title">Instructor-Led Learning</span><span class="section-duration">15 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" hidden="" id="section-3"><div class="instructor-checkpoint"><strong>Instructor-led instruction</strong><p>Wait for your instructor’s directions. Read and discuss each example together. Ask questions before continuing.</p></div>
+<h3>From scarcity to economic systems</h3>
+<p>In Modules 19 and 20, you learned that people have wants and needs, but the resources used to meet them are limited. <strong>Scarcity</strong> means resources are limited compared with wants. Scarcity forces people to make choices. The <strong>opportunity cost</strong> of a choice is the next-best option given up.</p>
+<p>A society must make these choices on a much larger scale. It must decide how to use land, labor, capital, and entrepreneurship to produce goods and services. An <strong>economic system</strong> is the way a society organizes the production and distribution of goods and services and decides how to use its limited resources.</p>
+<p><strong>Resource allocation</strong> means deciding where and how limited resources will be used. Societies develop economic systems because they cannot produce everything everyone wants. They need a way to make decisions about production, use resources, and distribute what is produced.</p>
+<h3>The three basic economic questions</h3>
+<div class="table-wrapper"><table><caption>Every economic system must answer these questions</caption><thead><tr><th scope="col">Economic question</th><th scope="col">Meaning</th><th scope="col">Business Lab example</th></tr></thead><tbody>
+<tr><td><strong>What goods and services will be produced?</strong></td><td>Which products or services, and how many?</td><td>Make 10 event programs instead of producing a video.</td></tr>
+<tr><td><strong>How will the goods and services be produced?</strong></td><td>Which people, tools, materials, and methods will be used?</td><td>Use student designers, a school computer, and the approved printer.</td></tr>
+<tr><td><strong>For whom will the goods and services be produced?</strong></td><td>Who will receive or use the products, and how will they be distributed?</td><td>Distribute programs to families attending the event.</td></tr>
+</tbody></table></div>
+<h3>Who makes economic decisions?</h3>
+<p><strong>Consumers</strong> choose which goods and services to obtain. <strong>Businesses</strong> decide what to offer and how to produce it. <strong>Governments</strong> can set rules, provide public services, and make some resource decisions. The roles of these groups differ across economic systems.</p>
+<h3>Four major economic systems: a preview</h3>
+<div class="table-wrapper"><table><caption>How decisions are generally made in each system</caption><thead><tr><th scope="col">System</th><th scope="col">Basic feature</th></tr></thead><tbody>
+<tr><td>Traditional economy</td><td>Customs and traditions guide many economic decisions.</td></tr>
+<tr><td>Command economy</td><td>A central government directs most major production and resource decisions.</td></tr>
+<tr><td>Market economy</td><td>Decisions are made mainly by buyers and sellers through markets.</td></tr>
+<tr><td>Mixed economy</td><td>Market decisions and government involvement both play important roles.</td></tr>
+</tbody></table></div>
+<p>Most modern economies include a mix of these features. The United States is a mixed-market economy. We will compare the four systems in detail during Day 02.</p>
+<div class="guided-example"><strong>Worked example – limited printing time</strong><p>A print shop has time to make either flyers for a school play or programs for a community event. It chooses the flyers because the play occurs first. It uses its design software, printer, paper, and workers. The flyers go to people who may attend the play. If the programs were the next-best choice, producing the programs is the opportunity given up. The shop must decide what to produce, how to produce it, and for whom.</p></div><div class="response-group"><label for="reading">Why does a society need an economic system even when it has skilled workers and useful technology? Explain how scarcity is involved.</label><textarea data-label="Why does a society need an economic system even when it has skilled workers and useful technology? Explain how scarcity is involved." data-response="" id="reading" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-4" aria-expanded="false" class="section-header" type="button"><span class="section-number">04</span><span class="section-heading"><span class="section-title">Three Economic Questions Graphic Organizer</span><span class="section-duration">8 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" hidden="" id="section-4"><p>Return to the career fair requests from the bell ringer. Your team has 8 hours and cannot complete all 12 posters and 6 interview clips. Design a realistic plan. You may choose fewer items from either request, but you cannot exceed 8 hours or the requested quantities.</p>
+<div class="table-wrapper"><table><caption>Resource allocation planner</caption><thead><tr><th scope="col">Available team time</th><th scope="col">Cost in time per poster</th><th scope="col">Cost in time per clip</th></tr></thead><tbody><tr><td>8 hours</td><td>0.5 hour</td><td>1 hour</td></tr></tbody></table></div>
+<p>Hours used = (number of posters × 0.5) + (number of clips × 1).</p>
+<div class="organizer-grid"><div class="response-group"><label for="what">WHAT will be produced? List the number of posters and clips. Calculate the total hours used.</label><textarea data-label="WHAT will be produced? List the number of posters and clips. Calculate the total hours used." data-response="" id="what" required></textarea></div><div class="response-group"><label for="how">HOW will they be produced? Identify the workers, equipment, supplies, or methods your team would use.</label><textarea data-label="HOW will they be produced? Identify the workers, equipment, supplies, or methods your team would use." data-response="" id="how" required></textarea></div><div class="response-group"><label for="for-whom">FOR WHOM will they be produced? Identify who will receive or benefit from each item you choose to make.</label><textarea data-label="FOR WHOM will they be produced? Identify who will receive or benefit from each item you choose to make." data-response="" id="for-whom" required></textarea></div><div class="response-group"><label for="allocation">Explain your resource allocation. Why did you choose this plan, and what next-best alternative did you give up?</label><textarea data-label="Explain your resource allocation. Why did you choose this plan, and what next-best alternative did you give up?" data-response="" id="allocation" required></textarea></div></div><p>Compare your plan with your instructor’s example. More than one plan can work if it stays within the time limit and addresses customer needs.</p><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-5" aria-expanded="false" class="section-header" type="button"><span class="section-number">05</span><span class="section-heading"><span class="section-title">Mid-Lesson Check-In</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" hidden="" id="section-5"><fieldset data-question=""><legend>Why do societies develop economic systems?</legend><label><input data-correct="false" data-label="Why do societies develop economic systems?" data-response="" id="q1-0" name="q1" required type="radio" value="To remove all scarcity forever"> To remove all scarcity forever</label><label><input data-correct="true" data-label="Why do societies develop economic systems?" data-response="" id="q1-1" name="q1" required type="radio" value="To organize how limited resources are used to meet wants and needs"> To organize how limited resources are used to meet wants and needs</label><label><input data-correct="false" data-label="Why do societies develop economic systems?" data-response="" id="q1-2" name="q1" required type="radio" value="To make every person buy the same products"> To make every person buy the same products</label><button class="btn btn-secondary" data-check-answer="" type="button">Check answer</button><div class="feedback" hidden role="status"></div></fieldset><fieldset data-question=""><legend>A business chooses to use digital design software and a student production team. Which economic question does this answer?</legend><label><input data-correct="true" data-label="A business chooses to use digital design software and a student production team. Which economic question does this answer?" data-response="" id="q2-0" name="q2" required type="radio" value="How will goods and services be produced?"> How will goods and services be produced?</label><label><input data-correct="false" data-label="A business chooses to use digital design software and a student production team. Which economic question does this answer?" data-response="" id="q2-1" name="q2" required type="radio" value="What goods and services will be produced?"> What goods and services will be produced?</label><label><input data-correct="false" data-label="A business chooses to use digital design software and a student production team. Which economic question does this answer?" data-response="" id="q2-2" name="q2" required type="radio" value="For whom will goods and services be produced?"> For whom will goods and services be produced?</label><button class="btn btn-secondary" data-check-answer="" type="button">Check answer</button><div class="feedback" hidden role="status"></div></fieldset><fieldset data-question=""><legend>In which system do both markets and government play important roles?</legend><label><input data-correct="false" data-label="In which system do both markets and government play important roles?" data-response="" id="q3-0" name="q3" required type="radio" value="Traditional economy"> Traditional economy</label><label><input data-correct="false" data-label="In which system do both markets and government play important roles?" data-response="" id="q3-1" name="q3" required type="radio" value="Command economy"> Command economy</label><label><input data-correct="true" data-label="In which system do both markets and government play important roles?" data-response="" id="q3-2" name="q3" required type="radio" value="Mixed economy"> Mixed economy</label><button class="btn btn-secondary" data-check-answer="" type="button">Check answer</button><div class="feedback" hidden role="status"></div></fieldset><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-6" aria-expanded="false" class="section-header" type="button"><span class="section-number">06</span><span class="section-heading"><span class="section-title">Write, Pair, Share</span><span class="section-duration">5 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" hidden="" id="section-6"><p>A local organization requests a promotional video and printed invitations. The team has one available computer and a short deadline. Students must decide which job to complete first based on the needs of the customers and the time required.</p><div class="response-group"><label for="write">Write: What should the team consider before making this choice? Explain how the decision affects the customer who must wait.</label><textarea data-label="Write: What should the team consider before making this choice? Explain how the decision affects the customer who must wait." data-response="" id="write" required></textarea></div><p>Pair: Discuss your answer with an assigned partner. Compare the reasons behind your choices. Share when called upon.</p><div class="response-group"><label for="pair">Record one idea you gained or refined during the discussion.</label><textarea data-label="Record one idea you gained or refined during the discussion." data-response="" id="pair" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-7" aria-expanded="false" class="section-header" type="button"><span class="section-number">07</span><span class="section-heading"><span class="section-title">Business Laboratory Connection</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" hidden="" id="section-7"><p>Open or recall the business venture you proposed last week in your Venture Blueprint. Continue developing that same idea. If you have not received approval, use instructor feedback to revise the idea before further development.</p><div class="response-group"><label for="exit">State your existing venture. Explain what it would produce, how it would use limited resources to produce it, and for whom it would produce. Identify one resource that could limit your plan.</label><textarea data-label="State your existing venture. Explain what it would produce, how it would use limited resources to produce it, and for whom it would produce. Identify one resource that could limit your plan." data-response="" id="exit" required></textarea></div><p>These are planning decisions only. No purchases, sales, sponsorships, or commitments to customers are authorized without instructor and applicable district approval.</p><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-8" aria-expanded="false" class="section-header" type="button"><span class="section-number">08</span><span class="section-heading"><span class="section-title">Understand This Week's Work</span><span class="section-duration">5 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" hidden="" id="section-8"><label for="confidence">How confident are you that you understand today’s expectations?</label><select data-label="Confidence" data-response="" id="confidence" required><option value="">Choose one</option><option>Confident</option><option>Somewhat confident</option><option>Need more help</option></select><div class="response-group"><label for="remaining">What question do you still have? If none, identify one important takeaway.</label><textarea data-label="What question do you still have? If none, identify one important takeaway." data-response="" id="remaining" required></textarea></div><div class="instructor-checkpoint"><h3>This week's assignments – January 19–22, 2027</h3><p>Monday, January 18, is an anticipated Martin Luther King Jr. Day holiday. Economics instruction begins Tuesday. If Monday becomes a required severe-weather makeup day, students will work on existing Business Lab projects instead.</p>
+<ul><li><strong>Tuesday, January 19:</strong> Day 01 – Introduction to Economic Systems (25 points).</li><li><strong>Wednesday, January 20:</strong> Day 02 – The Four Economic Systems (25 points).</li><li><strong>Thursday, January 21:</strong> Day 03 – Comparing Economic Systems (25 points).</li><li><strong>Friday, January 22:</strong> Day 04 – The United States Economic System (25 points).</li></ul>
+<p>Daily assignments are due at 11:10 a.m. for second block and 1:15 p.m. for third block. Late daily work loses 5% of the total possible points per calendar day (1.25 points per day for a 25-point assignment). Daily makeup work closes Wednesday, January 27, at 11:59 p.m. Check your Canvas access dates and speak with your instructor if makeup access is needed.</p>
+<h3>The Innovation Exchange – Understanding Your Business Environment (50 points)</h3>
+<p>Submit your own discussion post by <strong>Tuesday, January 19, at 11:59 p.m.</strong> Use your existing Module 20 venture. Explain the three economic questions, private ownership, economic freedom, competition, consumer choice, government regulation, and business responsibilities. Address all six discussion components. Optional peer collaboration ends Friday, January 22, at 11:59 p.m. Obtain instructor approval before developing or revising your project.</p>
+<h3>The Enterprise Challenge – Operating Within the U.S. Economy (50 points)</h3>
+<p>Build on your approved eight-slide venture presentation. Add four slides before the references slide: Economic Decisions; Economic Freedom; Competition and Consumer Choice; and Regulation and Responsibility. Update references for a total of 12 slides. Follow the assignment instructions, cite credible instructor-approved sources, and identify your own contribution if working with an approved team. Submit the required files by <strong>Friday, January 22, at 11:59 p.m.</strong></p>
+<p>Homework is graded as submitted when the assignment closes. No routine late deduction or makeup period applies.</p>
+<h3>Weekly Learning and Study Guide</h3><p>The ungraded Canvas page opens Friday, January 22, at 3:00 p.m. and stays available until the approved Competency 2 testing window begins. Use it to review vocabulary, comparisons, and workplace scenarios. No submission is required.</p>
+<p><strong>Competency 2 Test:</strong> No new competency test is assigned this week. It is planned for Module 22; the testing date will be announced. Students who need to make up the Module 20 Competency 1 Test should follow the instructor's supervised makeup arrangements.</p>
+<div class="learning-note"><strong>Weekly total: 200 points</strong><p>Daily: 100 points | Homework: 100 points | No Module 21 test</p></div><p>Review the course homepage policy and your assigned dates in Canvas with your instructor. Ask questions before acknowledging the weekly work. All times are Central Time.</p></div>
+<div class="response-group"><label for="weekly-acknowledgment">Type this statement: I understand what I am to do this week.</label><input autocomplete="off" data-label="Understand This Week's Work" data-response="" id="weekly-acknowledgment" pattern="I understand what I am to do this week[.]" required title="I understand what I am to do this week." type="text"></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="submission-panel"><h2>Lesson Submission</h2><p>Complete all eight sections. Generate and copy your report, paste it into the Canvas assignment text entry, and submit. Verify successful submission in Canvas, then select Finish Lesson and Clear Responses below. Do not clear your responses before submitting.</p><div class="button-group"><button class="btn btn-primary" disabled id="generate-report" type="button">Generate Report</button><button class="btn btn-success" disabled id="copy-report" type="button">Copy Report</button></div><label for="report-output">Student Response Report</label><textarea class="report-output" id="report-output" readonly></textarea><button class="btn btn-reset btn-full" id="reset-lesson" type="button">Reset Lesson</button></section></main><footer class="lesson-footer"><p class="footer-motto">LEARN • APPLY • ACHIEVE</p><p class="footer-program">NCCTC Innovation and Multimedia Business Laboratory</p><p>Business, Marketing &amp; Finance I</p></footer></div></body></html>
