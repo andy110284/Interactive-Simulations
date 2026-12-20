@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<!-- NCCTC Module 22 Day 04 | Version 1.0.0 | Standards: 2025 Mississippi Business, Marketing and Finance curriculum, Unit 03 Competency 3, DOK 3 (scaffolded instruction; applied reasoning). Source design: approved Module 21 Day 01; shared lesson.css v1.0.0 and lesson.js v1.1.0. Dormant offline fallbacks mirror shared assets. --><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1" name="viewport"><title>BMF I | Module 22 | Economic Incentives in Action: The Minimum Wage Challenge</title><style id="ncctc-style-fallback" media="not all">/* ==================================================
+   NCCTC MASTER INTERACTIVE LESSON STYLESHEET
+   Business, Marketing & Finance
+   Version: 1.0.0
+   ================================================== */
+
+/* 01. Institutional Branding */
+
+:root {
+    --navy: #040F26;
+    --gold: #BE902F;
+    --royal-blue: #2457A7;
+    --light-blue: #EAF0F6;
+    --light-gold: #F8F5ED;
+    --platinum: #D5DBE2;
+    --white: #FFFFFF;
+    --background: #F2F4F6;
+    --text: #222222;
+    --success: #287A45;
+    --error: #B42318;
+    --radius: 8px;
+}
+
+/* 02. Global Layout */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 16px;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.lesson-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+/* 03. Institutional Header */
+
+.lesson-header {
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 30px 20px;
+    border-bottom: 5px solid var(--gold);
+}
+
+.school-name {
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.course-name {
+    font-size: 22px;
+    margin: 12px 0;
+}
+
+.lesson-title {
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.lesson-identifier {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.lesson-duration {
+    font-size: 14px;
+}
+
+.gold-divider {
+    border: 0;
+    border-top: 2px solid var(--gold);
+    margin: 20px auto;
+    width: 85%;
+}
+
+/* 04. Main Lesson Content */
+
+.lesson-content {
+    padding: 25px;
+}
+
+h2 {
+    color: var(--navy);
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 8px;
+}
+
+h3, h4 {
+    color: var(--navy);
+}
+
+/* 05. Instructional Panels */
+
+.essential-question,
+.learning-objectives,
+.instructor-checkpoint {
+    background: var(--light-gold);
+    border-left: 5px solid var(--gold);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+.instructions,
+.learning-note,
+.guided-example {
+    background: var(--light-blue);
+    border-left: 5px solid var(--royal-blue);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+/* 06. Student Information */
+
+.student-information {
+    padding: 20px;
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 6px;
+}
+
+/* 07. Progress Indicator */
+
+.progress-container {
+    margin: 20px 0 25px;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    background: var(--platinum);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--gold);
+    transition: width 0.3s ease;
+}
+
+/* 08. Expandable Lesson Sections */
+
+.lesson-section {
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 18px;
+    background: var(--white);
+    color: var(--navy);
+    text-align: left;
+    border: 0;
+    cursor: pointer;
+}
+
+.section-header:hover {
+    background: var(--light-blue);
+}
+
+.section-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background: var(--navy);
+    color: var(--gold);
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+.section-heading {
+    flex: 1;
+}
+
+.section-title {
+    display: block;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.section-duration {
+    display: block;
+    color: #555555;
+    font-size: 13px;
+}
+
+.section-content {
+    padding: 20px;
+    border-top: 1px solid var(--platinum);
+}
+
+.section-content[hidden] {
+    display: none;
+}
+
+.lesson-section.completed {
+    border-color: var(--success);
+}
+
+.lesson-section.completed .section-number {
+    background: var(--success);
+    color: var(--white);
+}
+
+/* 09. Student Response Fields */
+
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #929CAA;
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 16px;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: var(--royal-blue);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid var(--royal-blue);
+    outline-offset: 2px;
+}
+
+.response-group {
+    margin-bottom: 20px;
+}
+
+/* 10. Vocabulary and Graphic Organizers */
+
+.vocabulary-card,
+.organizer-card {
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin: 15px 0;
+}
+
+.vocabulary-term {
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.organizer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+/* 11. Instructional Tables */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th {
+    background: var(--navy);
+    color: var(--white);
+    text-align: left;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid var(--platinum);
+    vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+    background: var(--background);
+}
+
+/* 12. Instructional Videos */
+
+.video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--navy);
+    overflow: hidden;
+    border-radius: var(--radius);
+    margin: 20px 0;
+}
+
+.video-container iframe,
+.video-container video {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* 13. Buttons and Navigation */
+
+button {
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-primary {
+    background: var(--royal-blue);
+    color: var(--white);
+}
+
+.btn-secondary {
+    background: var(--white);
+    color: var(--navy);
+    border-color: var(--navy);
+}
+
+.btn-success {
+    background: var(--success);
+    color: var(--white);
+}
+
+.btn-reset {
+    background: var(--white);
+    color: var(--error);
+    border-color: var(--error);
+}
+
+.btn-full {
+    width: 100%;
+    margin-top: 12px;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--royal-blue);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+/* 14. Feedback and Validation */
+
+.feedback {
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 6px;
+}
+
+.feedback-success {
+    background: #E8F5EC;
+    color: var(--success);
+    border-left: 4px solid var(--success);
+}
+
+.feedback-error {
+    background: #FDECEC;
+    color: var(--error);
+    border-left: 4px solid var(--error);
+}
+
+.invalid-response {
+    border: 2px solid var(--error) !important;
+}
+
+/* 15. Lesson Submission */
+
+.submission-panel {
+    background: var(--light-gold);
+    padding: 25px;
+    border: 1px solid var(--platinum);
+    border-top: 4px solid var(--gold);
+    border-radius: var(--radius);
+    margin-top: 30px;
+}
+
+.report-output {
+    min-height: 250px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: var(--white);
+}
+
+.save-status {
+    font-size: 13px;
+    color: #555555;
+}
+
+/* 16. Institutional Footer */
+
+.lesson-footer {
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 25px 15px;
+    border-top: 5px solid var(--gold);
+}
+
+.footer-motto {
+    color: var(--gold);
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.footer-program {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+/* 17. Responsive Design */
+
+@media (max-width: 600px) {
+    body {
+        padding: 5px;
+    }
+
+    .lesson-content {
+        padding: 15px;
+    }
+
+    .lesson-title {
+        font-size: 25px;
+    }
+
+    .course-name {
+        font-size: 19px;
+    }
+
+    .section-header {
+        padding: 12px;
+    }
+
+    .section-content {
+        padding: 15px;
+    }
+
+    .organizer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .button-group .btn {
+        width: 100%;
+    }
+}
+
+/* 18. Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* END OF MASTER LESSON STYLESHEET */
+</style><link href="../../../assets/css/lesson.css" rel="stylesheet" onerror="document.getElementById('ncctc-style-fallback').media='all'"><script id="ncctc-engine-fallback" type="text/plain">/* ==================================================
+   NCCTC MASTER INTERACTIVE LESSON ENGINE
+   Business, Marketing & Finance
+   Version: 1.1.0
+   ================================================== */
+
+"use strict";
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const sections = Array.from(
+        document.querySelectorAll(".lesson-section")
+    );
+
+    if (!sections.length) return;
+
+    const studentName = document.getElementById("student-name");
+    const progressFill = document.getElementById("progress-fill");
+    const progressText = document.getElementById("progress-text");
+    const reportOutput = document.getElementById("report-output");
+    const generateButton = document.getElementById("generate-report");
+    const copyButton = document.getElementById("copy-report");
+    const resetButton = document.getElementById("reset-lesson");
+    const saveStatus = document.getElementById("save-status");
+
+    const storageKey = "NCCTC-LESSON:" + window.location.pathname;
+
+    const completed = new Set();
+
+    const fields = Array.from(
+        document.querySelectorAll("[data-response]")
+    );
+
+    /* 01. Expandable Lesson Sections */
+
+    function openSection(index) {
+        sections.forEach((section, i) => {
+            const content = section.querySelector(".section-content");
+            const header = section.querySelector(".section-header");
+            const isOpen = i === index;
+
+            if (content) content.hidden = !isOpen;
+
+            if (header) {
+                header.setAttribute("aria-expanded", String(isOpen));
+            }
+        });
+    }
+
+    sections.forEach((section, index) => {
+        const header = section.querySelector(".section-header");
+
+        if (header) {
+            header.addEventListener("click", () => {
+                const content = section.querySelector(".section-content");
+                if (content) {
+                    openSection(content.hidden ? index : -1);
+                }
+            });
+        }
+    });
+
+    /* 02. Response Validation */
+
+    function hasResponse(field) {
+        if (field.type === "checkbox") {
+            return field.checked;
+        }
+
+        if (field.type === "radio") {
+            return fields.some(item =>
+                item.type === "radio" &&
+                item.name === field.name &&
+                item.checked
+            );
+        }
+
+        return String(field.value).trim().length > 0 &&
+               field.checkValidity();
+    }
+
+    function validateSection(section) {
+        const required = Array.from(
+            section.querySelectorAll("[data-response][required]")
+        );
+
+        let valid = true;
+        let firstInvalid = null;
+
+        required.forEach(field => {
+            const answered = hasResponse(field);
+
+            field.classList.toggle("invalid-response", !answered);
+
+            if (!answered) {
+                valid = false;
+                if (!firstInvalid) firstInvalid = field;
+            }
+        });
+
+        if (firstInvalid) firstInvalid.focus();
+
+        return valid;
+    }
+
+    /* 03. Progress Tracking */
+
+    function updateProgress() {
+        const percentage = Math.round(
+            completed.size / sections.length * 100
+        );
+
+        if (progressFill) {
+            progressFill.style.width = percentage + "%";
+            progressFill.setAttribute("aria-valuenow", percentage);
+        }
+
+        if (progressText) {
+            progressText.textContent = percentage + "%";
+        }
+
+        sections.forEach((section, index) => {
+            section.classList.toggle(
+                "completed",
+                completed.has(index)
+            );
+        });
+
+        if (generateButton) {
+            generateButton.disabled =
+                completed.size !== sections.length ||
+                !studentName ||
+                !studentName.value.trim();
+        }
+    }
+
+    /* 04. Complete and Continue */
+
+    sections.forEach((section, index) => {
+        const button = section.querySelector("[data-complete]");
+
+        if (!button) return;
+
+        button.addEventListener("click", () => {
+            if (!validateSection(section)) {
+                alert("Please complete all required responses.");
+                return;
+            }
+
+            completed.add(index);
+
+            updateProgress();
+            saveDraft();
+
+            if (index < sections.length - 1) {
+                openSection(index + 1);
+                sections[index + 1].scrollIntoView({
+                    block: "start"
+                });
+            } else {
+                openSection(-1);
+
+                const submission = document.querySelector(
+                    ".submission-panel"
+                );
+
+                if (submission) {
+                    submission.scrollIntoView({
+                        block: "start"
+                    });
+                }
+            }
+        });
+    });
+
+    /* 05. Automatic Session Saving */
+
+    function saveDraft() {
+        try {
+            const draft = {
+                studentName: studentName ? studentName.value : "",
+                completed: Array.from(completed),
+                responses: fields.map(field => ({
+                    id: field.id,
+                    value: field.value,
+                    checked: field.checked
+                }))
+            };
+
+            sessionStorage.setItem(
+                storageKey,
+                JSON.stringify(draft)
+            );
+
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Draft saved for this browser session.";
+            }
+
+        } catch (error) {
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Automatic saving is unavailable.";
+            }
+        }
+    }
+
+    function restoreDraft() {
+        try {
+            const saved = sessionStorage.getItem(storageKey);
+
+            if (!saved) return;
+
+            const draft = JSON.parse(saved);
+
+            if (studentName) {
+                studentName.value = draft.studentName || "";
+            }
+
+            (draft.responses || []).forEach(response => {
+                const field = fields.find(
+                    item => item.id === response.id
+                );
+
+                if (!field) return;
+
+                field.value = response.value;
+
+                if (
+                    field.type === "checkbox" ||
+                    field.type === "radio"
+                ) {
+                    field.checked = response.checked;
+                }
+            });
+
+            (draft.completed || []).forEach(index => {
+                if (
+                    sections[index] &&
+                    Array.from(sections[index].querySelectorAll(
+                        "[data-response][required]"
+                    )).every(hasResponse)
+                ) {
+                    completed.add(index);
+                }
+            });
+
+        } catch (error) {
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Previous draft could not be restored.";
+            }
+        }
+    }
+
+    /* 06. Monitor Response Changes */
+
+    function clearReport() {
+        if (reportOutput) reportOutput.value = "";
+        if (copyButton) copyButton.disabled = true;
+    }
+
+    function responseChanged(field) {
+        field.classList.remove("invalid-response");
+
+        const section = field.closest(".lesson-section");
+        const index = sections.indexOf(section);
+
+        if (index >= 0) {
+            completed.delete(index);
+        }
+
+        clearReport();
+        updateProgress();
+        saveDraft();
+    }
+
+    fields.forEach(field => {
+        field.addEventListener("input", () => responseChanged(field));
+        field.addEventListener("change", () => responseChanged(field));
+    });
+
+    if (studentName) {
+        studentName.addEventListener("input", () => {
+            clearReport();
+            updateProgress();
+            saveDraft();
+        });
+    }
+
+    /* 07. Practice Knowledge Check Feedback */
+
+    document.querySelectorAll("[data-check-answer]").forEach(button => {
+        button.addEventListener("click", () => {
+            const question = button.closest("[data-question]");
+
+            if (!question) return;
+
+            const selected = question.querySelector(
+                'input[type="radio"]:checked'
+            );
+
+            const feedback = question.querySelector(".feedback");
+
+            if (!feedback) return;
+
+            feedback.hidden = false;
+
+            if (!selected) {
+                feedback.textContent = "Select an answer first.";
+                feedback.className = "feedback feedback-error";
+                return;
+            }
+
+            const correct = selected.dataset.correct === "true";
+
+            feedback.textContent = correct
+                ? "Correct. Well done!"
+                : "Review the instructional material and try again.";
+
+            feedback.className = correct
+                ? "feedback feedback-success"
+                : "feedback feedback-error";
+        });
+    });
+
+    /* 08. Generate Student Response Report */
+
+    function generateReport() {
+        if (!studentName || !studentName.value.trim()) {
+            alert("Please enter your full name.");
+            if (studentName) studentName.focus();
+            return;
+        }
+
+        if (completed.size !== sections.length) {
+            alert("Complete every lesson section first.");
+            return;
+        }
+
+        for (let i = 0; i < sections.length; i++) {
+            const required = Array.from(
+                sections[i].querySelectorAll(
+                    "[data-response][required]"
+                )
+            );
+
+            if (!required.every(hasResponse)) {
+                completed.delete(i);
+                openSection(i);
+                validateSection(sections[i]);
+                updateProgress();
+                saveDraft();
+                return;
+            }
+        }
+
+        const lessonTitle =
+            document.querySelector(".lesson-title")?.textContent.trim()
+            || document.title;
+
+        const lessonIdentifier =
+            document.querySelector(".lesson-identifier")?.textContent.trim()
+            || "";
+
+        const lines = [
+            "NCCTC INTERACTIVE LESSON RESPONSE REPORT",
+            "========================================",
+            "",
+            "Student: " + studentName.value.trim(),
+            "Lesson: " + lessonTitle,
+            "Identifier: " + lessonIdentifier,
+            "Report Generated: " + new Date().toLocaleString(),
+            "Sections Completed: " + completed.size +
+                " of " + sections.length,
+            ""
+        ];
+
+        sections.forEach((section, index) => {
+            const title =
+                section.querySelector(".section-title")?.textContent.trim()
+                || "Section " + (index + 1);
+
+            lines.push("----------------------------------------");
+            lines.push((index + 1) + ". " + title);
+            lines.push("");
+
+            section.querySelectorAll("[data-response]").forEach(field => {
+
+                if (field.type === "radio" && !field.checked) return;
+
+                const label =
+                    field.dataset.label ||
+                    field.name ||
+                    field.id ||
+                    "Response";
+
+                let answer = field.value.trim();
+
+                if (field.type === "checkbox") {
+                    answer = field.checked ? "Yes" : "No";
+                }
+
+                lines.push(label + ":");
+                lines.push(answer || "Not answered");
+                lines.push("");
+            });
+        });
+
+        lines.push("END OF STUDENT RESPONSE REPORT");
+        lines.push("LEARN • APPLY • ACHIEVE");
+
+        if (reportOutput) {
+            reportOutput.value = lines.join("\n");
+        }
+
+        if (copyButton) copyButton.disabled = false;
+
+        saveDraft();
+    }
+
+    if (generateButton) {
+        generateButton.addEventListener("click", generateReport);
+    }
+
+    /* 09. Copy Report for Canvas Submission */
+
+    if (copyButton) {
+        copyButton.addEventListener("click", async () => {
+            if (!reportOutput || !reportOutput.value) return;
+
+            try {
+                await navigator.clipboard.writeText(
+                    reportOutput.value
+                );
+
+                alert(
+                    "Report copied. Paste it into your Canvas assignment."
+                );
+
+            } catch (error) {
+                reportOutput.focus();
+                reportOutput.select();
+
+                alert(
+                    "Press Ctrl+C or Command+C to copy your selected report."
+                );
+            }
+        });
+    }
+
+    /* 10. Reset Lesson */
+
+    if (resetButton) {
+        resetButton.addEventListener("click", () => {
+
+            const confirmed = confirm(
+                "Reset this lesson? All current responses will be erased."
+            );
+
+            if (!confirmed) return;
+
+            fields.forEach(field => {
+                if (
+                    field.type === "checkbox" ||
+                    field.type === "radio"
+                ) {
+                    field.checked = false;
+                } else {
+                    field.value = "";
+                }
+
+                field.classList.remove("invalid-response");
+            });
+
+            if (studentName) studentName.value = "";
+
+            document.querySelectorAll(".feedback").forEach(feedback => {
+                feedback.textContent = "";
+                feedback.hidden = true;
+            });
+
+            completed.clear();
+            clearReport();
+
+            try {
+                sessionStorage.removeItem(storageKey);
+            } catch (error) {
+                // Continue resetting if storage is unavailable.
+            }
+
+            updateProgress();
+            openSection(0);
+
+            if (saveStatus) {
+                saveStatus.textContent = "Lesson reset.";
+            }
+
+            window.scrollTo(0, 0);
+        });
+    }
+/* 10A. Finish Lesson and Clear Responses */
+
+const submissionPanel = document.querySelector(".submission-panel");
+
+if (submissionPanel && resetButton) {
+
+    const finishPanel = document.createElement("div");
+
+    finishPanel.className = "instructions";
+    finishPanel.style.marginTop = "25px";
+
+    finishPanel.innerHTML = `
+        <h3>Finish Your Lesson</h3>
+
+        <p>After submitting your student response report
+        in Canvas, confirm your submission below.</p>
+
+        <label style="display:flex; align-items:flex-start;
+                      gap:10px; font-weight:normal;">
+
+            <input type="checkbox"
+                   id="confirm-canvas-submission"
+                   style="margin-top:6px;">
+
+            <span>I have successfully submitted my
+            assignment in Canvas.</span>
+
+        </label>
+
+        <button type="button"
+                id="finish-lesson"
+                class="btn btn-success btn-full"
+                disabled>
+
+            Finish Lesson and Clear Responses
+
+        </button>
+
+        <p id="finish-status"
+           role="status"
+           aria-live="polite"></p>
+    `;
+
+    submissionPanel.appendChild(finishPanel);
+
+    const confirmation = document.getElementById(
+        "confirm-canvas-submission"
+    );
+
+    const finishButton = document.getElementById(
+        "finish-lesson"
+    );
+
+    const finishStatus = document.getElementById(
+        "finish-status"
+    );
+
+    function updateFinishButton() {
+        finishButton.disabled =
+            !confirmation.checked ||
+            completed.size !== sections.length ||
+            !reportOutput ||
+            !reportOutput.value.trim();
+    }
+
+    confirmation.addEventListener(
+        "change", updateFinishButton
+    );
+
+    if (generateButton) {
+        generateButton.addEventListener(
+            "click", updateFinishButton
+        );
+    }
+
+    fields.forEach(field => {
+        field.addEventListener("input", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+
+        field.addEventListener("change", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+    });
+
+    if (studentName) {
+        studentName.addEventListener("input", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+    }
+
+    resetButton.addEventListener("click", () => {
+        confirmation.checked = false;
+        finishStatus.textContent = "";
+        updateFinishButton();
+    });
+
+    finishButton.addEventListener("click", () => {
+
+        if (finishButton.disabled) return;
+
+        const confirmed = confirm(
+            "Have you successfully submitted your report " +
+            "in Canvas? Your lesson responses will now " +
+            "be permanently cleared from this session."
+        );
+
+        if (!confirmed) return;
+
+        fields.forEach(field => {
+
+            if (
+                field.type === "checkbox" ||
+                field.type === "radio"
+            ) {
+                field.checked = false;
+            } else {
+                field.value = "";
+            }
+
+            field.classList.remove("invalid-response");
+        });
+
+        if (studentName) studentName.value = "";
+
+        document.querySelectorAll(".feedback")
+            .forEach(feedback => {
+                feedback.textContent = "";
+                feedback.hidden = true;
+            });
+
+        completed.clear();
+        clearReport();
+
+        try {
+            sessionStorage.removeItem(storageKey);
+        } catch (error) {
+            // Continue clearing visible responses.
+        }
+
+        confirmation.checked = false;
+
+        updateProgress();
+        updateFinishButton();
+        openSection(-1);
+
+        if (saveStatus) {
+            saveStatus.textContent = "Lesson responses cleared.";
+        }
+
+        finishStatus.className =
+            "feedback feedback-success";
+
+        finishStatus.textContent =
+            "Lesson finished. Your responses have been " +
+            "cleared. You may proceed to your next " +
+            "Canvas activity.";
+    });
+}
+
+    /* 11. Initialize Lesson */
+
+    restoreDraft();
+    clearReport();
+    updateProgress();
+
+    const firstIncomplete = sections.findIndex(
+        (section, index) => !completed.has(index)
+    );
+
+    openSection(firstIncomplete);
+
+});
+
+/* END OF MASTER INTERACTIVE LESSON ENGINE */
+</script><script defer src="../../../assets/js/lesson.js" onerror="var fallback=document.createElement('script');fallback.textContent=document.getElementById('ncctc-engine-fallback').textContent;document.head.appendChild(fallback);"></script></head><body><div class="lesson-container"><header class="lesson-header"><p class="school-name">Noxubee County Career &amp; Technical Center</p><p class="course-name">Business, Marketing &amp; Finance I</p><hr class="gold-divider"><h1 class="lesson-title">Economic Incentives in Action: The Minimum Wage Challenge</h1><p class="lesson-identifier">Module 22 | Day 04</p><p class="lesson-duration">45 Minutes • Practical Application • 25 Daily Points</p></header><main class="lesson-content"><noscript>JavaScript is required to complete this lesson. Contact your instructor.</noscript><div class="essential-question"><strong>Essential Question</strong><p>How might a hypothetical increase in minimum wages influence households, businesses, and economic decisions?</p></div><div class="learning-objectives"><strong>Learning Objectives</strong><p>Calculate the direct effects of a hypothetical $5-per-hour minimum wage increase on employee gross earnings and business wage expenses; compare possible positive and negative effects on households and businesses; communicate findings in a short multimedia presentation; and justify a responsible business response.</p></div><div class="student-information"><label for="student-name">Student Name</label><input autocomplete="off" id="student-name" required="" type="text"><p class="save-status" id="save-status" role="status">Draft saving is limited to this browser session. On a shared computer, select Finish Lesson and Clear Responses after confirming submission in Canvas, then close the tab when finished.</p></div><div class="progress-container"><div class="progress-heading"><span>Lesson Progress</span><span id="progress-text">0%</span></div><div class="progress-track"><div aria-label="Lesson completion" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="progress-fill" id="progress-fill" role="progressbar"></div></div></div><section class="lesson-section"><button aria-controls="section-1" aria-expanded="true" class="section-header" type="button"><span class="section-number">01</span><span class="section-heading"><span class="section-title">Bell Ringer</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-1"><p>A hypothetical employee earns $10 per hour and works 25 hours each week. Suppose the hourly wage increases by $5 and the employee works the same number of hours.</p><div class="table-wrapper"><table><caption>Weekly wage example</caption><thead><tr><th scope="col">Original hourly wage</th><th scope="col">Hourly increase</th><th scope="col">Weekly hours</th></tr></thead><tbody><tr><td>$10</td><td>$5</td><td>25</td></tr></tbody></table></div><div class="response-group"><label for="bell">Calculate weekly gross pay before and after the increase. Find the difference. Show your work.</label><textarea data-label="Calculate weekly gross pay before and after the increase. Find the difference. Show your work." data-response="" id="bell" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-2" aria-expanded="false" class="section-header" type="button"><span class="section-number">02</span><span class="section-heading"><span class="section-title">Know and Want to Know</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" hidden="" id="section-2"><div class="response-group"><label for="know">What do you know about how wages affect the money that employees earn and businesses spend?</label><textarea data-label="What do you know about how wages affect the money that employees earn and businesses spend?" data-response="" id="know" required></textarea></div><div class="response-group"><label for="want">What would you like to learn about how households and businesses might respond when wages increase?</label><textarea data-label="What would you like to learn about how households and businesses might respond when wages increase?" data-response="" id="want" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-3" aria-expanded="false" class="section-header" type="button"><span class="section-number">03</span><span class="section-heading"><span class="section-title">Reading and Worked Examples</span><span class="section-duration">7 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" hidden="" id="section-3"><div class="instructions"><strong>Practical application</strong><p>Read and discuss the worked example before completing the simulator. All figures are hypothetical, not current wage law or predictions.</p></div><p>In earlier lessons, you learned that rewards and costs influence voluntary choices. Wages provide an incentive for employees to work and are a cost for employers. A minimum wage is a wage floor for workers covered by the applicable rule. A change in that floor can change how much affected employees earn and what businesses spend on wages.</p><div class="table-wrapper"><table><caption>Key vocabulary</caption><thead><tr><th scope="col">Term</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>Minimum wage</td><td>The lowest hourly wage permitted under an applicable rule for covered workers.</td></tr><tr><td>Gross pay</td><td>Employee earnings before taxes and other deductions.</td></tr><tr><td>Direct wage expense</td><td>The amount a business pays employees in wages, excluding other payroll or operating costs.</td></tr><tr><td>Household purchasing power</td><td>What a household can buy with its available money, which also depends on prices.</td></tr><tr><td>Unintended consequence</td><td>A result that may occur but was not the initial goal.</td></tr></tbody></table></div><h3>Compare the two perspectives</h3><p>If hourly pay increases by $5 and the hours worked stay the same, every affected employee earns $5 more for each hour worked, before deductions. The business pays $5 more for each affected employee-hour. Higher earnings could help households afford goods or save more; workers might also lose hours if a business changes staffing. Businesses might benefit from better employee retention or stronger customer spending; they might also face higher expenses or adjust prices or work schedules. These possible outcomes depend on decisions and conditions and are not guaranteed.</p><div class="guided-example"><strong>Worked example</strong><p>Four affected employees each work 25 hours at $10 per hour. Each earns $250 gross per week and the business pays $1,000 in direct wages. At $15 per hour, each earns $375 and the business pays $1,500. The increase is $125 per employee and $500 for the business each week if hours and staffing stay the same. The amounts exclude taxes, benefits, overtime and other expenses.</p><p>Weekly gross pay = hourly wage × hours. Weekly business direct wage expense = hourly wage × hours × number of affected employees.</p></div><div class="response-group"><label for="reading">Under the conditions of the worked example, identify one result that is mathematically certain and one possible behavioral response that is not guaranteed.</label><textarea data-label="Under the conditions of the worked example, identify one result that is mathematically certain and one possible behavioral response that is not guaranteed." data-response="" id="reading" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-4" aria-expanded="false" class="section-header" type="button"><span class="section-number">04</span><span class="section-heading"><span class="section-title">Interactive Wage Increase Simulator</span><span class="section-duration">10 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" hidden="" id="section-4"><p>Assume the hypothetical minimum wage rises by $5 per hour. All modeled employees earn exactly the old minimum wage and receive the full increase. Every employee works the same number of hours before and after, staffing stays the same, and there is no overtime. These are examples, not actual payroll data or forecasts.</p><div class="organizer-card"><h3>Minimum Wage Simulator</h3><label for="wage">Hypothetical starting hourly minimum wage</label><select data-label="Hypothetical starting hourly minimum wage" data-response="" id="wage" required><option value="">Choose one</option><option value="10">$10 per hour</option><option value="12">$12 per hour</option><option value="15">$15 per hour</option></select><label for="hours">Weekly hours per affected employee</label><select data-label="Weekly hours per affected employee" data-response="" id="hours" required><option value="">Choose one</option><option value="20">20 hours</option><option value="25">25 hours</option><option value="40">40 hours</option></select><label for="employees">Number of affected employees</label><select data-label="Number of affected employees" data-response="" id="employees" required><option value="">Choose one</option><option value="2">2 employees</option><option value="4">4 employees</option><option value="6">6 employees</option></select><div class="table-wrapper"><table><caption>Weekly wage comparison</caption><thead><tr><th scope="col">Measure</th><th scope="col">Before increase</th><th scope="col">After increase</th><th scope="col">Difference</th></tr></thead><tbody><tr><td>Hourly wage</td><td id="hourly-before">—</td><td id="hourly-after">—</td><td id="hourly-difference">—</td></tr><tr><td>Gross pay per employee</td><td id="gross-before">—</td><td id="gross-after">—</td><td id="gross-difference">—</td></tr><tr><td>Direct business wage expense</td><td id="expense-before">—</td><td id="expense-after">—</td><td id="expense-difference">—</td></tr></tbody></table></div><p id="wage-feedback" role="status" aria-live="polite">Select all three inputs to calculate results.</p><p><strong>Note:</strong> Gross pay is not take-home pay. Direct wages exclude payroll taxes, benefits, and other costs.</p></div><div class="organizer-card" aria-label="Weekly direct business wages chart"><h3>Weekly direct business wage expense</h3><p>Before: <strong id="bar-before-label">—</strong></p><div style="background:#D5DBE2;height:22px;border-radius:4px;overflow:hidden"><div id="bar-before" style="background:#2457A7;height:22px;width:0%"></div></div><p>After: <strong id="bar-after-label">—</strong></p><div style="background:#D5DBE2;height:22px;border-radius:4px;overflow:hidden"><div id="bar-after" style="background:#BE902F;height:22px;width:0%"></div></div><p id="bar-detail" role="status">Choose all three inputs to compare the wage expense.</p></div><div class="response-group"><label for="compare">Test at least two possible combinations. Record your chosen hourly wage, hours, and number of employees. Calculate the increase in weekly gross pay per employee and total weekly direct business wage expense. Leave your chosen combination selected for the presentation.</label><textarea data-label="Test at least two possible combinations. Record your chosen hourly wage, hours, and number of employees. Calculate the increase in weekly gross pay per employee and total weekly direct business wage expense. Leave your chosen combination selected for the presentation." data-response="" id="compare" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-5" aria-expanded="false" class="section-header" type="button"><span class="section-number">05</span><span class="section-heading"><span class="section-title">Mid-Lesson Check-In</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" hidden="" id="section-5"><fieldset data-question=""><legend>An affected worker earns $5 more per hour and works 20 hours per week. How much does weekly gross pay increase if hours stay the same?</legend><label><input data-correct="false" data-label="An affected worker earns $5 more per hour and works 20 hours per week. How much does weekly gross pay increase if hours stay the same?" data-response="" id="q1-0" name="q1" required type="radio" value="$25"> $25</label><label><input data-correct="true" data-label="An affected worker earns $5 more per hour and works 20 hours per week. How much does weekly gross pay increase if hours stay the same?" data-response="" id="q1-1" name="q1" required type="radio" value="$100"> $100</label><label><input data-correct="false" data-label="An affected worker earns $5 more per hour and works 20 hours per week. How much does weekly gross pay increase if hours stay the same?" data-response="" id="q1-2" name="q1" required type="radio" value="$500"> $500</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><fieldset data-question=""><legend>Which is a possible business response rather than a guaranteed arithmetic result?</legend><label><input data-correct="false" data-label="Which is a possible business response rather than a guaranteed arithmetic result?" data-response="" id="q2-0" name="q2" required type="radio" value="Direct hourly wage expense rises by $5 for each affected employee-hour."> Direct hourly wage expense rises by $5 for each affected employee-hour.</label><label><input data-correct="false" data-label="Which is a possible business response rather than a guaranteed arithmetic result?" data-response="" id="q2-1" name="q2" required type="radio" value="Gross pay increases by $5 per hour worked if all hours remain unchanged."> Gross pay increases by $5 per hour worked if all hours remain unchanged.</label><label><input data-correct="true" data-label="Which is a possible business response rather than a guaranteed arithmetic result?" data-response="" id="q2-2" name="q2" required type="radio" value="The business adjusts staffing or prices."> The business adjusts staffing or prices.</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><fieldset data-question=""><legend>Which information is excluded from the simulator?</legend><label><input data-correct="true" data-label="Which information is excluded from the simulator?" data-response="" id="q3-0" name="q3" required type="radio" value="Payroll taxes, benefits, and other operating costs"> Payroll taxes, benefits, and other operating costs</label><label><input data-correct="false" data-label="Which information is excluded from the simulator?" data-response="" id="q3-1" name="q3" required type="radio" value="Hourly wage"> Hourly wage</label><label><input data-correct="false" data-label="Which information is excluded from the simulator?" data-response="" id="q3-2" name="q3" required type="radio" value="Number of affected employees"> Number of affected employees</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-6" aria-expanded="false" class="section-header" type="button"><span class="section-number">06</span><span class="section-heading"><span class="section-title">Multimedia Economic Impact Presentation</span><span class="section-duration">12 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" hidden="" id="section-6"><p>Complete the three-slide mini-presentation directly within this lesson. Your selected data from Section 04 automatically populates the chart and numeric comparison. Add concise, presentation-ready captions and explanations in your own words. The report will include your selected data, written calculation, and slide responses, so no separate file upload is required.</p><div class="organizer-card"><h3>Slide 01 – What Changed?</h3><p>Selected scenario: <strong id="presentation-scenario">Choose your combination in Section 04.</strong></p><p><strong>Visual evidence: weekly direct business wage expense</strong></p><p>Before: <strong id="presentation-before-label">—</strong></p><div style="background:#D5DBE2;height:20px;border-radius:4px;overflow:hidden"><div id="presentation-before" style="height:20px;width:0%;background:#2457A7"></div></div><p>After: <strong id="presentation-after-label">—</strong></p><div style="background:#D5DBE2;height:20px;border-radius:4px;overflow:hidden"><div id="presentation-after" style="height:20px;width:0%;background:#BE902F"></div></div><p id="presentation-gross">Employee gross earnings: —</p><div class="response-group"><label for="slide1">Caption: Summarize what the chart shows. Explain the assumptions that make these calculated changes certain.</label><textarea data-label="Caption: Summarize what the chart shows. Explain the assumptions that make these calculated changes certain." data-response="" id="slide1" required></textarea></div></div><div class="organizer-card"><h3>Slide 02 – Household Effects</h3><div class="response-group"><label for="household-positive">Describe one possible positive effect of the wage increase on household decisions and why it might occur.</label><textarea data-label="Describe one possible positive effect of the wage increase on household decisions and why it might occur." data-response="" id="household-positive" required></textarea></div><div class="response-group"><label for="household-negative">Describe one possible negative effect or trade-off for households and why it might occur.</label><textarea data-label="Describe one possible negative effect or trade-off for households and why it might occur." data-response="" id="household-negative" required></textarea></div></div><div class="organizer-card"><h3>Slide 03 – Business Effects</h3><div class="response-group"><label for="business-positive">Describe one possible positive effect of the wage increase on the business and why it might occur.</label><textarea data-label="Describe one possible positive effect of the wage increase on the business and why it might occur." data-response="" id="business-positive" required></textarea></div><div class="response-group"><label for="business-negative">Describe one possible negative effect or trade-off for the business and why it might occur.</label><textarea data-label="Describe one possible negative effect or trade-off for the business and why it might occur." data-response="" id="business-negative" required></textarea></div></div><p><strong>Present:</strong> Briefly share your chart and your most important household and business findings with an assigned partner or your instructor, as directed. Distinguish the numerical results from outcomes that may or may not happen.</p><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-7" aria-expanded="false" class="section-header" type="button"><span class="section-number">07</span><span class="section-heading"><span class="section-title">Business Recommendation</span><span class="section-duration">4 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" hidden="" id="section-7"><p>Consider a hypothetical business facing the wage increase. You could propose an adjustment to prices, work organization, productivity, or staffing, but you must explain the trade-offs and consider employees and customers.</p><div class="response-group"><label for="recommend">Recommend one responsible business response based on your chosen scenario. Explain its possible benefit and drawback, how it could affect both workers and customers, and one piece of evidence you would need before implementing it.</label><textarea data-label="Recommend one responsible business response based on your chosen scenario. Explain its possible benefit and drawback, how it could affect both workers and customers, and one piece of evidence you would need before implementing it." data-response="" id="recommend" required></textarea></div><p>These are planning decisions only. The activity does not authorize purchases, sales, wage policies, staffing decisions, or commitments to customers.</p><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-8" aria-expanded="false" class="section-header" type="button"><span class="section-number">08</span><span class="section-heading"><span class="section-title">End-of-Lesson Reflection</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" hidden="" id="section-8"><div class="response-group"><label for="exit">Explain why the same $5 hourly increase can create both incentives and trade-offs for households and businesses. What is one important question you would still need to investigate?</label><textarea data-label="Explain why the same $5 hourly increase can create both incentives and trade-offs for households and businesses. What is one important question you would still need to investigate?" data-response="" id="exit" required></textarea></div><div class="learning-note"><strong>Prepare for tomorrow’s combined competency test.</strong><p>The ungraded Modules 21 and 22 Weekly Learning and Study Guide is scheduled to open today, Thursday, January 28, at 3:00 p.m. and close Friday, January 29, at 10:00 a.m. No submission is required. The 25-question, 100-point, 45-minute assessment on Unit 03, Competencies 2 and 3, will be proctored during class tomorrow. The Enterprise Challenge and optional Innovation Exchange collaboration close Friday, January 29, at 11:59 p.m. Follow the instructor’s directions and your Canvas settings. All times are Central Time.</p></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="submission-panel"><h2>Lesson Submission</h2><p>Complete all eight sections. Generate and copy your report, paste it into the Canvas assignment text entry, and submit. Verify successful submission in Canvas, then select Finish Lesson and Clear Responses below. Do not clear your responses before submitting.</p><div class="button-group"><button class="btn btn-primary" disabled id="generate-report" type="button">Generate Report</button><button class="btn btn-success" disabled id="copy-report" type="button">Copy Report</button></div><label for="report-output">Student Response Report</label><textarea class="report-output" id="report-output" readonly></textarea><button class="btn btn-reset btn-full" id="reset-lesson" type="button">Reset Lesson</button></section></main><footer class="lesson-footer"><p class="footer-motto">LEARN • APPLY • ACHIEVE</p><p class="footer-program">NCCTC Innovation and Multimedia Business Laboratory</p><p>Business, Marketing &amp; Finance I</p></footer></div><script>
+/* Module 22 Day 04 – lesson-specific wage simulator and slide visuals; shared lesson engine unchanged. */
+(function () {
+    "use strict";
+    function outcomes(w,h,n) {
+        if (![10,12,15].includes(w) || ![20,25,40].includes(h) || ![2,4,6].includes(n)) return null;
+        return {hourly:[w,w+5,5],gross:[w*h,(w+5)*h,5*h],expense:[w*h*n,(w+5)*h*n,5*h*n]};
+    }
+    function attach() {
+        const controls=["wage","hours","employees"].map(id=>document.getElementById(id));
+        const put=(id,value)=>{document.getElementById(id).textContent=value;};
+        const money=n=>"$"+n.toFixed(2);
+        function bars(prefix, before, after) {
+            const valid = typeof before==="number" && after>0;
+            document.getElementById(prefix+"-before").style.width=valid?(100*before/after)+"%":"0%";
+            document.getElementById(prefix+"-after").style.width=valid?"100%":"0%";
+            put(prefix+"-before-label",valid?money(before):"—");
+            put(prefix+"-after-label",valid?money(after):"—");
+        }
+        function update() {
+            const [w,h,n]=controls.map(x=>Number(x.value));
+            const result=controls.some(x=>x.value==="")?null:outcomes(w,h,n);
+            ["hourly","gross","expense"].forEach(key=>["before","after","difference"].forEach((period,i)=>put(key+"-"+period,result?money(result[key][i]):"—")));
+            bars("bar",result?.expense[0],result?.expense[1]);
+            bars("presentation",result?.expense[0],result?.expense[1]);
+            put("wage-feedback",result?"Compare the direct calculated effects with possible behavioral responses.":"Select all three inputs to calculate results.");
+            put("bar-detail",result?"Change in weekly direct business wage expense: "+money(result.expense[2])+".":"Choose all three inputs to compare the wage expense.");
+            put("presentation-scenario",result?money(w)+" to "+money(w+5)+" per hour; "+h+" hours per employee; "+n+" affected employees.":"Choose your combination in Section 04.");
+            put("presentation-gross",result?"Employee gross earnings: "+money(result.gross[0])+" before; "+money(result.gross[1])+" after; increase "+money(result.gross[2])+".":"Employee gross earnings: —");
+        }
+        controls.forEach(control=>{control.addEventListener("change",update);control.addEventListener("input",update);});
+        ["reset-lesson","finish-lesson"].forEach(id=>{const button=document.getElementById(id);if(button)button.addEventListener("click",update);});
+        update();
+    }
+    window.addEventListener("load",attach);
+}());
+</script></body></html>
