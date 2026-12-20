@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<!-- NCCTC Module 22 Day 03 | Version 1.0.0 | Standards: 2025 Mississippi Business, Marketing and Finance curriculum, Unit 03 Competency 3, DOK 3 (scaffolded instruction; applied reasoning). Source design: approved Module 21 Day 01; shared lesson.css v1.0.0 and lesson.js v1.1.0. Dormant offline fallbacks mirror shared assets. --><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1" name="viewport"><title>BMF I | Module 22 | Positive and Negative Economic Incentives</title><style id="ncctc-style-fallback" media="not all">/* ==================================================
+   NCCTC MASTER INTERACTIVE LESSON STYLESHEET
+   Business, Marketing & Finance
+   Version: 1.0.0
+   ================================================== */
+
+/* 01. Institutional Branding */
+
+:root {
+    --navy: #040F26;
+    --gold: #BE902F;
+    --royal-blue: #2457A7;
+    --light-blue: #EAF0F6;
+    --light-gold: #F8F5ED;
+    --platinum: #D5DBE2;
+    --white: #FFFFFF;
+    --background: #F2F4F6;
+    --text: #222222;
+    --success: #287A45;
+    --error: #B42318;
+    --radius: 8px;
+}
+
+/* 02. Global Layout */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 16px;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.lesson-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+/* 03. Institutional Header */
+
+.lesson-header {
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 30px 20px;
+    border-bottom: 5px solid var(--gold);
+}
+
+.school-name {
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.course-name {
+    font-size: 22px;
+    margin: 12px 0;
+}
+
+.lesson-title {
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.lesson-identifier {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.lesson-duration {
+    font-size: 14px;
+}
+
+.gold-divider {
+    border: 0;
+    border-top: 2px solid var(--gold);
+    margin: 20px auto;
+    width: 85%;
+}
+
+/* 04. Main Lesson Content */
+
+.lesson-content {
+    padding: 25px;
+}
+
+h2 {
+    color: var(--navy);
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 8px;
+}
+
+h3, h4 {
+    color: var(--navy);
+}
+
+/* 05. Instructional Panels */
+
+.essential-question,
+.learning-objectives,
+.instructor-checkpoint {
+    background: var(--light-gold);
+    border-left: 5px solid var(--gold);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+.instructions,
+.learning-note,
+.guided-example {
+    background: var(--light-blue);
+    border-left: 5px solid var(--royal-blue);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+/* 06. Student Information */
+
+.student-information {
+    padding: 20px;
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 6px;
+}
+
+/* 07. Progress Indicator */
+
+.progress-container {
+    margin: 20px 0 25px;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    background: var(--platinum);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--gold);
+    transition: width 0.3s ease;
+}
+
+/* 08. Expandable Lesson Sections */
+
+.lesson-section {
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 18px;
+    background: var(--white);
+    color: var(--navy);
+    text-align: left;
+    border: 0;
+    cursor: pointer;
+}
+
+.section-header:hover {
+    background: var(--light-blue);
+}
+
+.section-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background: var(--navy);
+    color: var(--gold);
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+.section-heading {
+    flex: 1;
+}
+
+.section-title {
+    display: block;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.section-duration {
+    display: block;
+    color: #555555;
+    font-size: 13px;
+}
+
+.section-content {
+    padding: 20px;
+    border-top: 1px solid var(--platinum);
+}
+
+.section-content[hidden] {
+    display: none;
+}
+
+.lesson-section.completed {
+    border-color: var(--success);
+}
+
+.lesson-section.completed .section-number {
+    background: var(--success);
+    color: var(--white);
+}
+
+/* 09. Student Response Fields */
+
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #929CAA;
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 16px;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: var(--royal-blue);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid var(--royal-blue);
+    outline-offset: 2px;
+}
+
+.response-group {
+    margin-bottom: 20px;
+}
+
+/* 10. Vocabulary and Graphic Organizers */
+
+.vocabulary-card,
+.organizer-card {
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin: 15px 0;
+}
+
+.vocabulary-term {
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.organizer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+/* 11. Instructional Tables */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th {
+    background: var(--navy);
+    color: var(--white);
+    text-align: left;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid var(--platinum);
+    vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+    background: var(--background);
+}
+
+/* 12. Instructional Videos */
+
+.video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--navy);
+    overflow: hidden;
+    border-radius: var(--radius);
+    margin: 20px 0;
+}
+
+.video-container iframe,
+.video-container video {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* 13. Buttons and Navigation */
+
+button {
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-primary {
+    background: var(--royal-blue);
+    color: var(--white);
+}
+
+.btn-secondary {
+    background: var(--white);
+    color: var(--navy);
+    border-color: var(--navy);
+}
+
+.btn-success {
+    background: var(--success);
+    color: var(--white);
+}
+
+.btn-reset {
+    background: var(--white);
+    color: var(--error);
+    border-color: var(--error);
+}
+
+.btn-full {
+    width: 100%;
+    margin-top: 12px;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--royal-blue);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+/* 14. Feedback and Validation */
+
+.feedback {
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 6px;
+}
+
+.feedback-success {
+    background: #E8F5EC;
+    color: var(--success);
+    border-left: 4px solid var(--success);
+}
+
+.feedback-error {
+    background: #FDECEC;
+    color: var(--error);
+    border-left: 4px solid var(--error);
+}
+
+.invalid-response {
+    border: 2px solid var(--error) !important;
+}
+
+/* 15. Lesson Submission */
+
+.submission-panel {
+    background: var(--light-gold);
+    padding: 25px;
+    border: 1px solid var(--platinum);
+    border-top: 4px solid var(--gold);
+    border-radius: var(--radius);
+    margin-top: 30px;
+}
+
+.report-output {
+    min-height: 250px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: var(--white);
+}
+
+.save-status {
+    font-size: 13px;
+    color: #555555;
+}
+
+/* 16. Institutional Footer */
+
+.lesson-footer {
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 25px 15px;
+    border-top: 5px solid var(--gold);
+}
+
+.footer-motto {
+    color: var(--gold);
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.footer-program {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+/* 17. Responsive Design */
+
+@media (max-width: 600px) {
+    body {
+        padding: 5px;
+    }
+
+    .lesson-content {
+        padding: 15px;
+    }
+
+    .lesson-title {
+        font-size: 25px;
+    }
+
+    .course-name {
+        font-size: 19px;
+    }
+
+    .section-header {
+        padding: 12px;
+    }
+
+    .section-content {
+        padding: 15px;
+    }
+
+    .organizer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .button-group .btn {
+        width: 100%;
+    }
+}
+
+/* 18. Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* END OF MASTER LESSON STYLESHEET */
+</style><link href="../../../assets/css/lesson.css" rel="stylesheet" onerror="document.getElementById('ncctc-style-fallback').media='all'"><script id="ncctc-engine-fallback" type="text/plain">/* ==================================================
+   NCCTC MASTER INTERACTIVE LESSON ENGINE
+   Business, Marketing & Finance
+   Version: 1.1.0
+   ================================================== */
+
+"use strict";
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const sections = Array.from(
+        document.querySelectorAll(".lesson-section")
+    );
+
+    if (!sections.length) return;
+
+    const studentName = document.getElementById("student-name");
+    const progressFill = document.getElementById("progress-fill");
+    const progressText = document.getElementById("progress-text");
+    const reportOutput = document.getElementById("report-output");
+    const generateButton = document.getElementById("generate-report");
+    const copyButton = document.getElementById("copy-report");
+    const resetButton = document.getElementById("reset-lesson");
+    const saveStatus = document.getElementById("save-status");
+
+    const storageKey = "NCCTC-LESSON:" + window.location.pathname;
+
+    const completed = new Set();
+
+    const fields = Array.from(
+        document.querySelectorAll("[data-response]")
+    );
+
+    /* 01. Expandable Lesson Sections */
+
+    function openSection(index) {
+        sections.forEach((section, i) => {
+            const content = section.querySelector(".section-content");
+            const header = section.querySelector(".section-header");
+            const isOpen = i === index;
+
+            if (content) content.hidden = !isOpen;
+
+            if (header) {
+                header.setAttribute("aria-expanded", String(isOpen));
+            }
+        });
+    }
+
+    sections.forEach((section, index) => {
+        const header = section.querySelector(".section-header");
+
+        if (header) {
+            header.addEventListener("click", () => {
+                const content = section.querySelector(".section-content");
+                if (content) {
+                    openSection(content.hidden ? index : -1);
+                }
+            });
+        }
+    });
+
+    /* 02. Response Validation */
+
+    function hasResponse(field) {
+        if (field.type === "checkbox") {
+            return field.checked;
+        }
+
+        if (field.type === "radio") {
+            return fields.some(item =>
+                item.type === "radio" &&
+                item.name === field.name &&
+                item.checked
+            );
+        }
+
+        return String(field.value).trim().length > 0 &&
+               field.checkValidity();
+    }
+
+    function validateSection(section) {
+        const required = Array.from(
+            section.querySelectorAll("[data-response][required]")
+        );
+
+        let valid = true;
+        let firstInvalid = null;
+
+        required.forEach(field => {
+            const answered = hasResponse(field);
+
+            field.classList.toggle("invalid-response", !answered);
+
+            if (!answered) {
+                valid = false;
+                if (!firstInvalid) firstInvalid = field;
+            }
+        });
+
+        if (firstInvalid) firstInvalid.focus();
+
+        return valid;
+    }
+
+    /* 03. Progress Tracking */
+
+    function updateProgress() {
+        const percentage = Math.round(
+            completed.size / sections.length * 100
+        );
+
+        if (progressFill) {
+            progressFill.style.width = percentage + "%";
+            progressFill.setAttribute("aria-valuenow", percentage);
+        }
+
+        if (progressText) {
+            progressText.textContent = percentage + "%";
+        }
+
+        sections.forEach((section, index) => {
+            section.classList.toggle(
+                "completed",
+                completed.has(index)
+            );
+        });
+
+        if (generateButton) {
+            generateButton.disabled =
+                completed.size !== sections.length ||
+                !studentName ||
+                !studentName.value.trim();
+        }
+    }
+
+    /* 04. Complete and Continue */
+
+    sections.forEach((section, index) => {
+        const button = section.querySelector("[data-complete]");
+
+        if (!button) return;
+
+        button.addEventListener("click", () => {
+            if (!validateSection(section)) {
+                alert("Please complete all required responses.");
+                return;
+            }
+
+            completed.add(index);
+
+            updateProgress();
+            saveDraft();
+
+            if (index < sections.length - 1) {
+                openSection(index + 1);
+                sections[index + 1].scrollIntoView({
+                    block: "start"
+                });
+            } else {
+                openSection(-1);
+
+                const submission = document.querySelector(
+                    ".submission-panel"
+                );
+
+                if (submission) {
+                    submission.scrollIntoView({
+                        block: "start"
+                    });
+                }
+            }
+        });
+    });
+
+    /* 05. Automatic Session Saving */
+
+    function saveDraft() {
+        try {
+            const draft = {
+                studentName: studentName ? studentName.value : "",
+                completed: Array.from(completed),
+                responses: fields.map(field => ({
+                    id: field.id,
+                    value: field.value,
+                    checked: field.checked
+                }))
+            };
+
+            sessionStorage.setItem(
+                storageKey,
+                JSON.stringify(draft)
+            );
+
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Draft saved for this browser session.";
+            }
+
+        } catch (error) {
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Automatic saving is unavailable.";
+            }
+        }
+    }
+
+    function restoreDraft() {
+        try {
+            const saved = sessionStorage.getItem(storageKey);
+
+            if (!saved) return;
+
+            const draft = JSON.parse(saved);
+
+            if (studentName) {
+                studentName.value = draft.studentName || "";
+            }
+
+            (draft.responses || []).forEach(response => {
+                const field = fields.find(
+                    item => item.id === response.id
+                );
+
+                if (!field) return;
+
+                field.value = response.value;
+
+                if (
+                    field.type === "checkbox" ||
+                    field.type === "radio"
+                ) {
+                    field.checked = response.checked;
+                }
+            });
+
+            (draft.completed || []).forEach(index => {
+                if (
+                    sections[index] &&
+                    Array.from(sections[index].querySelectorAll(
+                        "[data-response][required]"
+                    )).every(hasResponse)
+                ) {
+                    completed.add(index);
+                }
+            });
+
+        } catch (error) {
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Previous draft could not be restored.";
+            }
+        }
+    }
+
+    /* 06. Monitor Response Changes */
+
+    function clearReport() {
+        if (reportOutput) reportOutput.value = "";
+        if (copyButton) copyButton.disabled = true;
+    }
+
+    function responseChanged(field) {
+        field.classList.remove("invalid-response");
+
+        const section = field.closest(".lesson-section");
+        const index = sections.indexOf(section);
+
+        if (index >= 0) {
+            completed.delete(index);
+        }
+
+        clearReport();
+        updateProgress();
+        saveDraft();
+    }
+
+    fields.forEach(field => {
+        field.addEventListener("input", () => responseChanged(field));
+        field.addEventListener("change", () => responseChanged(field));
+    });
+
+    if (studentName) {
+        studentName.addEventListener("input", () => {
+            clearReport();
+            updateProgress();
+            saveDraft();
+        });
+    }
+
+    /* 07. Practice Knowledge Check Feedback */
+
+    document.querySelectorAll("[data-check-answer]").forEach(button => {
+        button.addEventListener("click", () => {
+            const question = button.closest("[data-question]");
+
+            if (!question) return;
+
+            const selected = question.querySelector(
+                'input[type="radio"]:checked'
+            );
+
+            const feedback = question.querySelector(".feedback");
+
+            if (!feedback) return;
+
+            feedback.hidden = false;
+
+            if (!selected) {
+                feedback.textContent = "Select an answer first.";
+                feedback.className = "feedback feedback-error";
+                return;
+            }
+
+            const correct = selected.dataset.correct === "true";
+
+            feedback.textContent = correct
+                ? "Correct. Well done!"
+                : "Review the instructional material and try again.";
+
+            feedback.className = correct
+                ? "feedback feedback-success"
+                : "feedback feedback-error";
+        });
+    });
+
+    /* 08. Generate Student Response Report */
+
+    function generateReport() {
+        if (!studentName || !studentName.value.trim()) {
+            alert("Please enter your full name.");
+            if (studentName) studentName.focus();
+            return;
+        }
+
+        if (completed.size !== sections.length) {
+            alert("Complete every lesson section first.");
+            return;
+        }
+
+        for (let i = 0; i < sections.length; i++) {
+            const required = Array.from(
+                sections[i].querySelectorAll(
+                    "[data-response][required]"
+                )
+            );
+
+            if (!required.every(hasResponse)) {
+                completed.delete(i);
+                openSection(i);
+                validateSection(sections[i]);
+                updateProgress();
+                saveDraft();
+                return;
+            }
+        }
+
+        const lessonTitle =
+            document.querySelector(".lesson-title")?.textContent.trim()
+            || document.title;
+
+        const lessonIdentifier =
+            document.querySelector(".lesson-identifier")?.textContent.trim()
+            || "";
+
+        const lines = [
+            "NCCTC INTERACTIVE LESSON RESPONSE REPORT",
+            "========================================",
+            "",
+            "Student: " + studentName.value.trim(),
+            "Lesson: " + lessonTitle,
+            "Identifier: " + lessonIdentifier,
+            "Report Generated: " + new Date().toLocaleString(),
+            "Sections Completed: " + completed.size +
+                " of " + sections.length,
+            ""
+        ];
+
+        sections.forEach((section, index) => {
+            const title =
+                section.querySelector(".section-title")?.textContent.trim()
+                || "Section " + (index + 1);
+
+            lines.push("----------------------------------------");
+            lines.push((index + 1) + ". " + title);
+            lines.push("");
+
+            section.querySelectorAll("[data-response]").forEach(field => {
+
+                if (field.type === "radio" && !field.checked) return;
+
+                const label =
+                    field.dataset.label ||
+                    field.name ||
+                    field.id ||
+                    "Response";
+
+                let answer = field.value.trim();
+
+                if (field.type === "checkbox") {
+                    answer = field.checked ? "Yes" : "No";
+                }
+
+                lines.push(label + ":");
+                lines.push(answer || "Not answered");
+                lines.push("");
+            });
+        });
+
+        lines.push("END OF STUDENT RESPONSE REPORT");
+        lines.push("LEARN • APPLY • ACHIEVE");
+
+        if (reportOutput) {
+            reportOutput.value = lines.join("\n");
+        }
+
+        if (copyButton) copyButton.disabled = false;
+
+        saveDraft();
+    }
+
+    if (generateButton) {
+        generateButton.addEventListener("click", generateReport);
+    }
+
+    /* 09. Copy Report for Canvas Submission */
+
+    if (copyButton) {
+        copyButton.addEventListener("click", async () => {
+            if (!reportOutput || !reportOutput.value) return;
+
+            try {
+                await navigator.clipboard.writeText(
+                    reportOutput.value
+                );
+
+                alert(
+                    "Report copied. Paste it into your Canvas assignment."
+                );
+
+            } catch (error) {
+                reportOutput.focus();
+                reportOutput.select();
+
+                alert(
+                    "Press Ctrl+C or Command+C to copy your selected report."
+                );
+            }
+        });
+    }
+
+    /* 10. Reset Lesson */
+
+    if (resetButton) {
+        resetButton.addEventListener("click", () => {
+
+            const confirmed = confirm(
+                "Reset this lesson? All current responses will be erased."
+            );
+
+            if (!confirmed) return;
+
+            fields.forEach(field => {
+                if (
+                    field.type === "checkbox" ||
+                    field.type === "radio"
+                ) {
+                    field.checked = false;
+                } else {
+                    field.value = "";
+                }
+
+                field.classList.remove("invalid-response");
+            });
+
+            if (studentName) studentName.value = "";
+
+            document.querySelectorAll(".feedback").forEach(feedback => {
+                feedback.textContent = "";
+                feedback.hidden = true;
+            });
+
+            completed.clear();
+            clearReport();
+
+            try {
+                sessionStorage.removeItem(storageKey);
+            } catch (error) {
+                // Continue resetting if storage is unavailable.
+            }
+
+            updateProgress();
+            openSection(0);
+
+            if (saveStatus) {
+                saveStatus.textContent = "Lesson reset.";
+            }
+
+            window.scrollTo(0, 0);
+        });
+    }
+/* 10A. Finish Lesson and Clear Responses */
+
+const submissionPanel = document.querySelector(".submission-panel");
+
+if (submissionPanel && resetButton) {
+
+    const finishPanel = document.createElement("div");
+
+    finishPanel.className = "instructions";
+    finishPanel.style.marginTop = "25px";
+
+    finishPanel.innerHTML = `
+        <h3>Finish Your Lesson</h3>
+
+        <p>After submitting your student response report
+        in Canvas, confirm your submission below.</p>
+
+        <label style="display:flex; align-items:flex-start;
+                      gap:10px; font-weight:normal;">
+
+            <input type="checkbox"
+                   id="confirm-canvas-submission"
+                   style="margin-top:6px;">
+
+            <span>I have successfully submitted my
+            assignment in Canvas.</span>
+
+        </label>
+
+        <button type="button"
+                id="finish-lesson"
+                class="btn btn-success btn-full"
+                disabled>
+
+            Finish Lesson and Clear Responses
+
+        </button>
+
+        <p id="finish-status"
+           role="status"
+           aria-live="polite"></p>
+    `;
+
+    submissionPanel.appendChild(finishPanel);
+
+    const confirmation = document.getElementById(
+        "confirm-canvas-submission"
+    );
+
+    const finishButton = document.getElementById(
+        "finish-lesson"
+    );
+
+    const finishStatus = document.getElementById(
+        "finish-status"
+    );
+
+    function updateFinishButton() {
+        finishButton.disabled =
+            !confirmation.checked ||
+            completed.size !== sections.length ||
+            !reportOutput ||
+            !reportOutput.value.trim();
+    }
+
+    confirmation.addEventListener(
+        "change", updateFinishButton
+    );
+
+    if (generateButton) {
+        generateButton.addEventListener(
+            "click", updateFinishButton
+        );
+    }
+
+    fields.forEach(field => {
+        field.addEventListener("input", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+
+        field.addEventListener("change", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+    });
+
+    if (studentName) {
+        studentName.addEventListener("input", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+    }
+
+    resetButton.addEventListener("click", () => {
+        confirmation.checked = false;
+        finishStatus.textContent = "";
+        updateFinishButton();
+    });
+
+    finishButton.addEventListener("click", () => {
+
+        if (finishButton.disabled) return;
+
+        const confirmed = confirm(
+            "Have you successfully submitted your report " +
+            "in Canvas? Your lesson responses will now " +
+            "be permanently cleared from this session."
+        );
+
+        if (!confirmed) return;
+
+        fields.forEach(field => {
+
+            if (
+                field.type === "checkbox" ||
+                field.type === "radio"
+            ) {
+                field.checked = false;
+            } else {
+                field.value = "";
+            }
+
+            field.classList.remove("invalid-response");
+        });
+
+        if (studentName) studentName.value = "";
+
+        document.querySelectorAll(".feedback")
+            .forEach(feedback => {
+                feedback.textContent = "";
+                feedback.hidden = true;
+            });
+
+        completed.clear();
+        clearReport();
+
+        try {
+            sessionStorage.removeItem(storageKey);
+        } catch (error) {
+            // Continue clearing visible responses.
+        }
+
+        confirmation.checked = false;
+
+        updateProgress();
+        updateFinishButton();
+        openSection(-1);
+
+        if (saveStatus) {
+            saveStatus.textContent = "Lesson responses cleared.";
+        }
+
+        finishStatus.className =
+            "feedback feedback-success";
+
+        finishStatus.textContent =
+            "Lesson finished. Your responses have been " +
+            "cleared. You may proceed to your next " +
+            "Canvas activity.";
+    });
+}
+
+    /* 11. Initialize Lesson */
+
+    restoreDraft();
+    clearReport();
+    updateProgress();
+
+    const firstIncomplete = sections.findIndex(
+        (section, index) => !completed.has(index)
+    );
+
+    openSection(firstIncomplete);
+
+});
+
+/* END OF MASTER INTERACTIVE LESSON ENGINE */
+</script><script defer src="../../../assets/js/lesson.js" onerror="var fallback=document.createElement('script');fallback.textContent=document.getElementById('ncctc-engine-fallback').textContent;document.head.appendChild(fallback);"></script></head><body><div class="lesson-container"><header class="lesson-header"><p class="school-name">Noxubee County Career &amp; Technical Center</p><p class="course-name">Business, Marketing &amp; Finance I</p><hr class="gold-divider"><h1 class="lesson-title">Positive and Negative Economic Incentives</h1><p class="lesson-identifier">Module 22 | Day 03</p><p class="lesson-duration">45 Minutes • Independent Application • 25 Daily Points</p></header><main class="lesson-content"><noscript>JavaScript is required to complete this lesson. Contact your instructor.</noscript><div class="essential-question"><strong>Essential Question</strong><p>How do rewards, costs, and consequences influence economic behavior?</p></div><div class="learning-objectives"><strong>Learning Objectives</strong><p>Distinguish positive and negative incentives; analyze how incentives affect customers and workers; compare business costs, expected benefits, and unintended consequences; and justify a responsible incentive for your existing venture.</p></div><div class="student-information"><label for="student-name">Student Name</label><input autocomplete="off" id="student-name" required="" type="text"><p class="save-status" id="save-status" role="status">Draft saving is limited to this browser session. On a shared computer, select Finish Lesson and Clear Responses after confirming submission in Canvas, then close the tab when finished.</p></div><div class="progress-container"><div class="progress-heading"><span>Lesson Progress</span><span id="progress-text">0%</span></div><div class="progress-track"><div aria-label="Lesson completion" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="progress-fill" id="progress-fill" role="progressbar"></div></div></div><section class="lesson-section"><button aria-controls="section-1" aria-expanded="true" class="section-header" type="button"><span class="section-number">01</span><span class="section-heading"><span class="section-title">Bell Ringer</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-1"><p>A student-run design team offers a proposed $2 discount on a hypothetical $12 graphic package. A customer orders three packages. The discount applies to each package.</p><div class="table-wrapper"><table><caption>Customer purchase</caption><thead><tr><th scope="col">Regular price per package</th><th scope="col">Discount per package</th><th scope="col">Quantity</th></tr></thead><tbody><tr><td>$12</td><td>$2</td><td>3</td></tr></tbody></table></div><div class="response-group"><label for="bell">Calculate the regular total, the discounted total, and the customer’s total savings. Show your calculations. Why might the offer encourage the customer to order?</label><textarea data-label="Calculate the regular total, the discounted total, and the customer’s total savings. Show your calculations. Why might the offer encourage the customer to order?" data-response="" id="bell" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-2" aria-expanded="false" class="section-header" type="button"><span class="section-number">02</span><span class="section-heading"><span class="section-title">Know and Want to Know</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" hidden="" id="section-2"><div class="response-group"><label for="know">What rewards or consequences have you seen businesses use to influence choices?</label><textarea data-label="What rewards or consequences have you seen businesses use to influence choices?" data-response="" id="know" required></textarea></div><div class="response-group"><label for="want">What do you want to learn about how businesses decide which incentives to offer?</label><textarea data-label="What do you want to learn about how businesses decide which incentives to offer?" data-response="" id="want" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-3" aria-expanded="false" class="section-header" type="button"><span class="section-number">03</span><span class="section-heading"><span class="section-title">Reading and Vocabulary</span><span class="section-duration">9 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" hidden="" id="section-3"><div class="instructions"><strong>Independent application</strong><p>Read each example and complete your own responses. Ask your instructor if a concept is unclear.</p></div><p>In the previous lessons, you learned how voluntary exchange and specialization can create expected gains. An incentive changes the benefits or costs of a choice and may influence whether someone agrees to an exchange.</p><div class="table-wrapper"><table><caption>Key vocabulary</caption><thead><tr><th scope="col">Term</th><th scope="col">Meaning</th><th scope="col">Business Lab example</th></tr></thead><tbody><tr><td>Economic incentive</td><td>A reward, cost, or consequence that influences a choice.</td><td>A discount may encourage an order.</td></tr><tr><td>Positive incentive</td><td>A reward or benefit that encourages a desired behavior.</td><td>A loyalty reward encourages repeat purchases.</td></tr><tr><td>Negative incentive</td><td>A cost or penalty that may discourage an unwanted behavior.</td><td>A clearly disclosed late cancellation fee may discourage missed orders.</td></tr><tr><td>Financial incentive</td><td>A reward or cost involving money.</td><td>An employee bonus or discount.</td></tr><tr><td>Nonfinancial incentive</td><td>A reward or consequence that does not directly involve money.</td><td>Recognition for excellent work.</td></tr><tr><td>Behavioral response</td><td>A change in behavior after an incentive is introduced.</td><td>More customers place orders.</td></tr><tr><td>Unintended consequence</td><td>A result that was not part of the original goal.</td><td>Too many orders cause delays.</td></tr></tbody></table></div><h3>Incentives affect both sides of an exchange</h3><p>Businesses offer incentives to attract customers, motivate workers, or reduce waste. Customers may benefit from savings or better service. A business may benefit from increased sales or fewer missed appointments. However, a larger discount reduces money received per sale, a bonus increases costs, and a penalty may discourage some customers from returning. A positive incentive is not always a good decision; a negative incentive is not always a bad decision. Consider the desired behavior, fairness, costs, and actual results.</p><div class="guided-example"><strong>Worked example – customer discount</strong><p>A design package sells for $10 and costs $4 in materials and other variable expenses. Without a discount, $10 − $4 = $6 remains per package before other expenses. With a $2 discount, the price is $8 and $8 − $4 = $4 remains per package. If sales increase, total remaining revenue may rise or fall. The money remaining after variable costs is not necessarily profit because other expenses may still be owed.</p></div><div class="response-group"><label for="reading">Explain how a discount can benefit a customer but create a cost for a business. Why should a business evaluate results before deciding to continue the discount?</label><textarea data-label="Explain how a discount can benefit a customer but create a cost for a business. Why should a business evaluate results before deciding to continue the discount?" data-response="" id="reading" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-4" aria-expanded="false" class="section-header" type="button"><span class="section-number">04</span><span class="section-heading"><span class="section-title">Economic Incentive Simulator</span><span class="section-duration">12 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" hidden="" id="section-4"><p>The Graphic Design team is planning a hypothetical one-week promotion. The regular price is $10, the variable cost is $4 per package, and the team can complete up to 35 packages. Each option has an estimated number of interested customers. Assume everyone who receives a package pays the stated price and the variable cost stays the same. These estimates are examples, not actual customer research.</p><div class="table-wrapper"><table><caption>Promotion alternatives</caption><thead><tr><th scope="col">Discount per package</th><th scope="col">Estimated orders</th></tr></thead><tbody><tr><td>$0</td><td>20</td></tr><tr><td>$1</td><td>25</td></tr><tr><td>$2</td><td>32</td></tr><tr><td>$3</td><td>38</td></tr></tbody></table></div><div class="organizer-card"><h3>Economic Incentive Simulator</h3><p>Test all four options. Compare the price, orders filled, revenue, variable cost, and amount remaining after variable cost. Orders filled cannot exceed capacity.</p><label for="discount">Select a discount per package</label><select data-label="Selected discount per package" data-response="" id="discount" required><option value="">Choose one</option><option value="0">$0 discount</option><option value="1">$1 discount</option><option value="2">$2 discount</option><option value="3">$3 discount</option></select><div class="table-wrapper"><table><caption id="result-caption">Projected promotion results</caption><thead><tr><th scope="col">Measure</th><th scope="col">Without discount</th><th scope="col">Selected option</th></tr></thead><tbody><tr><td>Price per package</td><td>$10.00</td><td id="price">—</td></tr><tr><td>Estimated orders</td><td>20</td><td id="orders">—</td></tr><tr><td>Orders filled</td><td>20</td><td id="filled">—</td></tr><tr><td>Orders not filled</td><td>0</td><td id="unfilled">—</td></tr><tr><td>Sales revenue</td><td>$200.00</td><td id="revenue">—</td></tr><tr><td>Total variable cost</td><td>$80.00</td><td id="cost">—</td></tr><tr><td>Revenue less variable cost</td><td>$120.00</td><td id="remaining">—</td></tr></tbody></table></div><p id="promotion-feedback" role="status" aria-live="polite">Choose a discount to compare projected results.</p><p><strong>Remember:</strong> projected revenue less variable cost is not necessarily profit.</p></div><div class="response-group"><label for="compare">Record the amount remaining after variable costs for all four options. Which option has the highest remaining amount at the 35-package capacity? Show the calculation for that option.</label><textarea data-label="Record the amount remaining after variable costs for all four options. Which option has the highest remaining amount at the 35-package capacity? Show the calculation for that option." data-response="" id="compare" required></textarea></div><div class="response-group"><label for="tradeoff">Identify one potential benefit for customers and one potential drawback for the business under your recommended option. Explain why the largest discount is not automatically the best choice. Select your recommendation above for the report.</label><textarea data-label="Identify one potential benefit for customers and one potential drawback for the business under your recommended option. Explain why the largest discount is not automatically the best choice. Select your recommendation above for the report." data-response="" id="tradeoff" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-5" aria-expanded="false" class="section-header" type="button"><span class="section-number">05</span><span class="section-heading"><span class="section-title">Mid-Lesson Check-In</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" hidden="" id="section-5"><fieldset data-question=""><legend>Which is a positive incentive?</legend><label><input data-correct="true" data-label="Which is a positive incentive?" data-response="" id="q1-0" name="q1" required type="radio" value="A loyalty reward for repeat purchases"> A loyalty reward for repeat purchases</label><label><input data-correct="false" data-label="Which is a positive incentive?" data-response="" id="q1-1" name="q1" required type="radio" value="A clearly stated fee for late cancellation"> A clearly stated fee for late cancellation</label><label><input data-correct="false" data-label="Which is a positive incentive?" data-response="" id="q1-2" name="q1" required type="radio" value="A penalty for missing a deadline"> A penalty for missing a deadline</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><fieldset data-question=""><legend>Which is a negative incentive?</legend><label><input data-correct="false" data-label="Which is a negative incentive?" data-response="" id="q2-0" name="q2" required type="radio" value="Public recognition for a job well done"> Public recognition for a job well done</label><label><input data-correct="true" data-label="Which is a negative incentive?" data-response="" id="q2-1" name="q2" required type="radio" value="A fee for late returns"> A fee for late returns</label><label><input data-correct="false" data-label="Which is a negative incentive?" data-response="" id="q2-2" name="q2" required type="radio" value="A discount on the next purchase"> A discount on the next purchase</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><fieldset data-question=""><legend>Why might a successful discount create an unintended problem?</legend><label><input data-correct="false" data-label="Why might a successful discount create an unintended problem?" data-response="" id="q3-0" name="q3" required type="radio" value="Discounts always increase profit."> Discounts always increase profit.</label><label><input data-correct="false" data-label="Why might a successful discount create an unintended problem?" data-response="" id="q3-1" name="q3" required type="radio" value="Customers stop making economic choices."> Customers stop making economic choices.</label><label><input data-correct="true" data-label="Why might a successful discount create an unintended problem?" data-response="" id="q3-2" name="q3" required type="radio" value="Demand may exceed the team’s capacity and cause delays."> Demand may exceed the team’s capacity and cause delays.</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-6" aria-expanded="false" class="section-header" type="button"><span class="section-number">06</span><span class="section-heading"><span class="section-title">Independent Business Decision Challenge</span><span class="section-duration">8 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" hidden="" id="section-6"><p>A hypothetical Business Lab appointment service has ten weekly appointments. Currently, three are missed without notice. The team must decide how to reduce missed appointments. Consider the following estimates:</p><div class="table-wrapper"><table><caption>Possible appointment incentives</caption><thead><tr><th scope="col">Option</th><th scope="col">Estimated missed appointments</th><th scope="col">Potential effect</th></tr></thead><tbody><tr><td>A: No change</td><td>3</td><td>No new policy or cost</td></tr><tr><td>B: Reminder and priority booking</td><td>1</td><td>Requires team time; rewards reliable attendance</td></tr><tr><td>C: Clearly disclosed $5 late cancellation fee</td><td>1</td><td>May discourage missed appointments; some customers may choose another service</td></tr></tbody></table></div><div class="response-group"><label for="appointment">Identify the positive and negative incentive. Compare the estimated outcomes and two possible side effects or costs. Which option would you recommend, and why? Explain what information you would need before implementing it.</label><textarea data-label="Identify the positive and negative incentive. Compare the estimated outcomes and two possible side effects or costs. Which option would you recommend, and why? Explain what information you would need before implementing it." data-response="" id="appointment" required></textarea></div><p>Now assume the Graphic Design team from Section 04 can fill only 30 orders, instead of 35. Demand estimates and unit costs stay the same.</p><div class="response-group"><label for="capacity">Compare the $1 and $2 discount options using the new capacity. Calculate orders filled and revenue less variable cost for both. Which option would you recommend under the new limit? Explain how a change in available resources affected your decision.</label><textarea data-label="Compare the $1 and $2 discount options using the new capacity. Calculate orders filled and revenue less variable cost for both. Which option would you recommend under the new limit? Explain how a change in available resources affected your decision." data-response="" id="capacity" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-7" aria-expanded="false" class="section-header" type="button"><span class="section-number">07</span><span class="section-heading"><span class="section-title">Venture Blueprint Connection</span><span class="section-duration">4 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" hidden="" id="section-7"><p>Return to your approved Venture Blueprint and Innovation Exchange post. Consider Slide 14 – Economic Incentive Strategy.</p><div class="response-group"><label for="venture">Name your venture and identify a specific behavior you want to encourage or discourage. Propose an ethical incentive, identify the expected benefit to each party and a cost or possible unintended consequence, and explain how you would measure whether the incentive worked.</label><textarea data-label="Name your venture and identify a specific behavior you want to encourage or discourage. Propose an ethical incentive, identify the expected benefit to each party and a cost or possible unintended consequence, and explain how you would measure whether the incentive worked." data-response="" id="venture" required></textarea></div><p>These are planning decisions only. No purchases, sales, sponsorships, penalties, or commitments to customers are authorized without instructor and applicable district approval.</p><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-8" aria-expanded="false" class="section-header" type="button"><span class="section-number">08</span><span class="section-heading"><span class="section-title">End-of-Lesson Knowledge Check</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" hidden="" id="section-8"><fieldset data-question=""><legend>Which statement best describes an effective incentive strategy?</legend><label><input data-correct="false" data-label="Which statement best describes an effective incentive strategy?" data-response="" id="q4-0" name="q4" required type="radio" value="Choose the largest reward regardless of the cost."> Choose the largest reward regardless of the cost.</label><label><input data-correct="true" data-label="Which statement best describes an effective incentive strategy?" data-response="" id="q4-1" name="q4" required type="radio" value="Compare likely behavior, benefits, costs, and risks before choosing an incentive."> Compare likely behavior, benefits, costs, and risks before choosing an incentive.</label><label><input data-correct="false" data-label="Which statement best describes an effective incentive strategy?" data-response="" id="q4-2" name="q4" required type="radio" value="Assume every customer will respond in the same way."> Assume every customer will respond in the same way.</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><div class="response-group"><label for="exit">Explain one way that a positive or negative incentive could benefit both parties in a voluntary exchange. Identify one condition that must be met for the strategy to be responsible.</label><textarea data-label="Explain one way that a positive or negative incentive could benefit both parties in a voluntary exchange. Identify one condition that must be met for the strategy to be responsible." data-response="" id="exit" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="submission-panel"><h2>Lesson Submission</h2><p>Complete all eight sections. Generate and copy your report, paste it into the Canvas assignment text entry, and submit. Verify successful submission in Canvas, then select Finish Lesson and Clear Responses below. Do not clear your responses before submitting.</p><div class="button-group"><button class="btn btn-primary" disabled id="generate-report" type="button">Generate Report</button><button class="btn btn-success" disabled id="copy-report" type="button">Copy Report</button></div><label for="report-output">Student Response Report</label><textarea class="report-output" id="report-output" readonly></textarea><button class="btn btn-reset btn-full" id="reset-lesson" type="button">Reset Lesson</button></section></main><footer class="lesson-footer"><p class="footer-motto">LEARN • APPLY • ACHIEVE</p><p class="footer-program">NCCTC Innovation and Multimedia Business Laboratory</p><p>Business, Marketing &amp; Finance I</p></footer></div><script>
+/* Module 22 Day 03 – lesson-specific incentive simulator; shared lesson engine remains unchanged. */
+(function () {
+    "use strict";
+    function outcomes(discount) {
+        if (!Number.isInteger(discount) || discount < 0 || discount > 3) return null;
+        const price = 10 - discount;
+        const orders = [20,25,32,38][discount];
+        const filled = Math.min(orders,35);
+        const revenue = price * filled, cost = 4 * filled;
+        return { price,orders,filled,unfilled:orders-filled,revenue,cost,remaining:revenue-cost };
+    }
+    function attach() {
+        const selection = document.getElementById("discount");
+        const put = (id, value) => { document.getElementById(id).textContent = value; };
+        const money = n => "$" + n.toFixed(2);
+        const ids = ["price","orders","filled","unfilled","revenue","cost","remaining"];
+        function update() {
+            const result = selection.value === "" ? null : outcomes(Number(selection.value));
+            if (!result) {
+                ids.forEach(id => put(id, "—"));
+                put("promotion-feedback", "Choose a discount to compare projected results.");
+                return;
+            }
+            ["price","revenue","cost","remaining"].forEach(id => put(id,money(result[id])));
+            ["orders","filled","unfilled"].forEach(id => put(id,result[id]));
+            put("promotion-feedback", "Compare the selected option with the no-discount baseline. Consider savings, capacity and the amount remaining after variable cost.");
+        }
+        selection.addEventListener("change",update);
+        selection.addEventListener("input",update);
+        ["reset-lesson","finish-lesson"].forEach(id => {
+            const button = document.getElementById(id);
+            if (button) button.addEventListener("click",update);
+        });
+        update();
+    }
+    window.addEventListener("load",attach);
+}());
+</script></body></html>
