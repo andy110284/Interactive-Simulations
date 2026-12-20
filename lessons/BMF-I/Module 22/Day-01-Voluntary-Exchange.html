@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<!-- NCCTC Module 22 Day 01 | Version 1.0.0 | Standards: 2025 Mississippi Business, Marketing and Finance curriculum, Unit 03 Competency 3, DOK 3 (scaffolded instruction; applied reasoning). Source design: approved Module 21 Day 01; shared lesson.css v1.0.0 and lesson.js v1.1.0. Dormant offline fallbacks mirror shared assets. --><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1" name="viewport"><title>BMF I | Module 22 | Understanding Voluntary Exchange</title><style id="ncctc-style-fallback" media="not all">/* ==================================================
+   NCCTC MASTER INTERACTIVE LESSON STYLESHEET
+   Business, Marketing & Finance
+   Version: 1.0.0
+   ================================================== */
+
+/* 01. Institutional Branding */
+
+:root {
+    --navy: #040F26;
+    --gold: #BE902F;
+    --royal-blue: #2457A7;
+    --light-blue: #EAF0F6;
+    --light-gold: #F8F5ED;
+    --platinum: #D5DBE2;
+    --white: #FFFFFF;
+    --background: #F2F4F6;
+    --text: #222222;
+    --success: #287A45;
+    --error: #B42318;
+    --radius: 8px;
+}
+
+/* 02. Global Layout */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 16px;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.lesson-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+/* 03. Institutional Header */
+
+.lesson-header {
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 30px 20px;
+    border-bottom: 5px solid var(--gold);
+}
+
+.school-name {
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.course-name {
+    font-size: 22px;
+    margin: 12px 0;
+}
+
+.lesson-title {
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.lesson-identifier {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.lesson-duration {
+    font-size: 14px;
+}
+
+.gold-divider {
+    border: 0;
+    border-top: 2px solid var(--gold);
+    margin: 20px auto;
+    width: 85%;
+}
+
+/* 04. Main Lesson Content */
+
+.lesson-content {
+    padding: 25px;
+}
+
+h2 {
+    color: var(--navy);
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 8px;
+}
+
+h3, h4 {
+    color: var(--navy);
+}
+
+/* 05. Instructional Panels */
+
+.essential-question,
+.learning-objectives,
+.instructor-checkpoint {
+    background: var(--light-gold);
+    border-left: 5px solid var(--gold);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+.instructions,
+.learning-note,
+.guided-example {
+    background: var(--light-blue);
+    border-left: 5px solid var(--royal-blue);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+/* 06. Student Information */
+
+.student-information {
+    padding: 20px;
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 6px;
+}
+
+/* 07. Progress Indicator */
+
+.progress-container {
+    margin: 20px 0 25px;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    background: var(--platinum);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--gold);
+    transition: width 0.3s ease;
+}
+
+/* 08. Expandable Lesson Sections */
+
+.lesson-section {
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 18px;
+    background: var(--white);
+    color: var(--navy);
+    text-align: left;
+    border: 0;
+    cursor: pointer;
+}
+
+.section-header:hover {
+    background: var(--light-blue);
+}
+
+.section-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background: var(--navy);
+    color: var(--gold);
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+.section-heading {
+    flex: 1;
+}
+
+.section-title {
+    display: block;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.section-duration {
+    display: block;
+    color: #555555;
+    font-size: 13px;
+}
+
+.section-content {
+    padding: 20px;
+    border-top: 1px solid var(--platinum);
+}
+
+.section-content[hidden] {
+    display: none;
+}
+
+.lesson-section.completed {
+    border-color: var(--success);
+}
+
+.lesson-section.completed .section-number {
+    background: var(--success);
+    color: var(--white);
+}
+
+/* 09. Student Response Fields */
+
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #929CAA;
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 16px;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: var(--royal-blue);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid var(--royal-blue);
+    outline-offset: 2px;
+}
+
+.response-group {
+    margin-bottom: 20px;
+}
+
+/* 10. Vocabulary and Graphic Organizers */
+
+.vocabulary-card,
+.organizer-card {
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin: 15px 0;
+}
+
+.vocabulary-term {
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.organizer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+/* 11. Instructional Tables */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th {
+    background: var(--navy);
+    color: var(--white);
+    text-align: left;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid var(--platinum);
+    vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+    background: var(--background);
+}
+
+/* 12. Instructional Videos */
+
+.video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--navy);
+    overflow: hidden;
+    border-radius: var(--radius);
+    margin: 20px 0;
+}
+
+.video-container iframe,
+.video-container video {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* 13. Buttons and Navigation */
+
+button {
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-primary {
+    background: var(--royal-blue);
+    color: var(--white);
+}
+
+.btn-secondary {
+    background: var(--white);
+    color: var(--navy);
+    border-color: var(--navy);
+}
+
+.btn-success {
+    background: var(--success);
+    color: var(--white);
+}
+
+.btn-reset {
+    background: var(--white);
+    color: var(--error);
+    border-color: var(--error);
+}
+
+.btn-full {
+    width: 100%;
+    margin-top: 12px;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--royal-blue);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+/* 14. Feedback and Validation */
+
+.feedback {
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 6px;
+}
+
+.feedback-success {
+    background: #E8F5EC;
+    color: var(--success);
+    border-left: 4px solid var(--success);
+}
+
+.feedback-error {
+    background: #FDECEC;
+    color: var(--error);
+    border-left: 4px solid var(--error);
+}
+
+.invalid-response {
+    border: 2px solid var(--error) !important;
+}
+
+/* 15. Lesson Submission */
+
+.submission-panel {
+    background: var(--light-gold);
+    padding: 25px;
+    border: 1px solid var(--platinum);
+    border-top: 4px solid var(--gold);
+    border-radius: var(--radius);
+    margin-top: 30px;
+}
+
+.report-output {
+    min-height: 250px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: var(--white);
+}
+
+.save-status {
+    font-size: 13px;
+    color: #555555;
+}
+
+/* 16. Institutional Footer */
+
+.lesson-footer {
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 25px 15px;
+    border-top: 5px solid var(--gold);
+}
+
+.footer-motto {
+    color: var(--gold);
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.footer-program {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+/* 17. Responsive Design */
+
+@media (max-width: 600px) {
+    body {
+        padding: 5px;
+    }
+
+    .lesson-content {
+        padding: 15px;
+    }
+
+    .lesson-title {
+        font-size: 25px;
+    }
+
+    .course-name {
+        font-size: 19px;
+    }
+
+    .section-header {
+        padding: 12px;
+    }
+
+    .section-content {
+        padding: 15px;
+    }
+
+    .organizer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .button-group .btn {
+        width: 100%;
+    }
+}
+
+/* 18. Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* END OF MASTER LESSON STYLESHEET */
+</style><link href="../../../assets/css/lesson.css" rel="stylesheet" onerror="document.getElementById('ncctc-style-fallback').media='all'"><script id="ncctc-engine-fallback" type="text/plain">/* ==================================================
+   NCCTC MASTER INTERACTIVE LESSON ENGINE
+   Business, Marketing & Finance
+   Version: 1.1.0
+   ================================================== */
+
+"use strict";
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const sections = Array.from(
+        document.querySelectorAll(".lesson-section")
+    );
+
+    if (!sections.length) return;
+
+    const studentName = document.getElementById("student-name");
+    const progressFill = document.getElementById("progress-fill");
+    const progressText = document.getElementById("progress-text");
+    const reportOutput = document.getElementById("report-output");
+    const generateButton = document.getElementById("generate-report");
+    const copyButton = document.getElementById("copy-report");
+    const resetButton = document.getElementById("reset-lesson");
+    const saveStatus = document.getElementById("save-status");
+
+    const storageKey = "NCCTC-LESSON:" + window.location.pathname;
+
+    const completed = new Set();
+
+    const fields = Array.from(
+        document.querySelectorAll("[data-response]")
+    );
+
+    /* 01. Expandable Lesson Sections */
+
+    function openSection(index) {
+        sections.forEach((section, i) => {
+            const content = section.querySelector(".section-content");
+            const header = section.querySelector(".section-header");
+            const isOpen = i === index;
+
+            if (content) content.hidden = !isOpen;
+
+            if (header) {
+                header.setAttribute("aria-expanded", String(isOpen));
+            }
+        });
+    }
+
+    sections.forEach((section, index) => {
+        const header = section.querySelector(".section-header");
+
+        if (header) {
+            header.addEventListener("click", () => {
+                const content = section.querySelector(".section-content");
+                if (content) {
+                    openSection(content.hidden ? index : -1);
+                }
+            });
+        }
+    });
+
+    /* 02. Response Validation */
+
+    function hasResponse(field) {
+        if (field.type === "checkbox") {
+            return field.checked;
+        }
+
+        if (field.type === "radio") {
+            return fields.some(item =>
+                item.type === "radio" &&
+                item.name === field.name &&
+                item.checked
+            );
+        }
+
+        return String(field.value).trim().length > 0 &&
+               field.checkValidity();
+    }
+
+    function validateSection(section) {
+        const required = Array.from(
+            section.querySelectorAll("[data-response][required]")
+        );
+
+        let valid = true;
+        let firstInvalid = null;
+
+        required.forEach(field => {
+            const answered = hasResponse(field);
+
+            field.classList.toggle("invalid-response", !answered);
+
+            if (!answered) {
+                valid = false;
+                if (!firstInvalid) firstInvalid = field;
+            }
+        });
+
+        if (firstInvalid) firstInvalid.focus();
+
+        return valid;
+    }
+
+    /* 03. Progress Tracking */
+
+    function updateProgress() {
+        const percentage = Math.round(
+            completed.size / sections.length * 100
+        );
+
+        if (progressFill) {
+            progressFill.style.width = percentage + "%";
+            progressFill.setAttribute("aria-valuenow", percentage);
+        }
+
+        if (progressText) {
+            progressText.textContent = percentage + "%";
+        }
+
+        sections.forEach((section, index) => {
+            section.classList.toggle(
+                "completed",
+                completed.has(index)
+            );
+        });
+
+        if (generateButton) {
+            generateButton.disabled =
+                completed.size !== sections.length ||
+                !studentName ||
+                !studentName.value.trim();
+        }
+    }
+
+    /* 04. Complete and Continue */
+
+    sections.forEach((section, index) => {
+        const button = section.querySelector("[data-complete]");
+
+        if (!button) return;
+
+        button.addEventListener("click", () => {
+            if (!validateSection(section)) {
+                alert("Please complete all required responses.");
+                return;
+            }
+
+            completed.add(index);
+
+            updateProgress();
+            saveDraft();
+
+            if (index < sections.length - 1) {
+                openSection(index + 1);
+                sections[index + 1].scrollIntoView({
+                    block: "start"
+                });
+            } else {
+                openSection(-1);
+
+                const submission = document.querySelector(
+                    ".submission-panel"
+                );
+
+                if (submission) {
+                    submission.scrollIntoView({
+                        block: "start"
+                    });
+                }
+            }
+        });
+    });
+
+    /* 05. Automatic Session Saving */
+
+    function saveDraft() {
+        try {
+            const draft = {
+                studentName: studentName ? studentName.value : "",
+                completed: Array.from(completed),
+                responses: fields.map(field => ({
+                    id: field.id,
+                    value: field.value,
+                    checked: field.checked
+                }))
+            };
+
+            sessionStorage.setItem(
+                storageKey,
+                JSON.stringify(draft)
+            );
+
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Draft saved for this browser session.";
+            }
+
+        } catch (error) {
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Automatic saving is unavailable.";
+            }
+        }
+    }
+
+    function restoreDraft() {
+        try {
+            const saved = sessionStorage.getItem(storageKey);
+
+            if (!saved) return;
+
+            const draft = JSON.parse(saved);
+
+            if (studentName) {
+                studentName.value = draft.studentName || "";
+            }
+
+            (draft.responses || []).forEach(response => {
+                const field = fields.find(
+                    item => item.id === response.id
+                );
+
+                if (!field) return;
+
+                field.value = response.value;
+
+                if (
+                    field.type === "checkbox" ||
+                    field.type === "radio"
+                ) {
+                    field.checked = response.checked;
+                }
+            });
+
+            (draft.completed || []).forEach(index => {
+                if (
+                    sections[index] &&
+                    Array.from(sections[index].querySelectorAll(
+                        "[data-response][required]"
+                    )).every(hasResponse)
+                ) {
+                    completed.add(index);
+                }
+            });
+
+        } catch (error) {
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Previous draft could not be restored.";
+            }
+        }
+    }
+
+    /* 06. Monitor Response Changes */
+
+    function clearReport() {
+        if (reportOutput) reportOutput.value = "";
+        if (copyButton) copyButton.disabled = true;
+    }
+
+    function responseChanged(field) {
+        field.classList.remove("invalid-response");
+
+        const section = field.closest(".lesson-section");
+        const index = sections.indexOf(section);
+
+        if (index >= 0) {
+            completed.delete(index);
+        }
+
+        clearReport();
+        updateProgress();
+        saveDraft();
+    }
+
+    fields.forEach(field => {
+        field.addEventListener("input", () => responseChanged(field));
+        field.addEventListener("change", () => responseChanged(field));
+    });
+
+    if (studentName) {
+        studentName.addEventListener("input", () => {
+            clearReport();
+            updateProgress();
+            saveDraft();
+        });
+    }
+
+    /* 07. Practice Knowledge Check Feedback */
+
+    document.querySelectorAll("[data-check-answer]").forEach(button => {
+        button.addEventListener("click", () => {
+            const question = button.closest("[data-question]");
+
+            if (!question) return;
+
+            const selected = question.querySelector(
+                'input[type="radio"]:checked'
+            );
+
+            const feedback = question.querySelector(".feedback");
+
+            if (!feedback) return;
+
+            feedback.hidden = false;
+
+            if (!selected) {
+                feedback.textContent = "Select an answer first.";
+                feedback.className = "feedback feedback-error";
+                return;
+            }
+
+            const correct = selected.dataset.correct === "true";
+
+            feedback.textContent = correct
+                ? "Correct. Well done!"
+                : "Review the instructional material and try again.";
+
+            feedback.className = correct
+                ? "feedback feedback-success"
+                : "feedback feedback-error";
+        });
+    });
+
+    /* 08. Generate Student Response Report */
+
+    function generateReport() {
+        if (!studentName || !studentName.value.trim()) {
+            alert("Please enter your full name.");
+            if (studentName) studentName.focus();
+            return;
+        }
+
+        if (completed.size !== sections.length) {
+            alert("Complete every lesson section first.");
+            return;
+        }
+
+        for (let i = 0; i < sections.length; i++) {
+            const required = Array.from(
+                sections[i].querySelectorAll(
+                    "[data-response][required]"
+                )
+            );
+
+            if (!required.every(hasResponse)) {
+                completed.delete(i);
+                openSection(i);
+                validateSection(sections[i]);
+                updateProgress();
+                saveDraft();
+                return;
+            }
+        }
+
+        const lessonTitle =
+            document.querySelector(".lesson-title")?.textContent.trim()
+            || document.title;
+
+        const lessonIdentifier =
+            document.querySelector(".lesson-identifier")?.textContent.trim()
+            || "";
+
+        const lines = [
+            "NCCTC INTERACTIVE LESSON RESPONSE REPORT",
+            "========================================",
+            "",
+            "Student: " + studentName.value.trim(),
+            "Lesson: " + lessonTitle,
+            "Identifier: " + lessonIdentifier,
+            "Report Generated: " + new Date().toLocaleString(),
+            "Sections Completed: " + completed.size +
+                " of " + sections.length,
+            ""
+        ];
+
+        sections.forEach((section, index) => {
+            const title =
+                section.querySelector(".section-title")?.textContent.trim()
+                || "Section " + (index + 1);
+
+            lines.push("----------------------------------------");
+            lines.push((index + 1) + ". " + title);
+            lines.push("");
+
+            section.querySelectorAll("[data-response]").forEach(field => {
+
+                if (field.type === "radio" && !field.checked) return;
+
+                const label =
+                    field.dataset.label ||
+                    field.name ||
+                    field.id ||
+                    "Response";
+
+                let answer = field.value.trim();
+
+                if (field.type === "checkbox") {
+                    answer = field.checked ? "Yes" : "No";
+                }
+
+                lines.push(label + ":");
+                lines.push(answer || "Not answered");
+                lines.push("");
+            });
+        });
+
+        lines.push("END OF STUDENT RESPONSE REPORT");
+        lines.push("LEARN • APPLY • ACHIEVE");
+
+        if (reportOutput) {
+            reportOutput.value = lines.join("\n");
+        }
+
+        if (copyButton) copyButton.disabled = false;
+
+        saveDraft();
+    }
+
+    if (generateButton) {
+        generateButton.addEventListener("click", generateReport);
+    }
+
+    /* 09. Copy Report for Canvas Submission */
+
+    if (copyButton) {
+        copyButton.addEventListener("click", async () => {
+            if (!reportOutput || !reportOutput.value) return;
+
+            try {
+                await navigator.clipboard.writeText(
+                    reportOutput.value
+                );
+
+                alert(
+                    "Report copied. Paste it into your Canvas assignment."
+                );
+
+            } catch (error) {
+                reportOutput.focus();
+                reportOutput.select();
+
+                alert(
+                    "Press Ctrl+C or Command+C to copy your selected report."
+                );
+            }
+        });
+    }
+
+    /* 10. Reset Lesson */
+
+    if (resetButton) {
+        resetButton.addEventListener("click", () => {
+
+            const confirmed = confirm(
+                "Reset this lesson? All current responses will be erased."
+            );
+
+            if (!confirmed) return;
+
+            fields.forEach(field => {
+                if (
+                    field.type === "checkbox" ||
+                    field.type === "radio"
+                ) {
+                    field.checked = false;
+                } else {
+                    field.value = "";
+                }
+
+                field.classList.remove("invalid-response");
+            });
+
+            if (studentName) studentName.value = "";
+
+            document.querySelectorAll(".feedback").forEach(feedback => {
+                feedback.textContent = "";
+                feedback.hidden = true;
+            });
+
+            completed.clear();
+            clearReport();
+
+            try {
+                sessionStorage.removeItem(storageKey);
+            } catch (error) {
+                // Continue resetting if storage is unavailable.
+            }
+
+            updateProgress();
+            openSection(0);
+
+            if (saveStatus) {
+                saveStatus.textContent = "Lesson reset.";
+            }
+
+            window.scrollTo(0, 0);
+        });
+    }
+/* 10A. Finish Lesson and Clear Responses */
+
+const submissionPanel = document.querySelector(".submission-panel");
+
+if (submissionPanel && resetButton) {
+
+    const finishPanel = document.createElement("div");
+
+    finishPanel.className = "instructions";
+    finishPanel.style.marginTop = "25px";
+
+    finishPanel.innerHTML = `
+        <h3>Finish Your Lesson</h3>
+
+        <p>After submitting your student response report
+        in Canvas, confirm your submission below.</p>
+
+        <label style="display:flex; align-items:flex-start;
+                      gap:10px; font-weight:normal;">
+
+            <input type="checkbox"
+                   id="confirm-canvas-submission"
+                   style="margin-top:6px;">
+
+            <span>I have successfully submitted my
+            assignment in Canvas.</span>
+
+        </label>
+
+        <button type="button"
+                id="finish-lesson"
+                class="btn btn-success btn-full"
+                disabled>
+
+            Finish Lesson and Clear Responses
+
+        </button>
+
+        <p id="finish-status"
+           role="status"
+           aria-live="polite"></p>
+    `;
+
+    submissionPanel.appendChild(finishPanel);
+
+    const confirmation = document.getElementById(
+        "confirm-canvas-submission"
+    );
+
+    const finishButton = document.getElementById(
+        "finish-lesson"
+    );
+
+    const finishStatus = document.getElementById(
+        "finish-status"
+    );
+
+    function updateFinishButton() {
+        finishButton.disabled =
+            !confirmation.checked ||
+            completed.size !== sections.length ||
+            !reportOutput ||
+            !reportOutput.value.trim();
+    }
+
+    confirmation.addEventListener(
+        "change", updateFinishButton
+    );
+
+    if (generateButton) {
+        generateButton.addEventListener(
+            "click", updateFinishButton
+        );
+    }
+
+    fields.forEach(field => {
+        field.addEventListener("input", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+
+        field.addEventListener("change", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+    });
+
+    if (studentName) {
+        studentName.addEventListener("input", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+    }
+
+    resetButton.addEventListener("click", () => {
+        confirmation.checked = false;
+        finishStatus.textContent = "";
+        updateFinishButton();
+    });
+
+    finishButton.addEventListener("click", () => {
+
+        if (finishButton.disabled) return;
+
+        const confirmed = confirm(
+            "Have you successfully submitted your report " +
+            "in Canvas? Your lesson responses will now " +
+            "be permanently cleared from this session."
+        );
+
+        if (!confirmed) return;
+
+        fields.forEach(field => {
+
+            if (
+                field.type === "checkbox" ||
+                field.type === "radio"
+            ) {
+                field.checked = false;
+            } else {
+                field.value = "";
+            }
+
+            field.classList.remove("invalid-response");
+        });
+
+        if (studentName) studentName.value = "";
+
+        document.querySelectorAll(".feedback")
+            .forEach(feedback => {
+                feedback.textContent = "";
+                feedback.hidden = true;
+            });
+
+        completed.clear();
+        clearReport();
+
+        try {
+            sessionStorage.removeItem(storageKey);
+        } catch (error) {
+            // Continue clearing visible responses.
+        }
+
+        confirmation.checked = false;
+
+        updateProgress();
+        updateFinishButton();
+        openSection(-1);
+
+        if (saveStatus) {
+            saveStatus.textContent = "Lesson responses cleared.";
+        }
+
+        finishStatus.className =
+            "feedback feedback-success";
+
+        finishStatus.textContent =
+            "Lesson finished. Your responses have been " +
+            "cleared. You may proceed to your next " +
+            "Canvas activity.";
+    });
+}
+
+    /* 11. Initialize Lesson */
+
+    restoreDraft();
+    clearReport();
+    updateProgress();
+
+    const firstIncomplete = sections.findIndex(
+        (section, index) => !completed.has(index)
+    );
+
+    openSection(firstIncomplete);
+
+});
+
+/* END OF MASTER INTERACTIVE LESSON ENGINE */
+</script><script defer src="../../../assets/js/lesson.js" onerror="var fallback=document.createElement('script');fallback.textContent=document.getElementById('ncctc-engine-fallback').textContent;document.head.appendChild(fallback);"></script></head><body><div class="lesson-container"><header class="lesson-header"><p class="school-name">Noxubee County Career &amp; Technical Center</p><p class="course-name">Business, Marketing &amp; Finance I</p><hr class="gold-divider"><h1 class="lesson-title">Understanding Voluntary Exchange</h1><p class="lesson-identifier">Module 22 | Day 01</p><p class="lesson-duration">45 Minutes • Instructor-Led Lesson • 25 Daily Points</p></header><main class="lesson-content"><noscript>JavaScript is required to complete this lesson. Contact your instructor.</noscript><div class="essential-question"><strong>Essential Question</strong><p>Why do individuals and businesses voluntarily exchange goods and services?</p></div><div class="learning-objectives"><strong>Learning Objectives</strong><p>Define voluntary exchange, trade, barter, and mutual benefit; explain why the parties to an exchange expect to gain; compare possible exchanges using costs, value, and opportunity cost; and justify an exchange decision for your existing business venture.</p></div><div class="student-information"><label for="student-name">Student Name</label><input autocomplete="off" id="student-name" required="" type="text"><p class="save-status" id="save-status" role="status">Draft saving is limited to this browser session. On a shared computer, select Finish Lesson and Clear Responses after confirming submission in Canvas, then close the tab when finished.</p></div><div class="progress-container"><div class="progress-heading"><span>Lesson Progress</span><span id="progress-text">0%</span></div><div class="progress-track"><div aria-label="Lesson completion" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="progress-fill" id="progress-fill" role="progressbar"></div></div></div><section class="lesson-section"><button aria-controls="section-1" aria-expanded="true" class="section-header" type="button"><span class="section-number">01</span><span class="section-heading"><span class="section-title">Bell Ringer</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-1"><p>A community organization requests 20 event programs from the Business Lab. The proposed price is $3 per program. Paper and ink cost $1.25 per program. Assume all 20 programs are purchased.</p><div class="table-wrapper"><table><caption>Proposed event program order</caption><thead><tr><th scope="col">Quantity</th><th scope="col">Price per program</th><th scope="col">Materials per program</th></tr></thead><tbody><tr><td>20</td><td>$3.00</td><td>$1.25</td></tr></tbody></table></div><div class="response-group"><label for="bell">Calculate total sales revenue, total materials cost, and the amount remaining after materials. Show your work. Why might the organization be willing to pay for the programs?</label><textarea data-label="Calculate total sales revenue, total materials cost, and the amount remaining after materials. Show your work. Why might the organization be willing to pay for the programs?" data-response="" id="bell" required></textarea></div><p class="learning-note">Money remaining after materials is not necessarily profit. Labor, equipment, and other costs may still need to be paid.</p><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-2" aria-expanded="false" class="section-header" type="button"><span class="section-number">02</span><span class="section-heading"><span class="section-title">Know and Want to Know</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" hidden="" id="section-2"><div class="response-group"><label for="know">What do you already know about why customers choose to buy from one business instead of another?</label><textarea data-label="What do you already know about why customers choose to buy from one business instead of another?" data-response="" id="know" required></textarea></div><div class="response-group"><label for="want">What do you want to learn about how both sides of a trade can benefit?</label><textarea data-label="What do you want to learn about how both sides of a trade can benefit?" data-response="" id="want" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-3" aria-expanded="false" class="section-header" type="button"><span class="section-number">03</span><span class="section-heading"><span class="section-title">Instructor-Led Learning</span><span class="section-duration">15 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" hidden="" id="section-3"><div class="instructor-checkpoint"><strong>Instructor-led instruction</strong><p>Wait for your instructor’s directions. Read and discuss each example together. Ask questions before continuing.</p></div><h3>From economic systems to exchange</h3><p>Last week, you learned that societies must decide what to produce, how to produce it, and for whom to produce it. In a mixed-market economy like the United States, buyers and sellers make many of those decisions through markets while following applicable rules.</p><p>A <strong>voluntary exchange</strong> occurs when two or more parties freely agree to trade goods, services, or money. Each party expects to receive something it values in return. Either party may decline an offer or suggest different terms.</p><h3>Key vocabulary</h3><div class="table-wrapper"><table><caption>Words used in business exchanges</caption><thead><tr><th scope="col">Term</th><th scope="col">Meaning</th><th scope="col">Example</th></tr></thead><tbody><tr><td>Trade</td><td>The exchange of goods or services between parties.</td><td>A bakery purchases printed menus.</td></tr><tr><td>Buyer</td><td>A person or organization that obtains a product or service in an exchange.</td><td>The bakery ordering menus.</td></tr><tr><td>Seller</td><td>A person or organization that offers a product or service in an exchange.</td><td>A print shop offering menus.</td></tr><tr><td>Barter</td><td>Trading goods or services directly without using money in that exchange.</td><td>A designer trades a logo for photography services.</td></tr><tr><td>Monetary exchange</td><td>Using money to obtain a good or service.</td><td>A customer pays $30 for a logo.</td></tr><tr><td>Mutual benefit</td><td>Both parties expect to gain from an exchange.</td><td>The buyer receives useful work; the seller receives payment.</td></tr><tr><td>Perceived value</td><td>The worth a person believes a good or service has.</td><td>A customer values fast delivery more than a lower price.</td></tr><tr><td>Opportunity cost</td><td>The next-best alternative given up when a choice is made.</td><td>Time used for a logo means giving up the next-best project.</td></tr><tr><td>Incentive</td><td>A reward, cost, or consequence that influences a choice.</td><td>A discount may encourage a customer to place an order.</td></tr></tbody></table></div><h3>Why both sides may agree</h3><p>People value things differently. A customer might prefer a printed program to the money spent on it. A print shop might prefer the payment to keeping its paper and production time available for another job. If both expect to benefit and freely accept the terms, the exchange is voluntary.</p><p>Expected benefit is not a guarantee. An order may be late or may not meet the agreed quality. A responsible business compares costs, checks its capacity, explains the terms honestly, and allows customers to make informed choices.</p><div class="guided-example"><strong>Worked example – a promotional video</strong><p>A local club values a short video at up to $80. A media team is willing to accept at least $50 to complete the job after considering resources and alternatives. At an agreed price of $65, the club pays $15 less than its maximum and the team receives $15 more than its minimum acceptable amount. Both expect to benefit. The $15 difference for the team is not necessarily accounting profit. If the club can afford only $45, that price does not meet the team’s minimum; they can negotiate or decline.</p></div><div class="response-group"><label for="reading">Explain why the club and the media team might both accept the $65 price. What could cause one party to decline or regret the exchange?</label><textarea data-label="Explain why the club and the media team might both accept the $65 price. What could cause one party to decline or regret the exchange?" data-response="" id="reading" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-4" aria-expanded="false" class="section-header" type="button"><span class="section-number">04</span><span class="section-heading"><span class="section-title">Voluntary Exchange Graphic Organizer</span><span class="section-duration">8 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" hidden="" id="section-4"><p>Review each proposed transaction. The figures are hypothetical. Assume each buyer has the stated maximum willingness to pay and each seller has the stated minimum acceptable price, after considering costs and alternatives. Both parties are free to accept or reject.</p><div class="table-wrapper"><table><caption>Compare three proposed exchanges</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Buyer maximum</th><th scope="col">Seller minimum</th><th scope="col">Proposed price</th></tr></thead><tbody><tr><td>A: Event poster design</td><td>$55</td><td>$35</td><td>$45</td></tr><tr><td>B: Interview editing</td><td>$45</td><td>$50</td><td>$48</td></tr><tr><td>C: Social media graphic package</td><td>$80</td><td>$40</td><td>$60</td></tr></tbody></table></div><p>For each scenario, choose whether the proposed price meets both parties’ limits. Calculate the buyer’s maximum minus the proposed price, and the proposed price minus the seller’s minimum. A negative difference means the price does not meet that party’s stated limit.</p><div class="organizer-grid"><div class="response-group"><label for="case-a">A – Event posters: Calculate each difference. Would both parties be likely to accept? Explain what each receives.</label><textarea data-label="A – Event posters: Calculate each difference. Would both parties be likely to accept? Explain what each receives." data-response="" id="case-a" required></textarea></div><div class="response-group"><label for="case-b">B – Interview editing: Calculate each difference. Who would reject the offer, and why? Could any price satisfy both stated limits?</label><textarea data-label="B – Interview editing: Calculate each difference. Who would reject the offer, and why? Could any price satisfy both stated limits?" data-response="" id="case-b" required></textarea></div><div class="response-group"><label for="case-c">C – Social media graphics: Calculate each difference. Explain why both parties may agree.</label><textarea data-label="C – Social media graphics: Calculate each difference. Explain why both parties may agree." data-response="" id="case-c" required></textarea></div><div class="response-group"><label for="choice">Compare A and C. If your team can complete only one, what other information would you need before choosing? Explain one opportunity cost.</label><textarea data-label="Compare A and C. If your team can complete only one, what other information would you need before choosing? Explain one opportunity cost." data-response="" id="choice" required></textarea></div></div><p>Compare your reasoning with your instructor. The dollar differences estimate expected gains relative to stated limits, not actual profit or guaranteed benefits.</p><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-5" aria-expanded="false" class="section-header" type="button"><span class="section-number">05</span><span class="section-heading"><span class="section-title">Mid-Lesson Check-In</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" hidden="" id="section-5"><fieldset data-question=""><legend>Which example is a voluntary exchange?</legend><label><input data-correct="false" data-label="Which example is a voluntary exchange?" data-response="" id="q1-0" name="q1" required type="radio" value="A customer is forced to pay for a product they did not agree to buy."> A customer is forced to pay for a product they did not agree to buy.</label><label><input data-correct="true" data-label="Which example is a voluntary exchange?" data-response="" id="q1-1" name="q1" required type="radio" value="A buyer and seller freely agree on a price for a needed service."> A buyer and seller freely agree on a price for a needed service.</label><label><input data-correct="false" data-label="Which example is a voluntary exchange?" data-response="" id="q1-2" name="q1" required type="radio" value="A seller takes money without providing the agreed service."> A seller takes money without providing the agreed service.</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><fieldset data-question=""><legend>A photographer trades portraits for website design without using money. What is this called?</legend><label><input data-correct="true" data-label="A photographer trades portraits for website design without using money. What is this called?" data-response="" id="q2-0" name="q2" required type="radio" value="Barter"> Barter</label><label><input data-correct="false" data-label="A photographer trades portraits for website design without using money. What is this called?" data-response="" id="q2-1" name="q2" required type="radio" value="Monetary exchange"> Monetary exchange</label><label><input data-correct="false" data-label="A photographer trades portraits for website design without using money. What is this called?" data-response="" id="q2-2" name="q2" required type="radio" value="Opportunity cost"> Opportunity cost</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><fieldset data-question=""><legend>Why might both parties accept the same transaction?</legend><label><input data-correct="false" data-label="Why might both parties accept the same transaction?" data-response="" id="q3-0" name="q3" required type="radio" value="Both parties must receive exactly the same dollar amount."> Both parties must receive exactly the same dollar amount.</label><label><input data-correct="false" data-label="Why might both parties accept the same transaction?" data-response="" id="q3-1" name="q3" required type="radio" value="Every exchange guarantees a profit."> Every exchange guarantees a profit.</label><label><input data-correct="true" data-label="Why might both parties accept the same transaction?" data-response="" id="q3-2" name="q3" required type="radio" value="Each expects the value received to justify what is given up."> Each expects the value received to justify what is given up.</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-6" aria-expanded="false" class="section-header" type="button"><span class="section-number">06</span><span class="section-heading"><span class="section-title">Write, Pair, Share</span><span class="section-duration">5 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" hidden="" id="section-6"><p>A local organization requests a promotional video from the Business Lab. It offers permission to display the lab’s name in an event program instead of payment. The team has four hours available and could use that time on another approved project.</p><div class="response-group"><label for="write">Write: Identify one possible benefit and one cost for each party. Would you recommend accepting, negotiating, or declining the offer? Support your choice with evidence from the scenario and identify one detail you would need to verify.</label><textarea data-label="Write: Identify one possible benefit and one cost for each party. Would you recommend accepting, negotiating, or declining the offer? Support your choice with evidence from the scenario and identify one detail you would need to verify." data-response="" id="write" required></textarea></div><p>Pair: Discuss your answer with an assigned partner. Compare how each party values the offer. Share when called upon.</p><div class="response-group"><label for="pair">Record one idea you gained or refined during the discussion.</label><textarea data-label="Record one idea you gained or refined during the discussion." data-response="" id="pair" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-7" aria-expanded="false" class="section-header" type="button"><span class="section-number">07</span><span class="section-heading"><span class="section-title">Business Laboratory Connection</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" hidden="" id="section-7"><p>Continue your existing approved 12-slide Venture Blueprint. Do not start a new venture. If your proposal has not received approval, use instructor feedback before further development.</p><div class="response-group"><label for="exit">Name your existing venture. Describe one proposed exchange: what will the customer receive, what will the business receive, and why might both choose to participate? Identify one reason either might decline.</label><textarea data-label="Name your existing venture. Describe one proposed exchange: what will the customer receive, what will the business receive, and why might both choose to participate? Identify one reason either might decline." data-response="" id="exit" required></textarea></div><p>These are planning decisions only. No purchases, sales, sponsorships, or commitments to customers are authorized without instructor and applicable district approval.</p><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-8" aria-expanded="false" class="section-header" type="button"><span class="section-number">08</span><span class="section-heading"><span class="section-title">Understand This Week&#x27;s Work</span><span class="section-duration">5 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" hidden="" id="section-8"><label for="confidence">How confident are you that you understand today’s expectations?</label><select data-label="Confidence" data-response="" id="confidence" required><option value="">Choose one</option><option>Confident</option><option>Somewhat confident</option><option>Need more help</option></select><div class="response-group"><label for="remaining">What question do you still have? If none, identify one important takeaway.</label><textarea data-label="What question do you still have? If none, identify one important takeaway." data-response="" id="remaining" required></textarea></div><div class="instructor-checkpoint"><h3>This week's assignments – January 25–29, 2027</h3>
+    <ul><li><strong>Monday, January 25:</strong> Day 01 – Understanding Voluntary Exchange (25 points).</li><li><strong>Tuesday, January 26:</strong> Day 02 – Specialization, Trade, and Mutual Benefits (25 points).</li><li><strong>Wednesday, January 27:</strong> Day 03 – Positive and Negative Economic Incentives (25 points).</li><li><strong>Thursday, January 28:</strong> Day 04 – Economic Incentives in Action: The Minimum Wage Challenge (25 points).</li><li><strong>Friday, January 29:</strong> Day 05 – Unit 03 Competencies 2 and 3 Test (100 points).</li></ul>
+    <p>Daily assignments are due at 11:10 a.m. for second block and 1:15 p.m. for third block. Late daily work loses 5% of the total possible points per calendar day (1.25 points per day for a 25-point assignment). Module 22 daily makeup work closes Wednesday, February 3, at 11:59 p.m. Check your Canvas access dates and speak with your instructor if makeup access is needed.</p>
+    <div class="learning-note"><strong>Module 21 makeup reminder</strong><p>Module 21 daily makeup work closes Wednesday, January 27, at 11:59 p.m. This deadline is separate from the Module 22 daily makeup deadline.</p></div>
+    <h3>The Innovation Exchange – Creating Mutually Beneficial Business Relationships (50 points)</h3><p>Submit your own discussion post by <strong>Monday, January 25, at 11:59 p.m.</strong> Use your existing venture. Describe customer value, business value, specialization and trade, a positive incentive, and possible negative incentives or consequences. Use professional communication. Optional peer collaboration ends Friday, January 29, at 11:59 p.m. Obtain instructor approval before developing or revising your project.</p>
+    <h3>The Enterprise Challenge – Creating Value Through Exchange (50 points)</h3><p>Expand your approved 12-slide Venture Blueprint. Add four content slides before the references: Creating Customer Value; Specialization and Business Partnerships; Economic Incentive Strategy; and Economic Impact and Responsible Decisions. Update and move references to slide 16. Cite credible instructor-approved sources, follow the assignment instructions, and identify your own contribution if working with an approved team. Submit by <strong>Friday, January 29, at 11:59 p.m.</strong></p><p>Homework is graded as submitted when the assignment closes. No routine late deduction or makeup period applies.</p>
+    <h3>Combined Weekly Learning and Study Guide</h3><p>The ungraded Canvas resource covers Modules 21 and 22. It opens Thursday, January 28, at 3:00 p.m. and closes Friday, January 29, at 10:00 a.m. Review vocabulary, completed organizers, examples, and practice questions. No submission is required. The guide is not available during testing.</p>
+    <h3>Unit 03 Competencies 2 and 3 Test (100 points)</h3><p>Friday, January 29, during class. The test contains 25 questions worth four points each. You will have 45 minutes and one attempt under instructor supervision. It is closed-book; do not use notes, the study guide, unauthorized resources, or assistance. Follow instructor directions for access. The planned makeup test is Tuesday, February 2, during class with a one-time 10-point deduction unless an approved exception applies.</p>
+    <div class="learning-note"><strong>Weekly total: 300 points</strong><p>Daily: 100 points | Homework: 100 points | Test: 100 points</p></div><p>Review the course homepage policy and your assigned dates in Canvas with your instructor. Ask questions before acknowledging the weekly work. All times are Central Time.</p></div>
+    <div class="response-group"><label for="weekly-acknowledgment">Type this statement: I understand what I am to do this week.</label><input autocomplete="off" data-label="Understand This Week's Work" data-response="" id="weekly-acknowledgment" pattern="I understand what I am to do this week[.]" required title="I understand what I am to do this week." type="text"></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="submission-panel"><h2>Lesson Submission</h2><p>Complete all eight sections. Generate and copy your report, paste it into the Canvas assignment text entry, and submit. Verify successful submission in Canvas, then select Finish Lesson and Clear Responses below. Do not clear your responses before submitting.</p><div class="button-group"><button class="btn btn-primary" disabled id="generate-report" type="button">Generate Report</button><button class="btn btn-success" disabled id="copy-report" type="button">Copy Report</button></div><label for="report-output">Student Response Report</label><textarea class="report-output" id="report-output" readonly></textarea><button class="btn btn-reset btn-full" id="reset-lesson" type="button">Reset Lesson</button></section></main><footer class="lesson-footer"><p class="footer-motto">LEARN • APPLY • ACHIEVE</p><p class="footer-program">NCCTC Innovation and Multimedia Business Laboratory</p><p>Business, Marketing &amp; Finance I</p></footer></div></body></html>
