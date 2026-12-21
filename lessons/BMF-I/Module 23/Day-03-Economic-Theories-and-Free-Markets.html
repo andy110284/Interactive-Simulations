@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<!-- NCCTC Module 23 Day 03 | Version 1.0.0 | 2025 Mississippi Business, Marketing and Finance curriculum, Unit 03 Competency 4, DOK 4 (scaffolded independent analysis). Source design: approved Module 23 Day 02; shared lesson.css v1.0.0 and lesson.js v1.1.0. Dormant offline fallbacks mirror shared assets. --><!-- Source record: MDE 2025 BMF, Unit 03 Competency 4 and suggested objective; IMF Finance & Development Back to Basics: What Is Capitalism? https://www.imf.org/external/pubs/ft/fandd/2015/06/basics.htm ; What Is Keynesian Economics? https://www.imf.org/external/pubs/ft/fandd/basics/4_keynes.htm ; What Is Monetarism? https://www.imf.org/external/pubs/ft/fandd/2014/03/basics.htm ; accessed December 20, 2026. Content paraphrased; market scenario data are hypothetical. --><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1" name="viewport"><title>BMF I | Module 23 | Economic Theories and Free Markets</title><style id="ncctc-style-fallback" media="not all">/* ==================================================
+   NCCTC MASTER INTERACTIVE LESSON STYLESHEET
+   Business, Marketing & Finance
+   Version: 1.0.0
+   ================================================== */
+
+/* 01. Institutional Branding */
+
+:root {
+    --navy: #040F26;
+    --gold: #BE902F;
+    --royal-blue: #2457A7;
+    --light-blue: #EAF0F6;
+    --light-gold: #F8F5ED;
+    --platinum: #D5DBE2;
+    --white: #FFFFFF;
+    --background: #F2F4F6;
+    --text: #222222;
+    --success: #287A45;
+    --error: #B42318;
+    --radius: 8px;
+}
+
+/* 02. Global Layout */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 16px;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.lesson-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+/* 03. Institutional Header */
+
+.lesson-header {
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 30px 20px;
+    border-bottom: 5px solid var(--gold);
+}
+
+.school-name {
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.course-name {
+    font-size: 22px;
+    margin: 12px 0;
+}
+
+.lesson-title {
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.lesson-identifier {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.lesson-duration {
+    font-size: 14px;
+}
+
+.gold-divider {
+    border: 0;
+    border-top: 2px solid var(--gold);
+    margin: 20px auto;
+    width: 85%;
+}
+
+/* 04. Main Lesson Content */
+
+.lesson-content {
+    padding: 25px;
+}
+
+h2 {
+    color: var(--navy);
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 8px;
+}
+
+h3, h4 {
+    color: var(--navy);
+}
+
+/* 05. Instructional Panels */
+
+.essential-question,
+.learning-objectives,
+.instructor-checkpoint {
+    background: var(--light-gold);
+    border-left: 5px solid var(--gold);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+.instructions,
+.learning-note,
+.guided-example {
+    background: var(--light-blue);
+    border-left: 5px solid var(--royal-blue);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+/* 06. Student Information */
+
+.student-information {
+    padding: 20px;
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 6px;
+}
+
+/* 07. Progress Indicator */
+
+.progress-container {
+    margin: 20px 0 25px;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    background: var(--platinum);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--gold);
+    transition: width 0.3s ease;
+}
+
+/* 08. Expandable Lesson Sections */
+
+.lesson-section {
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 18px;
+    background: var(--white);
+    color: var(--navy);
+    text-align: left;
+    border: 0;
+    cursor: pointer;
+}
+
+.section-header:hover {
+    background: var(--light-blue);
+}
+
+.section-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background: var(--navy);
+    color: var(--gold);
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+.section-heading {
+    flex: 1;
+}
+
+.section-title {
+    display: block;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.section-duration {
+    display: block;
+    color: #555555;
+    font-size: 13px;
+}
+
+.section-content {
+    padding: 20px;
+    border-top: 1px solid var(--platinum);
+}
+
+.section-content[hidden] {
+    display: none;
+}
+
+.lesson-section.completed {
+    border-color: var(--success);
+}
+
+.lesson-section.completed .section-number {
+    background: var(--success);
+    color: var(--white);
+}
+
+/* 09. Student Response Fields */
+
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #929CAA;
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 16px;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: var(--royal-blue);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid var(--royal-blue);
+    outline-offset: 2px;
+}
+
+.response-group {
+    margin-bottom: 20px;
+}
+
+/* 10. Vocabulary and Graphic Organizers */
+
+.vocabulary-card,
+.organizer-card {
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin: 15px 0;
+}
+
+.vocabulary-term {
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.organizer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+/* 11. Instructional Tables */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th {
+    background: var(--navy);
+    color: var(--white);
+    text-align: left;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid var(--platinum);
+    vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+    background: var(--background);
+}
+
+/* 12. Instructional Videos */
+
+.video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--navy);
+    overflow: hidden;
+    border-radius: var(--radius);
+    margin: 20px 0;
+}
+
+.video-container iframe,
+.video-container video {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* 13. Buttons and Navigation */
+
+button {
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-primary {
+    background: var(--royal-blue);
+    color: var(--white);
+}
+
+.btn-secondary {
+    background: var(--white);
+    color: var(--navy);
+    border-color: var(--navy);
+}
+
+.btn-success {
+    background: var(--success);
+    color: var(--white);
+}
+
+.btn-reset {
+    background: var(--white);
+    color: var(--error);
+    border-color: var(--error);
+}
+
+.btn-full {
+    width: 100%;
+    margin-top: 12px;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--royal-blue);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+/* 14. Feedback and Validation */
+
+.feedback {
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 6px;
+}
+
+.feedback-success {
+    background: #E8F5EC;
+    color: var(--success);
+    border-left: 4px solid var(--success);
+}
+
+.feedback-error {
+    background: #FDECEC;
+    color: var(--error);
+    border-left: 4px solid var(--error);
+}
+
+.invalid-response {
+    border: 2px solid var(--error) !important;
+}
+
+/* 15. Lesson Submission */
+
+.submission-panel {
+    background: var(--light-gold);
+    padding: 25px;
+    border: 1px solid var(--platinum);
+    border-top: 4px solid var(--gold);
+    border-radius: var(--radius);
+    margin-top: 30px;
+}
+
+.report-output {
+    min-height: 250px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: var(--white);
+}
+
+.save-status {
+    font-size: 13px;
+    color: #555555;
+}
+
+/* 16. Institutional Footer */
+
+.lesson-footer {
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 25px 15px;
+    border-top: 5px solid var(--gold);
+}
+
+.footer-motto {
+    color: var(--gold);
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.footer-program {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+/* 17. Responsive Design */
+
+@media (max-width: 600px) {
+    body {
+        padding: 5px;
+    }
+
+    .lesson-content {
+        padding: 15px;
+    }
+
+    .lesson-title {
+        font-size: 25px;
+    }
+
+    .course-name {
+        font-size: 19px;
+    }
+
+    .section-header {
+        padding: 12px;
+    }
+
+    .section-content {
+        padding: 15px;
+    }
+
+    .organizer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .button-group .btn {
+        width: 100%;
+    }
+}
+
+/* 18. Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* END OF MASTER LESSON STYLESHEET */
+</style><link href="../../../assets/css/lesson.css" rel="stylesheet" onerror="document.getElementById('ncctc-style-fallback').media='all'"><script id="ncctc-engine-fallback" type="text/plain">/* ==================================================
+   NCCTC MASTER INTERACTIVE LESSON ENGINE
+   Business, Marketing & Finance
+   Version: 1.1.0
+   ================================================== */
+
+"use strict";
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const sections = Array.from(
+        document.querySelectorAll(".lesson-section")
+    );
+
+    if (!sections.length) return;
+
+    const studentName = document.getElementById("student-name");
+    const progressFill = document.getElementById("progress-fill");
+    const progressText = document.getElementById("progress-text");
+    const reportOutput = document.getElementById("report-output");
+    const generateButton = document.getElementById("generate-report");
+    const copyButton = document.getElementById("copy-report");
+    const resetButton = document.getElementById("reset-lesson");
+    const saveStatus = document.getElementById("save-status");
+
+    const storageKey = "NCCTC-LESSON:" + window.location.pathname;
+
+    const completed = new Set();
+
+    const fields = Array.from(
+        document.querySelectorAll("[data-response]")
+    );
+
+    /* 01. Expandable Lesson Sections */
+
+    function openSection(index) {
+        sections.forEach((section, i) => {
+            const content = section.querySelector(".section-content");
+            const header = section.querySelector(".section-header");
+            const isOpen = i === index;
+
+            if (content) content.hidden = !isOpen;
+
+            if (header) {
+                header.setAttribute("aria-expanded", String(isOpen));
+            }
+        });
+    }
+
+    sections.forEach((section, index) => {
+        const header = section.querySelector(".section-header");
+
+        if (header) {
+            header.addEventListener("click", () => {
+                const content = section.querySelector(".section-content");
+                if (content) {
+                    openSection(content.hidden ? index : -1);
+                }
+            });
+        }
+    });
+
+    /* 02. Response Validation */
+
+    function hasResponse(field) {
+        if (field.type === "checkbox") {
+            return field.checked;
+        }
+
+        if (field.type === "radio") {
+            return fields.some(item =>
+                item.type === "radio" &&
+                item.name === field.name &&
+                item.checked
+            );
+        }
+
+        return String(field.value).trim().length > 0 &&
+               field.checkValidity();
+    }
+
+    function validateSection(section) {
+        const required = Array.from(
+            section.querySelectorAll("[data-response][required]")
+        );
+
+        let valid = true;
+        let firstInvalid = null;
+
+        required.forEach(field => {
+            const answered = hasResponse(field);
+
+            field.classList.toggle("invalid-response", !answered);
+
+            if (!answered) {
+                valid = false;
+                if (!firstInvalid) firstInvalid = field;
+            }
+        });
+
+        if (firstInvalid) firstInvalid.focus();
+
+        return valid;
+    }
+
+    /* 03. Progress Tracking */
+
+    function updateProgress() {
+        const percentage = Math.round(
+            completed.size / sections.length * 100
+        );
+
+        if (progressFill) {
+            progressFill.style.width = percentage + "%";
+            progressFill.setAttribute("aria-valuenow", percentage);
+        }
+
+        if (progressText) {
+            progressText.textContent = percentage + "%";
+        }
+
+        sections.forEach((section, index) => {
+            section.classList.toggle(
+                "completed",
+                completed.has(index)
+            );
+        });
+
+        if (generateButton) {
+            generateButton.disabled =
+                completed.size !== sections.length ||
+                !studentName ||
+                !studentName.value.trim();
+        }
+    }
+
+    /* 04. Complete and Continue */
+
+    sections.forEach((section, index) => {
+        const button = section.querySelector("[data-complete]");
+
+        if (!button) return;
+
+        button.addEventListener("click", () => {
+            if (!validateSection(section)) {
+                alert("Please complete all required responses.");
+                return;
+            }
+
+            completed.add(index);
+
+            updateProgress();
+            saveDraft();
+
+            if (index < sections.length - 1) {
+                openSection(index + 1);
+                sections[index + 1].scrollIntoView({
+                    block: "start"
+                });
+            } else {
+                openSection(-1);
+
+                const submission = document.querySelector(
+                    ".submission-panel"
+                );
+
+                if (submission) {
+                    submission.scrollIntoView({
+                        block: "start"
+                    });
+                }
+            }
+        });
+    });
+
+    /* 05. Automatic Session Saving */
+
+    function saveDraft() {
+        try {
+            const draft = {
+                studentName: studentName ? studentName.value : "",
+                completed: Array.from(completed),
+                responses: fields.map(field => ({
+                    id: field.id,
+                    value: field.value,
+                    checked: field.checked
+                }))
+            };
+
+            sessionStorage.setItem(
+                storageKey,
+                JSON.stringify(draft)
+            );
+
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Draft saved for this browser session.";
+            }
+
+        } catch (error) {
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Automatic saving is unavailable.";
+            }
+        }
+    }
+
+    function restoreDraft() {
+        try {
+            const saved = sessionStorage.getItem(storageKey);
+
+            if (!saved) return;
+
+            const draft = JSON.parse(saved);
+
+            if (studentName) {
+                studentName.value = draft.studentName || "";
+            }
+
+            (draft.responses || []).forEach(response => {
+                const field = fields.find(
+                    item => item.id === response.id
+                );
+
+                if (!field) return;
+
+                field.value = response.value;
+
+                if (
+                    field.type === "checkbox" ||
+                    field.type === "radio"
+                ) {
+                    field.checked = response.checked;
+                }
+            });
+
+            (draft.completed || []).forEach(index => {
+                if (
+                    sections[index] &&
+                    Array.from(sections[index].querySelectorAll(
+                        "[data-response][required]"
+                    )).every(hasResponse)
+                ) {
+                    completed.add(index);
+                }
+            });
+
+        } catch (error) {
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Previous draft could not be restored.";
+            }
+        }
+    }
+
+    /* 06. Monitor Response Changes */
+
+    function clearReport() {
+        if (reportOutput) reportOutput.value = "";
+        if (copyButton) copyButton.disabled = true;
+    }
+
+    function responseChanged(field) {
+        field.classList.remove("invalid-response");
+
+        const section = field.closest(".lesson-section");
+        const index = sections.indexOf(section);
+
+        if (index >= 0) {
+            completed.delete(index);
+        }
+
+        clearReport();
+        updateProgress();
+        saveDraft();
+    }
+
+    fields.forEach(field => {
+        field.addEventListener("input", () => responseChanged(field));
+        field.addEventListener("change", () => responseChanged(field));
+    });
+
+    if (studentName) {
+        studentName.addEventListener("input", () => {
+            clearReport();
+            updateProgress();
+            saveDraft();
+        });
+    }
+
+    /* 07. Practice Knowledge Check Feedback */
+
+    document.querySelectorAll("[data-check-answer]").forEach(button => {
+        button.addEventListener("click", () => {
+            const question = button.closest("[data-question]");
+
+            if (!question) return;
+
+            const selected = question.querySelector(
+                'input[type="radio"]:checked'
+            );
+
+            const feedback = question.querySelector(".feedback");
+
+            if (!feedback) return;
+
+            feedback.hidden = false;
+
+            if (!selected) {
+                feedback.textContent = "Select an answer first.";
+                feedback.className = "feedback feedback-error";
+                return;
+            }
+
+            const correct = selected.dataset.correct === "true";
+
+            feedback.textContent = correct
+                ? "Correct. Well done!"
+                : "Review the instructional material and try again.";
+
+            feedback.className = correct
+                ? "feedback feedback-success"
+                : "feedback feedback-error";
+        });
+    });
+
+    /* 08. Generate Student Response Report */
+
+    function generateReport() {
+        if (!studentName || !studentName.value.trim()) {
+            alert("Please enter your full name.");
+            if (studentName) studentName.focus();
+            return;
+        }
+
+        if (completed.size !== sections.length) {
+            alert("Complete every lesson section first.");
+            return;
+        }
+
+        for (let i = 0; i < sections.length; i++) {
+            const required = Array.from(
+                sections[i].querySelectorAll(
+                    "[data-response][required]"
+                )
+            );
+
+            if (!required.every(hasResponse)) {
+                completed.delete(i);
+                openSection(i);
+                validateSection(sections[i]);
+                updateProgress();
+                saveDraft();
+                return;
+            }
+        }
+
+        const lessonTitle =
+            document.querySelector(".lesson-title")?.textContent.trim()
+            || document.title;
+
+        const lessonIdentifier =
+            document.querySelector(".lesson-identifier")?.textContent.trim()
+            || "";
+
+        const lines = [
+            "NCCTC INTERACTIVE LESSON RESPONSE REPORT",
+            "========================================",
+            "",
+            "Student: " + studentName.value.trim(),
+            "Lesson: " + lessonTitle,
+            "Identifier: " + lessonIdentifier,
+            "Report Generated: " + new Date().toLocaleString(),
+            "Sections Completed: " + completed.size +
+                " of " + sections.length,
+            ""
+        ];
+
+        sections.forEach((section, index) => {
+            const title =
+                section.querySelector(".section-title")?.textContent.trim()
+                || "Section " + (index + 1);
+
+            lines.push("----------------------------------------");
+            lines.push((index + 1) + ". " + title);
+            lines.push("");
+
+            section.querySelectorAll("[data-response]").forEach(field => {
+
+                if (field.type === "radio" && !field.checked) return;
+
+                const label =
+                    field.dataset.label ||
+                    field.name ||
+                    field.id ||
+                    "Response";
+
+                let answer = field.value.trim();
+
+                if (field.type === "checkbox") {
+                    answer = field.checked ? "Yes" : "No";
+                }
+
+                lines.push(label + ":");
+                lines.push(answer || "Not answered");
+                lines.push("");
+            });
+        });
+
+        lines.push("END OF STUDENT RESPONSE REPORT");
+        lines.push("LEARN • APPLY • ACHIEVE");
+
+        if (reportOutput) {
+            reportOutput.value = lines.join("\n");
+        }
+
+        if (copyButton) copyButton.disabled = false;
+
+        saveDraft();
+    }
+
+    if (generateButton) {
+        generateButton.addEventListener("click", generateReport);
+    }
+
+    /* 09. Copy Report for Canvas Submission */
+
+    if (copyButton) {
+        copyButton.addEventListener("click", async () => {
+            if (!reportOutput || !reportOutput.value) return;
+
+            try {
+                await navigator.clipboard.writeText(
+                    reportOutput.value
+                );
+
+                alert(
+                    "Report copied. Paste it into your Canvas assignment."
+                );
+
+            } catch (error) {
+                reportOutput.focus();
+                reportOutput.select();
+
+                alert(
+                    "Press Ctrl+C or Command+C to copy your selected report."
+                );
+            }
+        });
+    }
+
+    /* 10. Reset Lesson */
+
+    if (resetButton) {
+        resetButton.addEventListener("click", () => {
+
+            const confirmed = confirm(
+                "Reset this lesson? All current responses will be erased."
+            );
+
+            if (!confirmed) return;
+
+            fields.forEach(field => {
+                if (
+                    field.type === "checkbox" ||
+                    field.type === "radio"
+                ) {
+                    field.checked = false;
+                } else {
+                    field.value = "";
+                }
+
+                field.classList.remove("invalid-response");
+            });
+
+            if (studentName) studentName.value = "";
+
+            document.querySelectorAll(".feedback").forEach(feedback => {
+                feedback.textContent = "";
+                feedback.hidden = true;
+            });
+
+            completed.clear();
+            clearReport();
+
+            try {
+                sessionStorage.removeItem(storageKey);
+            } catch (error) {
+                // Continue resetting if storage is unavailable.
+            }
+
+            updateProgress();
+            openSection(0);
+
+            if (saveStatus) {
+                saveStatus.textContent = "Lesson reset.";
+            }
+
+            window.scrollTo(0, 0);
+        });
+    }
+/* 10A. Finish Lesson and Clear Responses */
+
+const submissionPanel = document.querySelector(".submission-panel");
+
+if (submissionPanel && resetButton) {
+
+    const finishPanel = document.createElement("div");
+
+    finishPanel.className = "instructions";
+    finishPanel.style.marginTop = "25px";
+
+    finishPanel.innerHTML = `
+        <h3>Finish Your Lesson</h3>
+
+        <p>After submitting your student response report
+        in Canvas, confirm your submission below.</p>
+
+        <label style="display:flex; align-items:flex-start;
+                      gap:10px; font-weight:normal;">
+
+            <input type="checkbox"
+                   id="confirm-canvas-submission"
+                   style="margin-top:6px;">
+
+            <span>I have successfully submitted my
+            assignment in Canvas.</span>
+
+        </label>
+
+        <button type="button"
+                id="finish-lesson"
+                class="btn btn-success btn-full"
+                disabled>
+
+            Finish Lesson and Clear Responses
+
+        </button>
+
+        <p id="finish-status"
+           role="status"
+           aria-live="polite"></p>
+    `;
+
+    submissionPanel.appendChild(finishPanel);
+
+    const confirmation = document.getElementById(
+        "confirm-canvas-submission"
+    );
+
+    const finishButton = document.getElementById(
+        "finish-lesson"
+    );
+
+    const finishStatus = document.getElementById(
+        "finish-status"
+    );
+
+    function updateFinishButton() {
+        finishButton.disabled =
+            !confirmation.checked ||
+            completed.size !== sections.length ||
+            !reportOutput ||
+            !reportOutput.value.trim();
+    }
+
+    confirmation.addEventListener(
+        "change", updateFinishButton
+    );
+
+    if (generateButton) {
+        generateButton.addEventListener(
+            "click", updateFinishButton
+        );
+    }
+
+    fields.forEach(field => {
+        field.addEventListener("input", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+
+        field.addEventListener("change", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+    });
+
+    if (studentName) {
+        studentName.addEventListener("input", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+    }
+
+    resetButton.addEventListener("click", () => {
+        confirmation.checked = false;
+        finishStatus.textContent = "";
+        updateFinishButton();
+    });
+
+    finishButton.addEventListener("click", () => {
+
+        if (finishButton.disabled) return;
+
+        const confirmed = confirm(
+            "Have you successfully submitted your report " +
+            "in Canvas? Your lesson responses will now " +
+            "be permanently cleared from this session."
+        );
+
+        if (!confirmed) return;
+
+        fields.forEach(field => {
+
+            if (
+                field.type === "checkbox" ||
+                field.type === "radio"
+            ) {
+                field.checked = false;
+            } else {
+                field.value = "";
+            }
+
+            field.classList.remove("invalid-response");
+        });
+
+        if (studentName) studentName.value = "";
+
+        document.querySelectorAll(".feedback")
+            .forEach(feedback => {
+                feedback.textContent = "";
+                feedback.hidden = true;
+            });
+
+        completed.clear();
+        clearReport();
+
+        try {
+            sessionStorage.removeItem(storageKey);
+        } catch (error) {
+            // Continue clearing visible responses.
+        }
+
+        confirmation.checked = false;
+
+        updateProgress();
+        updateFinishButton();
+        openSection(-1);
+
+        if (saveStatus) {
+            saveStatus.textContent = "Lesson responses cleared.";
+        }
+
+        finishStatus.className =
+            "feedback feedback-success";
+
+        finishStatus.textContent =
+            "Lesson finished. Your responses have been " +
+            "cleared. You may proceed to your next " +
+            "Canvas activity.";
+    });
+}
+
+    /* 11. Initialize Lesson */
+
+    restoreDraft();
+    clearReport();
+    updateProgress();
+
+    const firstIncomplete = sections.findIndex(
+        (section, index) => !completed.has(index)
+    );
+
+    openSection(firstIncomplete);
+
+});
+
+/* END OF MASTER INTERACTIVE LESSON ENGINE */
+</script><script defer src="../../../assets/js/lesson.js" onerror="var fallback=document.createElement('script');fallback.textContent=document.getElementById('ncctc-engine-fallback').textContent;document.head.appendChild(fallback);"></script></head><body><div class="lesson-container"><header class="lesson-header"><p class="school-name">Noxubee County Career &amp; Technical Center</p><p class="course-name">Business, Marketing &amp; Finance I</p><hr class="gold-divider"><h1 class="lesson-title">Economic Theories and Free Markets</h1><p class="lesson-identifier">Module 23 | Day 03</p><p class="lesson-duration">45 Minutes • Independent Analysis • 25 Daily Points</p></header><main class="lesson-content"><noscript>JavaScript is required to complete this lesson. Contact your instructor.</noscript><div class="essential-question"><strong>Essential Question</strong><p>How do different economic theories help explain prices and decisions in a free-market economy?</p></div><div class="learning-objectives"><strong>Learning Objectives</strong><p>Compare classical market theory, Keynesian economics, and monetarism; explain how competition, total spending, and monetary conditions can affect prices; analyze market evidence and recommend a reasonable business response.</p></div><div class="student-information"><label for="student-name">Student Name</label><input autocomplete="off" id="student-name" required="" type="text"><p class="save-status" id="save-status" role="status">Draft saving is limited to this browser session. On a shared computer, select Finish Lesson and Clear Responses after confirming submission in Canvas, then close the tab when finished.</p></div><div class="progress-container"><div class="progress-heading"><span>Lesson Progress</span><span id="progress-text">0%</span></div><div class="progress-track"><div aria-label="Lesson completion" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="progress-fill" id="progress-fill" role="progressbar"></div></div></div><section class="lesson-section"><button aria-controls="section-1" aria-expanded="true" class="section-header" type="button"><span class="section-number">01</span><span class="section-heading"><span class="section-title">Bell Ringer</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-1"><p>Your Business Lab sells custom event posters for $15. Yesterday, 20 packages were demanded and 20 were supplied each week. Today a competitor starts selling similar posters. At $15, buyers want 20 packages in the market, but sellers now offer 28.</p><div class="response-group"><label for="bell">Is there a shortage or surplus? Calculate the difference. How might sellers respond if these conditions continue?</label><textarea data-label="Is there a shortage or surplus? Calculate the difference. How might sellers respond if these conditions continue?" data-response="" id="bell" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-2" aria-expanded="false" class="section-header" type="button"><span class="section-number">02</span><span class="section-heading"><span class="section-title">Know and Want to Know</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-2" hidden=""><div class="response-group"><label for="know">What do you already know about how competition and customers affect a business’s selling price?</label><textarea data-label="What do you already know about how competition and customers affect a business’s selling price?" data-response="" id="know" required></textarea></div><div class="response-group"><label for="want">What would you like to know about why prices may change across an entire economy?</label><textarea data-label="What would you like to know about why prices may change across an entire economy?" data-response="" id="want" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-3" aria-expanded="false" class="section-header" type="button"><span class="section-number">03</span><span class="section-heading"><span class="section-title">Reading and Vocabulary</span><span class="section-duration">9 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-3" hidden=""><p>On Day 01, you studied how prices guide buyers and sellers. On Day 02, you identified equilibrium, shortages, and surpluses. Today, you will use those ideas to understand three economic perspectives.</p><div class="table-wrapper"><table><caption>Key vocabulary</caption><thead><tr><th scope="col">Term</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>Free market</td><td>A market in which buyers and sellers generally choose what to buy and sell, and prices respond to supply and demand.</td></tr><tr><td>Economic theory</td><td>An explanation that helps us understand how economic choices and events may be connected.</td></tr><tr><td>Classical market theory</td><td>A view that emphasizes voluntary exchange, competition, price signals, and the ability of markets to adjust.</td></tr><tr><td>Keynesian economics</td><td>A view that emphasizes total spending and the possibility that government action can help during a major economic slowdown.</td></tr><tr><td>Monetarism</td><td>A view that emphasizes how money supply growth affects economy-wide spending and the general price level, especially over time.</td></tr><tr><td>Inflation</td><td>A sustained increase in the general price level, not merely an increase in the price of one product.</td></tr><tr><td>Aggregate demand</td><td>Total planned spending on goods and services across an economy.</td></tr></tbody></table></div><h3>How economic theories explain market activity</h3><div class="table-wrapper"><table><caption>Three economic perspectives</caption><thead><tr><th scope="col">Perspective</th><th scope="col">Main focus</th><th scope="col">Connection to price</th></tr></thead><tbody><tr><td>Classical market theory (Adam Smith)</td><td>Voluntary exchange and competition; sellers respond to buyer preferences and price signals.</td><td>A surplus may encourage sellers to lower prices or improve value; a shortage may encourage higher prices and more production.</td></tr><tr><td>Keynesian economics (John Maynard Keynes)</td><td>Economy-wide spending, jobs, and production; spending can remain weak during a slowdown.</td><td>Lower household spending can reduce demand for many products. Businesses may face fewer sales and downward price pressure.</td></tr><tr><td>Monetarism (Milton Friedman)</td><td>Money supply and overall spending; persistent money growth faster than real output can contribute to inflation.</td><td>Rising general prices can change buyers’ purchasing power and sellers’ costs. A particular product’s price also depends on its own supply and demand.</td></tr></tbody></table></div><div class="learning-note"><strong>Important distinction</strong><p>Classical market ideas help explain price signals and competition in a particular market. Keynesian economics and monetarism often focus on the economy as a whole. These are not three separate economic systems or rules that predict exact prices. Economists may use more than one perspective to explain events. The United States is a mixed economy that uses markets along with government rules and public services.</p></div><p>Adam Smith’s idea often called the <strong>invisible hand</strong> describes how individual choices can help coordinate economic activity without a central planner. Competition and accurate information matter; markets do not always produce ideal outcomes. Keynesian approaches emphasize that a major drop in spending can reduce sales and employment, and may call for stabilization policies. Monetarist approaches emphasize monetary conditions and the general price level, particularly in the longer run. None of these ideas guarantees a particular business will earn a profit.</p><div class="response-group"><label for="reading">Explain one difference between a price change for a single product and inflation. Which of today’s economic perspectives focuses especially on money and the general price level?</label><textarea data-label="Explain one difference between a price change for a single product and inflation. Which of today’s economic perspectives focuses especially on money and the general price level?" data-response="" id="reading" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-4" aria-expanded="false" class="section-header" type="button"><span class="section-number">04</span><span class="section-heading"><span class="section-title">Economic Perspective Simulator</span><span class="section-duration">12 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-4" hidden=""><p>The NCCTC Business Lab originally faces a hypothetical poster-package market at equilibrium: price $15, quantity demanded 20, quantity supplied 20 per week. Explore three separate changes. Each case starts from the original market. Assume all factors other than the change described stay the same. The selected scenario shows conditions at the original price, not the new equilibrium.</p><div class="response-group"><label for="market-scenario">Select a scenario to explore</label><select data-label="Final scenario selected" data-response="" id="market-scenario" required><option value="">Choose one</option><option value="Competition increases">A – Competition increases</option><option value="Household spending decreases">B – Household spending decreases</option><option value="Input costs rise during inflation">C – Input costs rise during inflation</option></select></div><div class="organizer-card" style="margin:12px 0"><p><strong>Quantity demanded</strong></p><div style="background:#e1e5eb;border-radius:4px;height:26px;overflow:hidden"><div id="demand-bar" style="width:0%;height:100%;background:#2457a7"></div></div><p><strong>Quantity supplied</strong></p><div style="background:#e1e5eb;border-radius:4px;height:26px;overflow:hidden"><div id="supply-bar" style="width:0%;height:100%;background:#9a7018"></div></div><p style="font-size:.9rem">Both bars use the same scale: 0–30 packages per week. Exact values appear below.</p><div class="table-wrapper"><table><caption>Weekly market at the original $15 price</caption><thead><tr><th scope="col">Quantity demanded</th><th scope="col">Quantity supplied</th><th scope="col">Market condition</th><th scope="col">Difference</th></tr></thead><tbody><tr><td id="sim-demand">—</td><td id="sim-supply">—</td><td id="sim-condition">—</td><td id="sim-gap">—</td></tr></tbody></table></div><p id="scenario-feedback" role="status" aria-live="polite">Choose a scenario to compare market conditions.</p></div><noscript><p>Alternative data: A demand 20, supply 28; B demand 12, supply 20; C demand 20, supply 14. Contact your instructor for help completing the report.</p></noscript><div class="response-group"><label for="scenario-log">Explore all three scenarios. For each, record the main economic perspective, quantities demanded and supplied, shortage or surplus, difference, and likely price pressure. Show the subtraction for each case.</label><textarea data-label="Explore all three scenarios. For each, record the main economic perspective, quantities demanded and supplied, shortage or surplus, difference, and likely price pressure. Show the subtraction for each case." data-response="" id="scenario-log" required></textarea></div><div class="response-group"><label for="compare">Compare A and B. Both may create a surplus at $15, but why did each occur? In scenario C, why is a shortage possible even though economy-wide prices are increasing? Explain why the new equilibrium price cannot be calculated from these results alone.</label><textarea data-label="Compare A and B. Both may create a surplus at $15, but why did each occur? In scenario C, why is a shortage possible even though economy-wide prices are increasing? Explain why the new equilibrium price cannot be calculated from these results alone." data-response="" id="compare" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-5" aria-expanded="false" class="section-header" type="button"><span class="section-number">05</span><span class="section-heading"><span class="section-title">Mid-Lesson Check-In</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-5" hidden=""><fieldset data-question=""><legend>Which idea best explains sellers competing for customers when more businesses enter a market?</legend><label><input data-correct="true" data-label="Which idea best explains sellers competing for customers when more businesses enter a market?" data-response="" id="q1-0" name="q1" required type="radio" value="Classical market theory"> Classical market theory</label><label><input data-correct="false" data-label="Which idea best explains sellers competing for customers when more businesses enter a market?" data-response="" id="q1-1" name="q1" required type="radio" value="Monetarism only"> Monetarism only</label><label><input data-correct="false" data-label="Which idea best explains sellers competing for customers when more businesses enter a market?" data-response="" id="q1-2" name="q1" required type="radio" value="Inflation"> Inflation</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><fieldset data-question=""><legend>Which perspective focuses on a large decrease in total household and business spending?</legend><label><input data-correct="false" data-label="Which perspective focuses on a large decrease in total household and business spending?" data-response="" id="q2-0" name="q2" required type="radio" value="A market’s supply curve only"> A market’s supply curve only</label><label><input data-correct="true" data-label="Which perspective focuses on a large decrease in total household and business spending?" data-response="" id="q2-1" name="q2" required type="radio" value="Keynesian economics"> Keynesian economics</label><label><input data-correct="false" data-label="Which perspective focuses on a large decrease in total household and business spending?" data-response="" id="q2-2" name="q2" required type="radio" value="A single business’s logo"> A single business’s logo</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><fieldset data-question=""><legend>Which statement best describes inflation?</legend><label><input data-correct="false" data-label="Which statement best describes inflation?" data-response="" id="q3-0" name="q3" required type="radio" value="One seller raises its price once."> One seller raises its price once.</label><label><input data-correct="false" data-label="Which statement best describes inflation?" data-response="" id="q3-1" name="q3" required type="radio" value="All sellers must charge the same price."> All sellers must charge the same price.</label><label><input data-correct="true" data-label="Which statement best describes inflation?" data-response="" id="q3-2" name="q3" required type="radio" value="The general price level rises over time."> The general price level rises over time.</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-6" aria-expanded="false" class="section-header" type="button"><span class="section-number">06</span><span class="section-heading"><span class="section-title">Economic Theories in Action</span><span class="section-duration">8 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-6" hidden=""><p>You manage a hypothetical Business Lab sale of event photo packages. At the original price of $20, weekly quantity demanded and quantity supplied are each 18. Two new conditions are presented separately.</p><div class="table-wrapper"><table><caption>Photo-package market at $20</caption><thead><tr><th scope="col">Market condition</th><th scope="col">Quantity demanded</th><th scope="col">Quantity supplied</th></tr></thead><tbody><tr><td>New competing seller enters</td><td>18</td><td>25</td></tr><tr><td>Families reduce spending during a slowdown</td><td>10</td><td>18</td></tr></tbody></table></div><p>Business costs, customer preferences, and the exact new equilibrium price have not yet been measured.</p><div class="response-group"><label for="analysis">For each case, identify the market condition and calculate the difference. Explain one likely effect on buyers and one on sellers. Which perspective helps explain each change? Use the numbers in your explanation.</label><textarea data-label="For each case, identify the market condition and calculate the difference. Explain one likely effect on buyers and one on sellers. Which perspective helps explain each change? Use the numbers in your explanation." data-response="" id="analysis" required></textarea></div><div class="response-group"><label for="decision">Recommend a pricing or non-price response for the photo-package business in each case. Explain why the same response may not work in both cases. Identify one additional piece of information needed before setting a new price.</label><textarea data-label="Recommend a pricing or non-price response for the photo-package business in each case. Explain why the same response may not work in both cases. Identify one additional piece of information needed before setting a new price." data-response="" id="decision" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-7" aria-expanded="false" class="section-header" type="button"><span class="section-number">07</span><span class="section-heading"><span class="section-title">Business Laboratory Connection</span><span class="section-duration">4 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-7" hidden=""><p>Review your Venture Blueprint and Innovation Exchange pricing proposal. These ideas will be applied in this week’s Enterprise Challenge. Any suggested prices are planning estimates only. No actual purchases, sales, sponsorships, or customer commitments may be made without instructor and applicable district approval.</p><div class="response-group"><label for="venture">Name your venture and one planned product or service. Choose two of today’s economic perspectives. Describe one realistic event for each that could affect your sales or costs. Recommend how your venture could respond, and identify evidence you would need before changing the price. Clearly label hypothetical estimates.</label><textarea data-label="Name your venture and one planned product or service. Choose two of today’s economic perspectives. Describe one realistic event for each that could affect your sales or costs. Recommend how your venture could respond, and identify evidence you would need before changing the price. Clearly label hypothetical estimates." data-response="" id="venture" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-8" aria-expanded="false" class="section-header" type="button"><span class="section-number">08</span><span class="section-heading"><span class="section-title">End-of-Lesson Knowledge Check</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-8" hidden=""><fieldset data-question=""><legend>A seller faces higher material costs while buyers have unchanged demand. At the original price, sellers offer fewer packages. Which outcome is possible?</legend><label><input data-correct="true" data-label="A seller faces higher material costs while buyers have unchanged demand. At the original price, sellers offer fewer packages. Which outcome is possible?" data-response="" id="q4-0" name="q4" required type="radio" value="A shortage and upward pressure on price."> A shortage and upward pressure on price.</label><label><input data-correct="false" data-label="A seller faces higher material costs while buyers have unchanged demand. At the original price, sellers offer fewer packages. Which outcome is possible?" data-response="" id="q4-1" name="q4" required type="radio" value="A guaranteed surplus and lower prices."> A guaranteed surplus and lower prices.</label><label><input data-correct="false" data-label="A seller faces higher material costs while buyers have unchanged demand. At the original price, sellers offer fewer packages. Which outcome is possible?" data-response="" id="q4-2" name="q4" required type="radio" value="No change in either quantity or price."> No change in either quantity or price.</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><div class="response-group"><label for="exit">Explain why knowing several economic theories can help a business owner make more informed pricing decisions. Include one limitation of relying on only one theory.</label><textarea data-label="Explain why knowing several economic theories can help a business owner make more informed pricing decisions. Include one limitation of relying on only one theory." data-response="" id="exit" required></textarea></div><div class="learning-note"><strong>Module 22 makeup reminder:</strong><p>Today, Wednesday, February 3, is the planned final day to submit eligible Module 22 daily makeup work (11:59 p.m.). Contact your instructor about any approved exceptions. Continue working on Module 23 assignments.</p></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="submission-panel"><h2>Lesson Submission</h2><p>Complete all eight sections. Generate and copy your report, paste it into the Canvas assignment text entry, and submit. Verify successful submission in Canvas, then select Finish Lesson and Clear Responses below. Do not clear your responses before submitting.</p><div class="button-group"><button class="btn btn-primary" disabled id="generate-report" type="button">Generate Report</button><button class="btn btn-success" disabled id="copy-report" type="button">Copy Report</button></div><label for="report-output">Student Response Report</label><textarea class="report-output" id="report-output" readonly></textarea><button class="btn btn-reset btn-full" id="reset-lesson" type="button">Reset Lesson</button></section></main><footer class="lesson-footer"><p class="footer-motto">LEARN • APPLY • ACHIEVE</p><p class="footer-program">NCCTC Innovation and Multimedia Business Laboratory</p><p>Business, Marketing &amp; Finance I</p></footer></div>
+<script>
+(function () {
+  "use strict";
+  const scenarios = {
+    "Competition increases": {d:20,s:28,lens:"Classical market theory",detail:"New competitors increase the quantity offered at $15. Buyers may have more choices; sellers may compete on price or value."},
+    "Household spending decreases": {d:12,s:20,lens:"Keynesian economics",detail:"A broad fall in spending reduces demand at $15. Buyers may delay purchases; sellers may have unsold inventory."},
+    "Input costs rise during inflation": {d:20,s:14,lens:"Monetarism and market supply",detail:"In this example, economy-wide inflation occurs and material costs rise. Higher costs reduce the quantity offered at $15; demand is held fixed. Monetarism helps explain general price-level changes, but the supply shift explains this product's shortage."}
+  };
+  function attach() {
+    const el=id=>document.getElementById(id);
+    const select=el("market-scenario");
+    function update() {
+      const r=Object.prototype.hasOwnProperty.call(scenarios,select.value)?scenarios[select.value]:null;
+      ["sim-demand","sim-supply","sim-condition","sim-gap"].forEach(id=>el(id).textContent="—");
+      el("demand-bar").style.width="0%";
+      el("supply-bar").style.width="0%";
+      el("scenario-feedback").textContent="Choose a scenario to compare market conditions.";
+      if (!r) return;
+      const gap=Math.abs(r.d-r.s), condition=r.d===r.s?"Equilibrium":r.d>r.s?"Shortage":"Surplus";
+      el("sim-demand").textContent=r.d; el("sim-supply").textContent=r.s;
+      el("sim-condition").textContent=condition; el("sim-gap").textContent=gap+" packages";
+      el("demand-bar").style.width=(r.d/30*100)+"%";
+      el("supply-bar").style.width=(r.s/30*100)+"%";
+      const pressure=r.d>r.s?"upward":r.d<r.s?"downward":"no net";
+      el("scenario-feedback").textContent=r.lens+": "+r.detail+" Other things equal, these conditions create "+pressure+" price pressure.";
+    }
+    select.addEventListener("input",update);select.addEventListener("change",update);
+    ["reset-lesson","finish-lesson"].forEach(id=>{const btn=el(id);if(btn)btn.addEventListener("click",()=>setTimeout(update,0));});
+    update();
+  }
+  window.addEventListener("load",attach);
+}());
+</script></body></html>
