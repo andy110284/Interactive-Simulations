@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<!-- NCCTC Module 23 Day 02 | Version 1.0.0 | 2025 Mississippi Business, Marketing and Finance curriculum, Unit 03 Competency 4, DOK 4 (scaffolded guided application). Source design: approved Module 22 Day 02; shared lesson.css v1.0.0 and lesson.js v1.1.0. Dormant offline fallbacks mirror shared assets. --><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1" name="viewport"><title>BMF I | Module 23 | Market Equilibrium, Shortages, and Surpluses</title><style id="ncctc-style-fallback" media="not all">/* ==================================================
+   NCCTC MASTER INTERACTIVE LESSON STYLESHEET
+   Business, Marketing & Finance
+   Version: 1.0.0
+   ================================================== */
+
+/* 01. Institutional Branding */
+
+:root {
+    --navy: #040F26;
+    --gold: #BE902F;
+    --royal-blue: #2457A7;
+    --light-blue: #EAF0F6;
+    --light-gold: #F8F5ED;
+    --platinum: #D5DBE2;
+    --white: #FFFFFF;
+    --background: #F2F4F6;
+    --text: #222222;
+    --success: #287A45;
+    --error: #B42318;
+    --radius: 8px;
+}
+
+/* 02. Global Layout */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 16px;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.lesson-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+/* 03. Institutional Header */
+
+.lesson-header {
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 30px 20px;
+    border-bottom: 5px solid var(--gold);
+}
+
+.school-name {
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.course-name {
+    font-size: 22px;
+    margin: 12px 0;
+}
+
+.lesson-title {
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.lesson-identifier {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.lesson-duration {
+    font-size: 14px;
+}
+
+.gold-divider {
+    border: 0;
+    border-top: 2px solid var(--gold);
+    margin: 20px auto;
+    width: 85%;
+}
+
+/* 04. Main Lesson Content */
+
+.lesson-content {
+    padding: 25px;
+}
+
+h2 {
+    color: var(--navy);
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 8px;
+}
+
+h3, h4 {
+    color: var(--navy);
+}
+
+/* 05. Instructional Panels */
+
+.essential-question,
+.learning-objectives,
+.instructor-checkpoint {
+    background: var(--light-gold);
+    border-left: 5px solid var(--gold);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+.instructions,
+.learning-note,
+.guided-example {
+    background: var(--light-blue);
+    border-left: 5px solid var(--royal-blue);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+/* 06. Student Information */
+
+.student-information {
+    padding: 20px;
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 6px;
+}
+
+/* 07. Progress Indicator */
+
+.progress-container {
+    margin: 20px 0 25px;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    background: var(--platinum);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--gold);
+    transition: width 0.3s ease;
+}
+
+/* 08. Expandable Lesson Sections */
+
+.lesson-section {
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 18px;
+    background: var(--white);
+    color: var(--navy);
+    text-align: left;
+    border: 0;
+    cursor: pointer;
+}
+
+.section-header:hover {
+    background: var(--light-blue);
+}
+
+.section-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background: var(--navy);
+    color: var(--gold);
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+.section-heading {
+    flex: 1;
+}
+
+.section-title {
+    display: block;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.section-duration {
+    display: block;
+    color: #555555;
+    font-size: 13px;
+}
+
+.section-content {
+    padding: 20px;
+    border-top: 1px solid var(--platinum);
+}
+
+.section-content[hidden] {
+    display: none;
+}
+
+.lesson-section.completed {
+    border-color: var(--success);
+}
+
+.lesson-section.completed .section-number {
+    background: var(--success);
+    color: var(--white);
+}
+
+/* 09. Student Response Fields */
+
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #929CAA;
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 16px;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: var(--royal-blue);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid var(--royal-blue);
+    outline-offset: 2px;
+}
+
+.response-group {
+    margin-bottom: 20px;
+}
+
+/* 10. Vocabulary and Graphic Organizers */
+
+.vocabulary-card,
+.organizer-card {
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin: 15px 0;
+}
+
+.vocabulary-term {
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.organizer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+/* 11. Instructional Tables */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th {
+    background: var(--navy);
+    color: var(--white);
+    text-align: left;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid var(--platinum);
+    vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+    background: var(--background);
+}
+
+/* 12. Instructional Videos */
+
+.video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--navy);
+    overflow: hidden;
+    border-radius: var(--radius);
+    margin: 20px 0;
+}
+
+.video-container iframe,
+.video-container video {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* 13. Buttons and Navigation */
+
+button {
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-primary {
+    background: var(--royal-blue);
+    color: var(--white);
+}
+
+.btn-secondary {
+    background: var(--white);
+    color: var(--navy);
+    border-color: var(--navy);
+}
+
+.btn-success {
+    background: var(--success);
+    color: var(--white);
+}
+
+.btn-reset {
+    background: var(--white);
+    color: var(--error);
+    border-color: var(--error);
+}
+
+.btn-full {
+    width: 100%;
+    margin-top: 12px;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--royal-blue);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+/* 14. Feedback and Validation */
+
+.feedback {
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 6px;
+}
+
+.feedback-success {
+    background: #E8F5EC;
+    color: var(--success);
+    border-left: 4px solid var(--success);
+}
+
+.feedback-error {
+    background: #FDECEC;
+    color: var(--error);
+    border-left: 4px solid var(--error);
+}
+
+.invalid-response {
+    border: 2px solid var(--error) !important;
+}
+
+/* 15. Lesson Submission */
+
+.submission-panel {
+    background: var(--light-gold);
+    padding: 25px;
+    border: 1px solid var(--platinum);
+    border-top: 4px solid var(--gold);
+    border-radius: var(--radius);
+    margin-top: 30px;
+}
+
+.report-output {
+    min-height: 250px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: var(--white);
+}
+
+.save-status {
+    font-size: 13px;
+    color: #555555;
+}
+
+/* 16. Institutional Footer */
+
+.lesson-footer {
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 25px 15px;
+    border-top: 5px solid var(--gold);
+}
+
+.footer-motto {
+    color: var(--gold);
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.footer-program {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+/* 17. Responsive Design */
+
+@media (max-width: 600px) {
+    body {
+        padding: 5px;
+    }
+
+    .lesson-content {
+        padding: 15px;
+    }
+
+    .lesson-title {
+        font-size: 25px;
+    }
+
+    .course-name {
+        font-size: 19px;
+    }
+
+    .section-header {
+        padding: 12px;
+    }
+
+    .section-content {
+        padding: 15px;
+    }
+
+    .organizer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .button-group .btn {
+        width: 100%;
+    }
+}
+
+/* 18. Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* END OF MASTER LESSON STYLESHEET */
+</style><link href="../../../assets/css/lesson.css" rel="stylesheet" onerror="document.getElementById('ncctc-style-fallback').media='all'"><script id="ncctc-engine-fallback" type="text/plain">/* ==================================================
+   NCCTC MASTER INTERACTIVE LESSON ENGINE
+   Business, Marketing & Finance
+   Version: 1.1.0
+   ================================================== */
+
+"use strict";
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const sections = Array.from(
+        document.querySelectorAll(".lesson-section")
+    );
+
+    if (!sections.length) return;
+
+    const studentName = document.getElementById("student-name");
+    const progressFill = document.getElementById("progress-fill");
+    const progressText = document.getElementById("progress-text");
+    const reportOutput = document.getElementById("report-output");
+    const generateButton = document.getElementById("generate-report");
+    const copyButton = document.getElementById("copy-report");
+    const resetButton = document.getElementById("reset-lesson");
+    const saveStatus = document.getElementById("save-status");
+
+    const storageKey = "NCCTC-LESSON:" + window.location.pathname;
+
+    const completed = new Set();
+
+    const fields = Array.from(
+        document.querySelectorAll("[data-response]")
+    );
+
+    /* 01. Expandable Lesson Sections */
+
+    function openSection(index) {
+        sections.forEach((section, i) => {
+            const content = section.querySelector(".section-content");
+            const header = section.querySelector(".section-header");
+            const isOpen = i === index;
+
+            if (content) content.hidden = !isOpen;
+
+            if (header) {
+                header.setAttribute("aria-expanded", String(isOpen));
+            }
+        });
+    }
+
+    sections.forEach((section, index) => {
+        const header = section.querySelector(".section-header");
+
+        if (header) {
+            header.addEventListener("click", () => {
+                const content = section.querySelector(".section-content");
+                if (content) {
+                    openSection(content.hidden ? index : -1);
+                }
+            });
+        }
+    });
+
+    /* 02. Response Validation */
+
+    function hasResponse(field) {
+        if (field.type === "checkbox") {
+            return field.checked;
+        }
+
+        if (field.type === "radio") {
+            return fields.some(item =>
+                item.type === "radio" &&
+                item.name === field.name &&
+                item.checked
+            );
+        }
+
+        return String(field.value).trim().length > 0 &&
+               field.checkValidity();
+    }
+
+    function validateSection(section) {
+        const required = Array.from(
+            section.querySelectorAll("[data-response][required]")
+        );
+
+        let valid = true;
+        let firstInvalid = null;
+
+        required.forEach(field => {
+            const answered = hasResponse(field);
+
+            field.classList.toggle("invalid-response", !answered);
+
+            if (!answered) {
+                valid = false;
+                if (!firstInvalid) firstInvalid = field;
+            }
+        });
+
+        if (firstInvalid) firstInvalid.focus();
+
+        return valid;
+    }
+
+    /* 03. Progress Tracking */
+
+    function updateProgress() {
+        const percentage = Math.round(
+            completed.size / sections.length * 100
+        );
+
+        if (progressFill) {
+            progressFill.style.width = percentage + "%";
+            progressFill.setAttribute("aria-valuenow", percentage);
+        }
+
+        if (progressText) {
+            progressText.textContent = percentage + "%";
+        }
+
+        sections.forEach((section, index) => {
+            section.classList.toggle(
+                "completed",
+                completed.has(index)
+            );
+        });
+
+        if (generateButton) {
+            generateButton.disabled =
+                completed.size !== sections.length ||
+                !studentName ||
+                !studentName.value.trim();
+        }
+    }
+
+    /* 04. Complete and Continue */
+
+    sections.forEach((section, index) => {
+        const button = section.querySelector("[data-complete]");
+
+        if (!button) return;
+
+        button.addEventListener("click", () => {
+            if (!validateSection(section)) {
+                alert("Please complete all required responses.");
+                return;
+            }
+
+            completed.add(index);
+
+            updateProgress();
+            saveDraft();
+
+            if (index < sections.length - 1) {
+                openSection(index + 1);
+                sections[index + 1].scrollIntoView({
+                    block: "start"
+                });
+            } else {
+                openSection(-1);
+
+                const submission = document.querySelector(
+                    ".submission-panel"
+                );
+
+                if (submission) {
+                    submission.scrollIntoView({
+                        block: "start"
+                    });
+                }
+            }
+        });
+    });
+
+    /* 05. Automatic Session Saving */
+
+    function saveDraft() {
+        try {
+            const draft = {
+                studentName: studentName ? studentName.value : "",
+                completed: Array.from(completed),
+                responses: fields.map(field => ({
+                    id: field.id,
+                    value: field.value,
+                    checked: field.checked
+                }))
+            };
+
+            sessionStorage.setItem(
+                storageKey,
+                JSON.stringify(draft)
+            );
+
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Draft saved for this browser session.";
+            }
+
+        } catch (error) {
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Automatic saving is unavailable.";
+            }
+        }
+    }
+
+    function restoreDraft() {
+        try {
+            const saved = sessionStorage.getItem(storageKey);
+
+            if (!saved) return;
+
+            const draft = JSON.parse(saved);
+
+            if (studentName) {
+                studentName.value = draft.studentName || "";
+            }
+
+            (draft.responses || []).forEach(response => {
+                const field = fields.find(
+                    item => item.id === response.id
+                );
+
+                if (!field) return;
+
+                field.value = response.value;
+
+                if (
+                    field.type === "checkbox" ||
+                    field.type === "radio"
+                ) {
+                    field.checked = response.checked;
+                }
+            });
+
+            (draft.completed || []).forEach(index => {
+                if (
+                    sections[index] &&
+                    Array.from(sections[index].querySelectorAll(
+                        "[data-response][required]"
+                    )).every(hasResponse)
+                ) {
+                    completed.add(index);
+                }
+            });
+
+        } catch (error) {
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Previous draft could not be restored.";
+            }
+        }
+    }
+
+    /* 06. Monitor Response Changes */
+
+    function clearReport() {
+        if (reportOutput) reportOutput.value = "";
+        if (copyButton) copyButton.disabled = true;
+    }
+
+    function responseChanged(field) {
+        field.classList.remove("invalid-response");
+
+        const section = field.closest(".lesson-section");
+        const index = sections.indexOf(section);
+
+        if (index >= 0) {
+            completed.delete(index);
+        }
+
+        clearReport();
+        updateProgress();
+        saveDraft();
+    }
+
+    fields.forEach(field => {
+        field.addEventListener("input", () => responseChanged(field));
+        field.addEventListener("change", () => responseChanged(field));
+    });
+
+    if (studentName) {
+        studentName.addEventListener("input", () => {
+            clearReport();
+            updateProgress();
+            saveDraft();
+        });
+    }
+
+    /* 07. Practice Knowledge Check Feedback */
+
+    document.querySelectorAll("[data-check-answer]").forEach(button => {
+        button.addEventListener("click", () => {
+            const question = button.closest("[data-question]");
+
+            if (!question) return;
+
+            const selected = question.querySelector(
+                'input[type="radio"]:checked'
+            );
+
+            const feedback = question.querySelector(".feedback");
+
+            if (!feedback) return;
+
+            feedback.hidden = false;
+
+            if (!selected) {
+                feedback.textContent = "Select an answer first.";
+                feedback.className = "feedback feedback-error";
+                return;
+            }
+
+            const correct = selected.dataset.correct === "true";
+
+            feedback.textContent = correct
+                ? "Correct. Well done!"
+                : "Review the instructional material and try again.";
+
+            feedback.className = correct
+                ? "feedback feedback-success"
+                : "feedback feedback-error";
+        });
+    });
+
+    /* 08. Generate Student Response Report */
+
+    function generateReport() {
+        if (!studentName || !studentName.value.trim()) {
+            alert("Please enter your full name.");
+            if (studentName) studentName.focus();
+            return;
+        }
+
+        if (completed.size !== sections.length) {
+            alert("Complete every lesson section first.");
+            return;
+        }
+
+        for (let i = 0; i < sections.length; i++) {
+            const required = Array.from(
+                sections[i].querySelectorAll(
+                    "[data-response][required]"
+                )
+            );
+
+            if (!required.every(hasResponse)) {
+                completed.delete(i);
+                openSection(i);
+                validateSection(sections[i]);
+                updateProgress();
+                saveDraft();
+                return;
+            }
+        }
+
+        const lessonTitle =
+            document.querySelector(".lesson-title")?.textContent.trim()
+            || document.title;
+
+        const lessonIdentifier =
+            document.querySelector(".lesson-identifier")?.textContent.trim()
+            || "";
+
+        const lines = [
+            "NCCTC INTERACTIVE LESSON RESPONSE REPORT",
+            "========================================",
+            "",
+            "Student: " + studentName.value.trim(),
+            "Lesson: " + lessonTitle,
+            "Identifier: " + lessonIdentifier,
+            "Report Generated: " + new Date().toLocaleString(),
+            "Sections Completed: " + completed.size +
+                " of " + sections.length,
+            ""
+        ];
+
+        sections.forEach((section, index) => {
+            const title =
+                section.querySelector(".section-title")?.textContent.trim()
+                || "Section " + (index + 1);
+
+            lines.push("----------------------------------------");
+            lines.push((index + 1) + ". " + title);
+            lines.push("");
+
+            section.querySelectorAll("[data-response]").forEach(field => {
+
+                if (field.type === "radio" && !field.checked) return;
+
+                const label =
+                    field.dataset.label ||
+                    field.name ||
+                    field.id ||
+                    "Response";
+
+                let answer = field.value.trim();
+
+                if (field.type === "checkbox") {
+                    answer = field.checked ? "Yes" : "No";
+                }
+
+                lines.push(label + ":");
+                lines.push(answer || "Not answered");
+                lines.push("");
+            });
+        });
+
+        lines.push("END OF STUDENT RESPONSE REPORT");
+        lines.push("LEARN • APPLY • ACHIEVE");
+
+        if (reportOutput) {
+            reportOutput.value = lines.join("\n");
+        }
+
+        if (copyButton) copyButton.disabled = false;
+
+        saveDraft();
+    }
+
+    if (generateButton) {
+        generateButton.addEventListener("click", generateReport);
+    }
+
+    /* 09. Copy Report for Canvas Submission */
+
+    if (copyButton) {
+        copyButton.addEventListener("click", async () => {
+            if (!reportOutput || !reportOutput.value) return;
+
+            try {
+                await navigator.clipboard.writeText(
+                    reportOutput.value
+                );
+
+                alert(
+                    "Report copied. Paste it into your Canvas assignment."
+                );
+
+            } catch (error) {
+                reportOutput.focus();
+                reportOutput.select();
+
+                alert(
+                    "Press Ctrl+C or Command+C to copy your selected report."
+                );
+            }
+        });
+    }
+
+    /* 10. Reset Lesson */
+
+    if (resetButton) {
+        resetButton.addEventListener("click", () => {
+
+            const confirmed = confirm(
+                "Reset this lesson? All current responses will be erased."
+            );
+
+            if (!confirmed) return;
+
+            fields.forEach(field => {
+                if (
+                    field.type === "checkbox" ||
+                    field.type === "radio"
+                ) {
+                    field.checked = false;
+                } else {
+                    field.value = "";
+                }
+
+                field.classList.remove("invalid-response");
+            });
+
+            if (studentName) studentName.value = "";
+
+            document.querySelectorAll(".feedback").forEach(feedback => {
+                feedback.textContent = "";
+                feedback.hidden = true;
+            });
+
+            completed.clear();
+            clearReport();
+
+            try {
+                sessionStorage.removeItem(storageKey);
+            } catch (error) {
+                // Continue resetting if storage is unavailable.
+            }
+
+            updateProgress();
+            openSection(0);
+
+            if (saveStatus) {
+                saveStatus.textContent = "Lesson reset.";
+            }
+
+            window.scrollTo(0, 0);
+        });
+    }
+/* 10A. Finish Lesson and Clear Responses */
+
+const submissionPanel = document.querySelector(".submission-panel");
+
+if (submissionPanel && resetButton) {
+
+    const finishPanel = document.createElement("div");
+
+    finishPanel.className = "instructions";
+    finishPanel.style.marginTop = "25px";
+
+    finishPanel.innerHTML = `
+        <h3>Finish Your Lesson</h3>
+
+        <p>After submitting your student response report
+        in Canvas, confirm your submission below.</p>
+
+        <label style="display:flex; align-items:flex-start;
+                      gap:10px; font-weight:normal;">
+
+            <input type="checkbox"
+                   id="confirm-canvas-submission"
+                   style="margin-top:6px;">
+
+            <span>I have successfully submitted my
+            assignment in Canvas.</span>
+
+        </label>
+
+        <button type="button"
+                id="finish-lesson"
+                class="btn btn-success btn-full"
+                disabled>
+
+            Finish Lesson and Clear Responses
+
+        </button>
+
+        <p id="finish-status"
+           role="status"
+           aria-live="polite"></p>
+    `;
+
+    submissionPanel.appendChild(finishPanel);
+
+    const confirmation = document.getElementById(
+        "confirm-canvas-submission"
+    );
+
+    const finishButton = document.getElementById(
+        "finish-lesson"
+    );
+
+    const finishStatus = document.getElementById(
+        "finish-status"
+    );
+
+    function updateFinishButton() {
+        finishButton.disabled =
+            !confirmation.checked ||
+            completed.size !== sections.length ||
+            !reportOutput ||
+            !reportOutput.value.trim();
+    }
+
+    confirmation.addEventListener(
+        "change", updateFinishButton
+    );
+
+    if (generateButton) {
+        generateButton.addEventListener(
+            "click", updateFinishButton
+        );
+    }
+
+    fields.forEach(field => {
+        field.addEventListener("input", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+
+        field.addEventListener("change", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+    });
+
+    if (studentName) {
+        studentName.addEventListener("input", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+    }
+
+    resetButton.addEventListener("click", () => {
+        confirmation.checked = false;
+        finishStatus.textContent = "";
+        updateFinishButton();
+    });
+
+    finishButton.addEventListener("click", () => {
+
+        if (finishButton.disabled) return;
+
+        const confirmed = confirm(
+            "Have you successfully submitted your report " +
+            "in Canvas? Your lesson responses will now " +
+            "be permanently cleared from this session."
+        );
+
+        if (!confirmed) return;
+
+        fields.forEach(field => {
+
+            if (
+                field.type === "checkbox" ||
+                field.type === "radio"
+            ) {
+                field.checked = false;
+            } else {
+                field.value = "";
+            }
+
+            field.classList.remove("invalid-response");
+        });
+
+        if (studentName) studentName.value = "";
+
+        document.querySelectorAll(".feedback")
+            .forEach(feedback => {
+                feedback.textContent = "";
+                feedback.hidden = true;
+            });
+
+        completed.clear();
+        clearReport();
+
+        try {
+            sessionStorage.removeItem(storageKey);
+        } catch (error) {
+            // Continue clearing visible responses.
+        }
+
+        confirmation.checked = false;
+
+        updateProgress();
+        updateFinishButton();
+        openSection(-1);
+
+        if (saveStatus) {
+            saveStatus.textContent = "Lesson responses cleared.";
+        }
+
+        finishStatus.className =
+            "feedback feedback-success";
+
+        finishStatus.textContent =
+            "Lesson finished. Your responses have been " +
+            "cleared. You may proceed to your next " +
+            "Canvas activity.";
+    });
+}
+
+    /* 11. Initialize Lesson */
+
+    restoreDraft();
+    clearReport();
+    updateProgress();
+
+    const firstIncomplete = sections.findIndex(
+        (section, index) => !completed.has(index)
+    );
+
+    openSection(firstIncomplete);
+
+});
+
+/* END OF MASTER INTERACTIVE LESSON ENGINE */
+</script><script defer src="../../../assets/js/lesson.js" onerror="var fallback=document.createElement('script');fallback.textContent=document.getElementById('ncctc-engine-fallback').textContent;document.head.appendChild(fallback);"></script></head><body><div class="lesson-container"><header class="lesson-header"><p class="school-name">Noxubee County Career &amp; Technical Center</p><p class="course-name">Business, Marketing &amp; Finance I</p><hr class="gold-divider"><h1 class="lesson-title">Market Equilibrium, Shortages, and Surpluses</h1><p class="lesson-identifier">Module 23 | Day 02</p><p class="lesson-duration">45 Minutes • Guided Application • 25 Daily Points</p></header><main class="lesson-content"><noscript>JavaScript is required to complete this lesson. Contact your instructor.</noscript><div class="essential-question"><strong>Essential Question</strong><p>How do supply and demand interact to determine market prices?</p></div><div class="learning-objectives"><strong>Learning Objectives</strong><p>Interpret a supply and demand schedule and graph; identify equilibrium price and quantity; calculate shortages and surpluses; and analyze possible responses by buyers and sellers when market prices change.</p></div><div class="student-information"><label for="student-name">Student Name</label><input autocomplete="off" id="student-name" required="" type="text"><p class="save-status" id="save-status" role="status">Draft saving is limited to this browser session. On a shared computer, select Finish Lesson and Clear Responses after confirming submission in Canvas, then close the tab when finished.</p></div><div class="progress-container"><div class="progress-heading"><span>Lesson Progress</span><span id="progress-text">0%</span></div><div class="progress-track"><div aria-label="Lesson completion" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="progress-fill" id="progress-fill" role="progressbar"></div></div></div><section class="lesson-section"><button aria-controls="section-1" aria-expanded="true" class="section-header" type="button"><span class="section-number">01</span><span class="section-heading"><span class="section-title">Bell Ringer</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-1"><p>A Business Lab market for event badges has two proposed prices. The numbers below are hypothetical estimates for one week.</p><div class="table-wrapper"><table><caption>Proposed event badge market</caption><thead><tr><th scope="col">Price per badge</th><th scope="col">Quantity buyers want</th><th scope="col">Quantity sellers offer</th></tr></thead><tbody><tr><td>$5</td><td>18</td><td>12</td></tr><tr><td>$9</td><td>10</td><td>16</td></tr></tbody></table></div><div class="response-group"><label for="bell">At $5, how many more badges do buyers want than sellers offer? At $9, how many more badges do sellers offer than buyers want? Show your calculations and explain which price is more likely to leave badges unsold.</label><textarea data-label="At $5, how many more badges do buyers want than sellers offer? At $9, how many more badges do sellers offer than buyers want? Show your calculations and explain which price is more likely to leave badges unsold." data-response="" id="bell" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-2" aria-expanded="false" class="section-header" type="button"><span class="section-number">02</span><span class="section-heading"><span class="section-title">Know and Want to Know</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-2" hidden=""><div class="response-group"><label for="know">What do you already know about why buyers may have trouble finding a popular product?</label><textarea data-label="What do you already know about why buyers may have trouble finding a popular product?" data-response="" id="know" required></textarea></div><div class="response-group"><label for="want">What would you like to learn about how businesses respond when they have too many or too few products to sell?</label><textarea data-label="What would you like to learn about how businesses respond when they have too many or too few products to sell?" data-response="" id="want" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-3" aria-expanded="false" class="section-header" type="button"><span class="section-number">03</span><span class="section-heading"><span class="section-title">Reading and Vocabulary</span><span class="section-duration">9 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-3" hidden=""><div class="instructions"><strong>Guided application</strong><p>Read with your instructor. Ask questions before beginning the simulator.</p></div><p>Yesterday, you learned how price sends signals to buyers and sellers. Today, you will examine how those signals help a competitive market move toward balance. A market schedule shows quantities buyers would purchase and sellers would offer at different prices during a specific time period.</p><div class="table-wrapper"><table><caption>Key vocabulary</caption><thead><tr><th scope="col">Term</th><th scope="col">Meaning</th><th scope="col">Business Lab example</th></tr></thead><tbody><tr><td>Quantity demanded</td><td>The number of units buyers are willing and able to buy at a given price in a period.</td><td>At $10, buyers want 30 poster packages each week.</td></tr><tr><td>Quantity supplied</td><td>The number of units sellers are willing and able to offer at a given price in a period.</td><td>At $10, sellers offer 10 poster packages each week.</td></tr><tr><td>Market equilibrium</td><td>The market condition in which quantity demanded equals quantity supplied.</td><td>Buyers want 20 packages and sellers offer 20.</td></tr><tr><td>Equilibrium price</td><td>The price at which quantity demanded equals quantity supplied.</td><td>The price where the supply and demand curves intersect.</td></tr><tr><td>Equilibrium quantity</td><td>The matching quantity demanded and supplied at equilibrium.</td><td>Both sides want to buy or sell 20 packages per week.</td></tr><tr><td>Shortage</td><td>A situation in which quantity demanded is greater than quantity supplied at a given price.</td><td>30 wanted; 10 offered; shortage of 20 packages.</td></tr><tr><td>Surplus</td><td>A situation in which quantity supplied is greater than quantity demanded at a given price.</td><td>30 offered; 10 wanted; surplus of 20 packages.</td></tr></tbody></table></div><h3>How to read a market graph</h3><p>Price is on the vertical axis. Quantity per week is on the horizontal axis. Other things equal, the demand curve slopes downward because buyers generally want fewer units at higher prices. The supply curve slopes upward because sellers generally offer more units at higher prices. Equilibrium is where the two curves intersect.</p><p>If a price is below equilibrium, quantity demanded exceeds quantity supplied; a shortage may create upward pressure on price. If a price is above equilibrium, quantity supplied exceeds quantity demanded; a surplus may create downward pressure on price. These tendencies assume a competitive market and unchanged supply and demand conditions. A price change alone moves along the existing curves; changes in buyer preferences or seller costs can shift a curve and change equilibrium.</p><div class="guided-example"><strong>Worked example</strong><p>At $10 per package, buyers want 30 packages and sellers offer 10. Since 30 is greater than 10, the shortage is 30 − 10 = 20 packages per week. At a price where buyers want 12 packages and sellers offer 18, the surplus is 18 − 12 = 6 packages per week.</p><ul><li>Shortage = quantity demanded − quantity supplied (when demand exceeds supply at that price).</li><li>Surplus = quantity supplied − quantity demanded (when supply exceeds demand at that price).</li><li>Equilibrium = equal quantities; difference = 0.</li></ul><p>Quantity demanded and supplied are planned quantities, not a guarantee of actual sales. A transaction requires both a willing buyer and a willing seller.</p></div><div class="response-group"><label for="reading">In the $10 example, explain why buyers and sellers may respond differently to a shortage. Which direction could price move, and why?</label><textarea data-label="In the $10 example, explain why buyers and sellers may respond differently to a shortage. Which direction could price move, and why?" data-response="" id="reading" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-4" aria-expanded="false" class="section-header" type="button"><span class="section-number">04</span><span class="section-heading"><span class="section-title">Market Equilibrium Simulator</span><span class="section-duration">12 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-4" hidden=""><p>Explore the hypothetical weekly market for customized poster packages. Assume the buyers and sellers offer the same type of package and that income, costs, preferences, and other market conditions stay unchanged. Choose a price and observe the quantity demanded and supplied. The chart shows the same two market schedules throughout the activity.</p><div class="organizer-card"><h3>Market Equilibrium Simulator</h3><label for="market-price">Select a price per package</label><select data-label="Final selected market price per package" data-response="" id="market-price" required><option value="">Choose one</option><option value="5">$5</option><option value="10">$10</option><option value="15">$15</option><option value="20">$20</option><option value="25">$25</option></select><p><strong>Graph legend:</strong> blue solid line (demand); gold dashed line (supply); red horizontal gap (difference); green marker (equilibrium).</p><svg viewBox="0 0 540 345" role="img" aria-labelledby="graph-title graph-desc" style="display:block;width:100%;max-width:660px;height:auto;margin:0 auto;background:#ffffff;border:1px solid #D5DBE2;border-radius:6px;"><title id="graph-title">Weekly poster package supply and demand curves</title><desc id="graph-desc">The price axis ranges from zero to 25 dollars. The quantity axis ranges from zero to 40 packages per week. The blue demand curve slopes down and the gold supply curve slopes up. The lines intersect at 20 packages and 15 dollars. The selected price results also appear in the table below.</desc><line x1="75" y1="25" x2="75" y2="275" stroke="#D5DBE2" stroke-width="1"/><text x="75" y="295" text-anchor="middle" font-size="13" fill="#222">0</text><line x1="175" y1="25" x2="175" y2="275" stroke="#D5DBE2" stroke-width="1"/><text x="175" y="295" text-anchor="middle" font-size="13" fill="#222">10</text><line x1="275" y1="25" x2="275" y2="275" stroke="#D5DBE2" stroke-width="1"/><text x="275" y="295" text-anchor="middle" font-size="13" fill="#222">20</text><line x1="375" y1="25" x2="375" y2="275" stroke="#D5DBE2" stroke-width="1"/><text x="375" y="295" text-anchor="middle" font-size="13" fill="#222">30</text><line x1="475" y1="25" x2="475" y2="275" stroke="#D5DBE2" stroke-width="1"/><text x="475" y="295" text-anchor="middle" font-size="13" fill="#222">40</text><line x1="75" y1="275" x2="475" y2="275" stroke="#D5DBE2" stroke-width="1"/><text x="62" y="280" text-anchor="end" font-size="13" fill="#222">$0</text><line x1="75" y1="225" x2="475" y2="225" stroke="#D5DBE2" stroke-width="1"/><text x="62" y="230" text-anchor="end" font-size="13" fill="#222">$5</text><line x1="75" y1="175" x2="475" y2="175" stroke="#D5DBE2" stroke-width="1"/><text x="62" y="180" text-anchor="end" font-size="13" fill="#222">$10</text><line x1="75" y1="125" x2="475" y2="125" stroke="#D5DBE2" stroke-width="1"/><text x="62" y="130" text-anchor="end" font-size="13" fill="#222">$15</text><line x1="75" y1="75" x2="475" y2="75" stroke="#D5DBE2" stroke-width="1"/><text x="62" y="80" text-anchor="end" font-size="13" fill="#222">$20</text><line x1="75" y1="25" x2="475" y2="25" stroke="#D5DBE2" stroke-width="1"/><text x="62" y="30" text-anchor="end" font-size="13" fill="#222">$25</text><path d="M75 25 V275 H475" stroke="#040F26" fill="none" stroke-width="2"/><path d="M75 25 L475 225" stroke="#2457A7" fill="none" stroke-width="3"/><path d="M75 225 L475 25" stroke="#9A7018" fill="none" stroke-width="3" stroke-dasharray="8 4"/><text x="98" y="21" font-size="14" font-weight="bold" fill="#2457A7">Demand</text><text x="465" y="21" text-anchor="end" font-size="14" font-weight="bold" fill="#795912">Supply</text><text x="275" y="324" text-anchor="middle" font-size="15" fill="#040F26">Quantity (packages per week)</text><text x="18" y="150" transform="rotate(-90 18 150)" text-anchor="middle" font-size="15" fill="#040F26">Price per package ($)</text><g id="price-marker-group" display="none"><line id="price-line" x1="75" x2="475" y1="0" y2="0" stroke="#606B78" stroke-dasharray="5 4" stroke-width="1.5"/><line id="quantity-gap" x1="75" x2="75" y1="0" y2="0" stroke="#B42318" stroke-width="5" stroke-linecap="round"/><circle id="demand-dot" r="6" cx="75" cy="0" fill="#2457A7" stroke="#fff" stroke-width="1.5"/><rect id="supply-square" x="75" y="0" width="11" height="11" fill="#BE902F" stroke="#040F26" stroke-width="1.2"/><circle id="equilibrium-dot" r="7" cx="75" cy="0" fill="#287A45" stroke="#fff" stroke-width="2" visibility="hidden"/></g></svg><div class="table-wrapper"><table><caption>Selected price results — packages per week</caption><thead><tr><th scope="col">Price</th><th scope="col">Quantity demanded</th><th scope="col">Quantity supplied</th><th scope="col">Condition</th><th scope="col">Difference</th></tr></thead><tbody><tr><td id="sim-price">—</td><td id="sim-demand">—</td><td id="sim-supply">—</td><td id="sim-condition">—</td><td id="sim-gap">—</td></tr></tbody></table></div><p id="sim-feedback" role="status" aria-live="polite">Choose a price to see market conditions.</p><noscript>JavaScript is required for this interactive lesson. Contact your instructor for an alternative. The demand schedule is 40, 30, 20, 10, 0 packages and the supply schedule is 0, 10, 20, 30, 40 packages at prices $5, $10, $15, $20, and $25, respectively.</noscript></div><div class="response-group"><label for="schedule">Test all five prices ($5, $10, $15, $20, $25). For each price, record quantity demanded, quantity supplied, market condition (shortage, surplus, or equilibrium), and the difference in packages. Show the subtraction for one shortage and one surplus.</label><textarea data-label="Test all five prices ($5, $10, $15, $20, $25). For each price, record quantity demanded, quantity supplied, market condition (shortage, surplus, or equilibrium), and the difference in packages. Show the subtraction for one shortage and one surplus." data-response="" id="schedule" required></textarea></div><div class="response-group"><label for="equilibrium">Identify the equilibrium price and quantity. Explain how the two curves show equilibrium. Then select the equilibrium price in the simulator so your final selection is included in your report.</label><textarea data-label="Identify the equilibrium price and quantity. Explain how the two curves show equilibrium. Then select the equilibrium price in the simulator so your final selection is included in your report." data-response="" id="equilibrium" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-5" aria-expanded="false" class="section-header" type="button"><span class="section-number">05</span><span class="section-heading"><span class="section-title">Mid-Lesson Check-In</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-5" hidden=""><fieldset data-question=""><legend>Which statement describes market equilibrium?</legend><label><input data-correct="false" data-label="Which statement describes market equilibrium?" data-response="" id="q1-0" name="q1" required type="radio" value="Quantity demanded exceeds quantity supplied."> Quantity demanded exceeds quantity supplied.</label><label><input data-correct="true" data-label="Which statement describes market equilibrium?" data-response="" id="q1-1" name="q1" required type="radio" value="Quantity demanded equals quantity supplied."> Quantity demanded equals quantity supplied.</label><label><input data-correct="false" data-label="Which statement describes market equilibrium?" data-response="" id="q1-2" name="q1" required type="radio" value="Quantity supplied is always zero."> Quantity supplied is always zero.</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><fieldset data-question=""><legend>At a price of $12, buyers want 26 packages and sellers offer 14. What is the market condition?</legend><label><input data-correct="false" data-label="At a price of $12, buyers want 26 packages and sellers offer 14. What is the market condition?" data-response="" id="q2-0" name="q2" required type="radio" value="A surplus of 12 packages"> A surplus of 12 packages</label><label><input data-correct="false" data-label="At a price of $12, buyers want 26 packages and sellers offer 14. What is the market condition?" data-response="" id="q2-1" name="q2" required type="radio" value="Equilibrium at 40 packages"> Equilibrium at 40 packages</label><label><input data-correct="true" data-label="At a price of $12, buyers want 26 packages and sellers offer 14. What is the market condition?" data-response="" id="q2-2" name="q2" required type="radio" value="A shortage of 12 packages"> A shortage of 12 packages</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><fieldset data-question=""><legend>What may happen to price when quantity supplied is greater than quantity demanded, other things equal?</legend><label><input data-correct="true" data-label="What may happen to price when quantity supplied is greater than quantity demanded, other things equal?" data-response="" id="q3-0" name="q3" required type="radio" value="It may fall as sellers compete for buyers."> It may fall as sellers compete for buyers.</label><label><input data-correct="false" data-label="What may happen to price when quantity supplied is greater than quantity demanded, other things equal?" data-response="" id="q3-1" name="q3" required type="radio" value="It must rise because more is offered."> It must rise because more is offered.</label><label><input data-correct="false" data-label="What may happen to price when quantity supplied is greater than quantity demanded, other things equal?" data-response="" id="q3-2" name="q3" required type="radio" value="It can never change."> It can never change.</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-6" aria-expanded="false" class="section-header" type="button"><span class="section-number">06</span><span class="section-heading"><span class="section-title">Market Conditions Analysis</span><span class="section-duration">8 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-6" hidden=""><p>A hypothetical market for school-event photo packages has the following weekly schedule. All packages have the same features and quality. Assume sellers can adjust price and buyers can choose whether to buy.</p><div class="table-wrapper"><table><caption>Weekly photo package market</caption><thead><tr><th scope="col">Price per package</th><th scope="col">Quantity demanded</th><th scope="col">Quantity supplied</th></tr></thead><tbody><tr><td>$10</td><td>28</td><td>12</td></tr><tr><td>$15</td><td>20</td><td>20</td></tr><tr><td>$20</td><td>12</td><td>28</td></tr></tbody></table></div><div class="response-group"><label for="market-analysis">Determine the market condition and difference at each of the three prices. Identify the equilibrium price and quantity. Show your calculations.</label><textarea data-label="Determine the market condition and difference at each of the three prices. Identify the equilibrium price and quantity. Show your calculations." data-response="" id="market-analysis" required></textarea></div><div class="response-group"><label for="market-response">A seller is charging $20 and has unsold packages. A buyer is trying to purchase at $10 but cannot find enough packages. Explain how each party might respond, how the market price could adjust, and one reason a seller should consider costs and customer value before changing its own price.</label><textarea data-label="A seller is charging $20 and has unsold packages. A buyer is trying to purchase at $10 but cannot find enough packages. Explain how each party might respond, how the market price could adjust, and one reason a seller should consider costs and customer value before changing its own price." data-response="" id="market-response" required></textarea></div><div class="learning-note"><strong>Consider a change in market conditions</strong><p>Imagine an upcoming community event increases customer demand for these packages. Other things equal, stronger demand can create a shortage at the old equilibrium price and upward price pressure. Do not assume the exact new price or quantity without a new schedule.</p></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-7" aria-expanded="false" class="section-header" type="button"><span class="section-number">07</span><span class="section-heading"><span class="section-title">Business Laboratory Connection</span><span class="section-duration">4 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-7" hidden=""><p>Return to your approved 16-slide Venture Blueprint and Innovation Exchange pricing proposal. Your initial selling price will be refined this week. These are planning decisions only; no purchases, sales, sponsorships, or commitments to customers are authorized without instructor and applicable district approval.</p><div class="response-group"><label for="venture">Name your existing venture and one planned product or service. Explain one situation that might create a shortage or surplus at your proposed price. Describe a reasonable response by your venture and what information you would need about buyers, competing offers, or production capacity before changing your price. Label estimates as hypothetical.</label><textarea data-label="Name your existing venture and one planned product or service. Explain one situation that might create a shortage or surplus at your proposed price. Describe a reasonable response by your venture and what information you would need about buyers, competing offers, or production capacity before changing your price. Label estimates as hypothetical." data-response="" id="venture" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-8" aria-expanded="false" class="section-header" type="button"><span class="section-number">08</span><span class="section-heading"><span class="section-title">End-of-Lesson Knowledge Check</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-8" hidden=""><fieldset data-question=""><legend>If buyers want 18 packages and sellers offer 24 at the current price, what is the difference and condition?</legend><label><input data-correct="true" data-label="If buyers want 18 packages and sellers offer 24 at the current price, what is the difference and condition?" data-response="" id="q4-0" name="q4" required type="radio" value="A surplus of 6 packages"> A surplus of 6 packages</label><label><input data-correct="false" data-label="If buyers want 18 packages and sellers offer 24 at the current price, what is the difference and condition?" data-response="" id="q4-1" name="q4" required type="radio" value="A shortage of 42 packages"> A shortage of 42 packages</label><label><input data-correct="false" data-label="If buyers want 18 packages and sellers offer 24 at the current price, what is the difference and condition?" data-response="" id="q4-2" name="q4" required type="radio" value="Equilibrium at 18 packages"> Equilibrium at 18 packages</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><div class="response-group"><label for="exit">In your own words, explain why an equilibrium price is not automatically the best price for every individual business. Identify one important takeaway from today’s lesson.</label><textarea data-label="In your own words, explain why an equilibrium price is not automatically the best price for every individual business. Identify one important takeaway from today’s lesson." data-response="" id="exit" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="submission-panel"><h2>Lesson Submission</h2><p>Complete all eight sections. Generate and copy your report, paste it into the Canvas assignment text entry, and submit. Verify successful submission in Canvas, then select Finish Lesson and Clear Responses below. Do not clear your responses before submitting.</p><div class="button-group"><button class="btn btn-primary" disabled id="generate-report" type="button">Generate Report</button><button class="btn btn-success" disabled id="copy-report" type="button">Copy Report</button></div><label for="report-output">Student Response Report</label><textarea class="report-output" id="report-output" readonly></textarea><button class="btn btn-reset btn-full" id="reset-lesson" type="button">Reset Lesson</button></section></main><footer class="lesson-footer"><p class="footer-motto">LEARN • APPLY • ACHIEVE</p><p class="footer-program">NCCTC Innovation and Multimedia Business Laboratory</p><p>Business, Marketing &amp; Finance I</p></footer></div><script>
+/* Module 23 Day 02 — market simulator; shared lesson engine remains unchanged. */
+(function () {
+    "use strict";
+    const prices = [5,10,15,20,25];
+    function outcomes(p) {
+        if (!prices.includes(p)) return null;
+        const demand=50-2*p, supply=2*p-10, gap=Math.abs(demand-supply);
+        return { price:p, demand, supply, gap, condition: demand===supply ? "Equilibrium" : demand>supply ? "Shortage" : "Surplus" };
+    }
+    function attach() {
+        const select=document.getElementById("market-price");
+        const byId=id=>document.getElementById(id);
+        const put=(id,value)=>{byId(id).textContent=value;};
+        const set=(id,attrs)=>{Object.entries(attrs).forEach(([key,value])=>byId(id).setAttribute(key,String(value)));};
+        function update() {
+            const r=outcomes(Number(select.value));
+            if(!r) {
+                ["sim-price","sim-demand","sim-supply","sim-condition","sim-gap"].forEach(id=>put(id,"—"));
+                put("sim-feedback","Choose a price to see market conditions.");
+                set("price-marker-group",{display:"none"});
+                return;
+            }
+            put("sim-price","$"+r.price);
+            put("sim-demand",r.demand);
+            put("sim-supply",r.supply);
+            put("sim-condition",r.condition);
+            put("sim-gap",r.gap+" packages");
+            const y=275-10*r.price, xd=75+10*r.demand, xs=75+10*r.supply;
+            set("price-marker-group",{display:"inline"});
+            set("price-line",{y1:y,y2:y});
+            set("quantity-gap",{x1:Math.min(xd,xs),x2:Math.max(xd,xs),y1:y,y2:y,visibility:r.gap?"visible":"hidden"});
+            set("demand-dot",{cx:xd,cy:y,visibility:r.gap?"visible":"hidden"});
+            set("supply-square",{x:xs-5.5,y:y-5.5,visibility:r.gap?"visible":"hidden"});
+            set("equilibrium-dot",{cx:xd,cy:y,visibility:r.gap?"hidden":"visible"});
+            put("sim-feedback",r.condition==="Equilibrium"?"Quantity demanded equals quantity supplied. There is no shortage or surplus at this price.":r.condition==="Shortage"?"Buyers want "+r.gap+" more packages than sellers offer at this price. In a competitive market, this may create upward pressure on price.":"Sellers offer "+r.gap+" more packages than buyers want at this price. In a competitive market, this may create downward pressure on price.");
+        }
+        select.addEventListener("input",update);
+        select.addEventListener("change",update);
+        ["reset-lesson","finish-lesson"].forEach(id=>{const b=byId(id);if(b)b.addEventListener("click",()=>setTimeout(update,0));});
+        update();
+    }
+    window.addEventListener("load",attach);
+}());
+</script></body></html>
