@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<!-- NCCTC Module 23 Day 01 | Version 1.0.0 | 2025 Mississippi Business, Marketing and Finance curriculum, Unit 03 Competency 4, DOK 4 (scaffolded instruction). Source design: approved Module 22 Day 01; shared lesson.css v1.0.0 and lesson.js v1.1.0. Dormant offline fallbacks mirror shared assets. --><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1" name="viewport"><title>BMF I | Module 23 | Understanding the Role of Price</title><style id="ncctc-style-fallback" media="not all">/* ==================================================
+   NCCTC MASTER INTERACTIVE LESSON STYLESHEET
+   Business, Marketing & Finance
+   Version: 1.0.0
+   ================================================== */
+
+/* 01. Institutional Branding */
+
+:root {
+    --navy: #040F26;
+    --gold: #BE902F;
+    --royal-blue: #2457A7;
+    --light-blue: #EAF0F6;
+    --light-gold: #F8F5ED;
+    --platinum: #D5DBE2;
+    --white: #FFFFFF;
+    --background: #F2F4F6;
+    --text: #222222;
+    --success: #287A45;
+    --error: #B42318;
+    --radius: 8px;
+}
+
+/* 02. Global Layout */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 16px;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.lesson-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+/* 03. Institutional Header */
+
+.lesson-header {
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 30px 20px;
+    border-bottom: 5px solid var(--gold);
+}
+
+.school-name {
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.course-name {
+    font-size: 22px;
+    margin: 12px 0;
+}
+
+.lesson-title {
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.lesson-identifier {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.lesson-duration {
+    font-size: 14px;
+}
+
+.gold-divider {
+    border: 0;
+    border-top: 2px solid var(--gold);
+    margin: 20px auto;
+    width: 85%;
+}
+
+/* 04. Main Lesson Content */
+
+.lesson-content {
+    padding: 25px;
+}
+
+h2 {
+    color: var(--navy);
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 8px;
+}
+
+h3, h4 {
+    color: var(--navy);
+}
+
+/* 05. Instructional Panels */
+
+.essential-question,
+.learning-objectives,
+.instructor-checkpoint {
+    background: var(--light-gold);
+    border-left: 5px solid var(--gold);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+.instructions,
+.learning-note,
+.guided-example {
+    background: var(--light-blue);
+    border-left: 5px solid var(--royal-blue);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+/* 06. Student Information */
+
+.student-information {
+    padding: 20px;
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 6px;
+}
+
+/* 07. Progress Indicator */
+
+.progress-container {
+    margin: 20px 0 25px;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    background: var(--platinum);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--gold);
+    transition: width 0.3s ease;
+}
+
+/* 08. Expandable Lesson Sections */
+
+.lesson-section {
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 18px;
+    background: var(--white);
+    color: var(--navy);
+    text-align: left;
+    border: 0;
+    cursor: pointer;
+}
+
+.section-header:hover {
+    background: var(--light-blue);
+}
+
+.section-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background: var(--navy);
+    color: var(--gold);
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+.section-heading {
+    flex: 1;
+}
+
+.section-title {
+    display: block;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.section-duration {
+    display: block;
+    color: #555555;
+    font-size: 13px;
+}
+
+.section-content {
+    padding: 20px;
+    border-top: 1px solid var(--platinum);
+}
+
+.section-content[hidden] {
+    display: none;
+}
+
+.lesson-section.completed {
+    border-color: var(--success);
+}
+
+.lesson-section.completed .section-number {
+    background: var(--success);
+    color: var(--white);
+}
+
+/* 09. Student Response Fields */
+
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #929CAA;
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 16px;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: var(--royal-blue);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid var(--royal-blue);
+    outline-offset: 2px;
+}
+
+.response-group {
+    margin-bottom: 20px;
+}
+
+/* 10. Vocabulary and Graphic Organizers */
+
+.vocabulary-card,
+.organizer-card {
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin: 15px 0;
+}
+
+.vocabulary-term {
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.organizer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+/* 11. Instructional Tables */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th {
+    background: var(--navy);
+    color: var(--white);
+    text-align: left;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid var(--platinum);
+    vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+    background: var(--background);
+}
+
+/* 12. Instructional Videos */
+
+.video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--navy);
+    overflow: hidden;
+    border-radius: var(--radius);
+    margin: 20px 0;
+}
+
+.video-container iframe,
+.video-container video {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* 13. Buttons and Navigation */
+
+button {
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-primary {
+    background: var(--royal-blue);
+    color: var(--white);
+}
+
+.btn-secondary {
+    background: var(--white);
+    color: var(--navy);
+    border-color: var(--navy);
+}
+
+.btn-success {
+    background: var(--success);
+    color: var(--white);
+}
+
+.btn-reset {
+    background: var(--white);
+    color: var(--error);
+    border-color: var(--error);
+}
+
+.btn-full {
+    width: 100%;
+    margin-top: 12px;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--royal-blue);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+/* 14. Feedback and Validation */
+
+.feedback {
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 6px;
+}
+
+.feedback-success {
+    background: #E8F5EC;
+    color: var(--success);
+    border-left: 4px solid var(--success);
+}
+
+.feedback-error {
+    background: #FDECEC;
+    color: var(--error);
+    border-left: 4px solid var(--error);
+}
+
+.invalid-response {
+    border: 2px solid var(--error) !important;
+}
+
+/* 15. Lesson Submission */
+
+.submission-panel {
+    background: var(--light-gold);
+    padding: 25px;
+    border: 1px solid var(--platinum);
+    border-top: 4px solid var(--gold);
+    border-radius: var(--radius);
+    margin-top: 30px;
+}
+
+.report-output {
+    min-height: 250px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: var(--white);
+}
+
+.save-status {
+    font-size: 13px;
+    color: #555555;
+}
+
+/* 16. Institutional Footer */
+
+.lesson-footer {
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 25px 15px;
+    border-top: 5px solid var(--gold);
+}
+
+.footer-motto {
+    color: var(--gold);
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.footer-program {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+/* 17. Responsive Design */
+
+@media (max-width: 600px) {
+    body {
+        padding: 5px;
+    }
+
+    .lesson-content {
+        padding: 15px;
+    }
+
+    .lesson-title {
+        font-size: 25px;
+    }
+
+    .course-name {
+        font-size: 19px;
+    }
+
+    .section-header {
+        padding: 12px;
+    }
+
+    .section-content {
+        padding: 15px;
+    }
+
+    .organizer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .button-group .btn {
+        width: 100%;
+    }
+}
+
+/* 18. Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* END OF MASTER LESSON STYLESHEET */
+</style><link href="../../../assets/css/lesson.css" rel="stylesheet" onerror="document.getElementById('ncctc-style-fallback').media='all'"><script id="ncctc-engine-fallback" type="text/plain">/* ==================================================
+   NCCTC MASTER INTERACTIVE LESSON ENGINE
+   Business, Marketing & Finance
+   Version: 1.1.0
+   ================================================== */
+
+"use strict";
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const sections = Array.from(
+        document.querySelectorAll(".lesson-section")
+    );
+
+    if (!sections.length) return;
+
+    const studentName = document.getElementById("student-name");
+    const progressFill = document.getElementById("progress-fill");
+    const progressText = document.getElementById("progress-text");
+    const reportOutput = document.getElementById("report-output");
+    const generateButton = document.getElementById("generate-report");
+    const copyButton = document.getElementById("copy-report");
+    const resetButton = document.getElementById("reset-lesson");
+    const saveStatus = document.getElementById("save-status");
+
+    const storageKey = "NCCTC-LESSON:" + window.location.pathname;
+
+    const completed = new Set();
+
+    const fields = Array.from(
+        document.querySelectorAll("[data-response]")
+    );
+
+    /* 01. Expandable Lesson Sections */
+
+    function openSection(index) {
+        sections.forEach((section, i) => {
+            const content = section.querySelector(".section-content");
+            const header = section.querySelector(".section-header");
+            const isOpen = i === index;
+
+            if (content) content.hidden = !isOpen;
+
+            if (header) {
+                header.setAttribute("aria-expanded", String(isOpen));
+            }
+        });
+    }
+
+    sections.forEach((section, index) => {
+        const header = section.querySelector(".section-header");
+
+        if (header) {
+            header.addEventListener("click", () => {
+                const content = section.querySelector(".section-content");
+                if (content) {
+                    openSection(content.hidden ? index : -1);
+                }
+            });
+        }
+    });
+
+    /* 02. Response Validation */
+
+    function hasResponse(field) {
+        if (field.type === "checkbox") {
+            return field.checked;
+        }
+
+        if (field.type === "radio") {
+            return fields.some(item =>
+                item.type === "radio" &&
+                item.name === field.name &&
+                item.checked
+            );
+        }
+
+        return String(field.value).trim().length > 0 &&
+               field.checkValidity();
+    }
+
+    function validateSection(section) {
+        const required = Array.from(
+            section.querySelectorAll("[data-response][required]")
+        );
+
+        let valid = true;
+        let firstInvalid = null;
+
+        required.forEach(field => {
+            const answered = hasResponse(field);
+
+            field.classList.toggle("invalid-response", !answered);
+
+            if (!answered) {
+                valid = false;
+                if (!firstInvalid) firstInvalid = field;
+            }
+        });
+
+        if (firstInvalid) firstInvalid.focus();
+
+        return valid;
+    }
+
+    /* 03. Progress Tracking */
+
+    function updateProgress() {
+        const percentage = Math.round(
+            completed.size / sections.length * 100
+        );
+
+        if (progressFill) {
+            progressFill.style.width = percentage + "%";
+            progressFill.setAttribute("aria-valuenow", percentage);
+        }
+
+        if (progressText) {
+            progressText.textContent = percentage + "%";
+        }
+
+        sections.forEach((section, index) => {
+            section.classList.toggle(
+                "completed",
+                completed.has(index)
+            );
+        });
+
+        if (generateButton) {
+            generateButton.disabled =
+                completed.size !== sections.length ||
+                !studentName ||
+                !studentName.value.trim();
+        }
+    }
+
+    /* 04. Complete and Continue */
+
+    sections.forEach((section, index) => {
+        const button = section.querySelector("[data-complete]");
+
+        if (!button) return;
+
+        button.addEventListener("click", () => {
+            if (!validateSection(section)) {
+                alert("Please complete all required responses.");
+                return;
+            }
+
+            completed.add(index);
+
+            updateProgress();
+            saveDraft();
+
+            if (index < sections.length - 1) {
+                openSection(index + 1);
+                sections[index + 1].scrollIntoView({
+                    block: "start"
+                });
+            } else {
+                openSection(-1);
+
+                const submission = document.querySelector(
+                    ".submission-panel"
+                );
+
+                if (submission) {
+                    submission.scrollIntoView({
+                        block: "start"
+                    });
+                }
+            }
+        });
+    });
+
+    /* 05. Automatic Session Saving */
+
+    function saveDraft() {
+        try {
+            const draft = {
+                studentName: studentName ? studentName.value : "",
+                completed: Array.from(completed),
+                responses: fields.map(field => ({
+                    id: field.id,
+                    value: field.value,
+                    checked: field.checked
+                }))
+            };
+
+            sessionStorage.setItem(
+                storageKey,
+                JSON.stringify(draft)
+            );
+
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Draft saved for this browser session.";
+            }
+
+        } catch (error) {
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Automatic saving is unavailable.";
+            }
+        }
+    }
+
+    function restoreDraft() {
+        try {
+            const saved = sessionStorage.getItem(storageKey);
+
+            if (!saved) return;
+
+            const draft = JSON.parse(saved);
+
+            if (studentName) {
+                studentName.value = draft.studentName || "";
+            }
+
+            (draft.responses || []).forEach(response => {
+                const field = fields.find(
+                    item => item.id === response.id
+                );
+
+                if (!field) return;
+
+                field.value = response.value;
+
+                if (
+                    field.type === "checkbox" ||
+                    field.type === "radio"
+                ) {
+                    field.checked = response.checked;
+                }
+            });
+
+            (draft.completed || []).forEach(index => {
+                if (
+                    sections[index] &&
+                    Array.from(sections[index].querySelectorAll(
+                        "[data-response][required]"
+                    )).every(hasResponse)
+                ) {
+                    completed.add(index);
+                }
+            });
+
+        } catch (error) {
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Previous draft could not be restored.";
+            }
+        }
+    }
+
+    /* 06. Monitor Response Changes */
+
+    function clearReport() {
+        if (reportOutput) reportOutput.value = "";
+        if (copyButton) copyButton.disabled = true;
+    }
+
+    function responseChanged(field) {
+        field.classList.remove("invalid-response");
+
+        const section = field.closest(".lesson-section");
+        const index = sections.indexOf(section);
+
+        if (index >= 0) {
+            completed.delete(index);
+        }
+
+        clearReport();
+        updateProgress();
+        saveDraft();
+    }
+
+    fields.forEach(field => {
+        field.addEventListener("input", () => responseChanged(field));
+        field.addEventListener("change", () => responseChanged(field));
+    });
+
+    if (studentName) {
+        studentName.addEventListener("input", () => {
+            clearReport();
+            updateProgress();
+            saveDraft();
+        });
+    }
+
+    /* 07. Practice Knowledge Check Feedback */
+
+    document.querySelectorAll("[data-check-answer]").forEach(button => {
+        button.addEventListener("click", () => {
+            const question = button.closest("[data-question]");
+
+            if (!question) return;
+
+            const selected = question.querySelector(
+                'input[type="radio"]:checked'
+            );
+
+            const feedback = question.querySelector(".feedback");
+
+            if (!feedback) return;
+
+            feedback.hidden = false;
+
+            if (!selected) {
+                feedback.textContent = "Select an answer first.";
+                feedback.className = "feedback feedback-error";
+                return;
+            }
+
+            const correct = selected.dataset.correct === "true";
+
+            feedback.textContent = correct
+                ? "Correct. Well done!"
+                : "Review the instructional material and try again.";
+
+            feedback.className = correct
+                ? "feedback feedback-success"
+                : "feedback feedback-error";
+        });
+    });
+
+    /* 08. Generate Student Response Report */
+
+    function generateReport() {
+        if (!studentName || !studentName.value.trim()) {
+            alert("Please enter your full name.");
+            if (studentName) studentName.focus();
+            return;
+        }
+
+        if (completed.size !== sections.length) {
+            alert("Complete every lesson section first.");
+            return;
+        }
+
+        for (let i = 0; i < sections.length; i++) {
+            const required = Array.from(
+                sections[i].querySelectorAll(
+                    "[data-response][required]"
+                )
+            );
+
+            if (!required.every(hasResponse)) {
+                completed.delete(i);
+                openSection(i);
+                validateSection(sections[i]);
+                updateProgress();
+                saveDraft();
+                return;
+            }
+        }
+
+        const lessonTitle =
+            document.querySelector(".lesson-title")?.textContent.trim()
+            || document.title;
+
+        const lessonIdentifier =
+            document.querySelector(".lesson-identifier")?.textContent.trim()
+            || "";
+
+        const lines = [
+            "NCCTC INTERACTIVE LESSON RESPONSE REPORT",
+            "========================================",
+            "",
+            "Student: " + studentName.value.trim(),
+            "Lesson: " + lessonTitle,
+            "Identifier: " + lessonIdentifier,
+            "Report Generated: " + new Date().toLocaleString(),
+            "Sections Completed: " + completed.size +
+                " of " + sections.length,
+            ""
+        ];
+
+        sections.forEach((section, index) => {
+            const title =
+                section.querySelector(".section-title")?.textContent.trim()
+                || "Section " + (index + 1);
+
+            lines.push("----------------------------------------");
+            lines.push((index + 1) + ". " + title);
+            lines.push("");
+
+            section.querySelectorAll("[data-response]").forEach(field => {
+
+                if (field.type === "radio" && !field.checked) return;
+
+                const label =
+                    field.dataset.label ||
+                    field.name ||
+                    field.id ||
+                    "Response";
+
+                let answer = field.value.trim();
+
+                if (field.type === "checkbox") {
+                    answer = field.checked ? "Yes" : "No";
+                }
+
+                lines.push(label + ":");
+                lines.push(answer || "Not answered");
+                lines.push("");
+            });
+        });
+
+        lines.push("END OF STUDENT RESPONSE REPORT");
+        lines.push("LEARN • APPLY • ACHIEVE");
+
+        if (reportOutput) {
+            reportOutput.value = lines.join("\n");
+        }
+
+        if (copyButton) copyButton.disabled = false;
+
+        saveDraft();
+    }
+
+    if (generateButton) {
+        generateButton.addEventListener("click", generateReport);
+    }
+
+    /* 09. Copy Report for Canvas Submission */
+
+    if (copyButton) {
+        copyButton.addEventListener("click", async () => {
+            if (!reportOutput || !reportOutput.value) return;
+
+            try {
+                await navigator.clipboard.writeText(
+                    reportOutput.value
+                );
+
+                alert(
+                    "Report copied. Paste it into your Canvas assignment."
+                );
+
+            } catch (error) {
+                reportOutput.focus();
+                reportOutput.select();
+
+                alert(
+                    "Press Ctrl+C or Command+C to copy your selected report."
+                );
+            }
+        });
+    }
+
+    /* 10. Reset Lesson */
+
+    if (resetButton) {
+        resetButton.addEventListener("click", () => {
+
+            const confirmed = confirm(
+                "Reset this lesson? All current responses will be erased."
+            );
+
+            if (!confirmed) return;
+
+            fields.forEach(field => {
+                if (
+                    field.type === "checkbox" ||
+                    field.type === "radio"
+                ) {
+                    field.checked = false;
+                } else {
+                    field.value = "";
+                }
+
+                field.classList.remove("invalid-response");
+            });
+
+            if (studentName) studentName.value = "";
+
+            document.querySelectorAll(".feedback").forEach(feedback => {
+                feedback.textContent = "";
+                feedback.hidden = true;
+            });
+
+            completed.clear();
+            clearReport();
+
+            try {
+                sessionStorage.removeItem(storageKey);
+            } catch (error) {
+                // Continue resetting if storage is unavailable.
+            }
+
+            updateProgress();
+            openSection(0);
+
+            if (saveStatus) {
+                saveStatus.textContent = "Lesson reset.";
+            }
+
+            window.scrollTo(0, 0);
+        });
+    }
+/* 10A. Finish Lesson and Clear Responses */
+
+const submissionPanel = document.querySelector(".submission-panel");
+
+if (submissionPanel && resetButton) {
+
+    const finishPanel = document.createElement("div");
+
+    finishPanel.className = "instructions";
+    finishPanel.style.marginTop = "25px";
+
+    finishPanel.innerHTML = `
+        <h3>Finish Your Lesson</h3>
+
+        <p>After submitting your student response report
+        in Canvas, confirm your submission below.</p>
+
+        <label style="display:flex; align-items:flex-start;
+                      gap:10px; font-weight:normal;">
+
+            <input type="checkbox"
+                   id="confirm-canvas-submission"
+                   style="margin-top:6px;">
+
+            <span>I have successfully submitted my
+            assignment in Canvas.</span>
+
+        </label>
+
+        <button type="button"
+                id="finish-lesson"
+                class="btn btn-success btn-full"
+                disabled>
+
+            Finish Lesson and Clear Responses
+
+        </button>
+
+        <p id="finish-status"
+           role="status"
+           aria-live="polite"></p>
+    `;
+
+    submissionPanel.appendChild(finishPanel);
+
+    const confirmation = document.getElementById(
+        "confirm-canvas-submission"
+    );
+
+    const finishButton = document.getElementById(
+        "finish-lesson"
+    );
+
+    const finishStatus = document.getElementById(
+        "finish-status"
+    );
+
+    function updateFinishButton() {
+        finishButton.disabled =
+            !confirmation.checked ||
+            completed.size !== sections.length ||
+            !reportOutput ||
+            !reportOutput.value.trim();
+    }
+
+    confirmation.addEventListener(
+        "change", updateFinishButton
+    );
+
+    if (generateButton) {
+        generateButton.addEventListener(
+            "click", updateFinishButton
+        );
+    }
+
+    fields.forEach(field => {
+        field.addEventListener("input", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+
+        field.addEventListener("change", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+    });
+
+    if (studentName) {
+        studentName.addEventListener("input", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+    }
+
+    resetButton.addEventListener("click", () => {
+        confirmation.checked = false;
+        finishStatus.textContent = "";
+        updateFinishButton();
+    });
+
+    finishButton.addEventListener("click", () => {
+
+        if (finishButton.disabled) return;
+
+        const confirmed = confirm(
+            "Have you successfully submitted your report " +
+            "in Canvas? Your lesson responses will now " +
+            "be permanently cleared from this session."
+        );
+
+        if (!confirmed) return;
+
+        fields.forEach(field => {
+
+            if (
+                field.type === "checkbox" ||
+                field.type === "radio"
+            ) {
+                field.checked = false;
+            } else {
+                field.value = "";
+            }
+
+            field.classList.remove("invalid-response");
+        });
+
+        if (studentName) studentName.value = "";
+
+        document.querySelectorAll(".feedback")
+            .forEach(feedback => {
+                feedback.textContent = "";
+                feedback.hidden = true;
+            });
+
+        completed.clear();
+        clearReport();
+
+        try {
+            sessionStorage.removeItem(storageKey);
+        } catch (error) {
+            // Continue clearing visible responses.
+        }
+
+        confirmation.checked = false;
+
+        updateProgress();
+        updateFinishButton();
+        openSection(-1);
+
+        if (saveStatus) {
+            saveStatus.textContent = "Lesson responses cleared.";
+        }
+
+        finishStatus.className =
+            "feedback feedback-success";
+
+        finishStatus.textContent =
+            "Lesson finished. Your responses have been " +
+            "cleared. You may proceed to your next " +
+            "Canvas activity.";
+    });
+}
+
+    /* 11. Initialize Lesson */
+
+    restoreDraft();
+    clearReport();
+    updateProgress();
+
+    const firstIncomplete = sections.findIndex(
+        (section, index) => !completed.has(index)
+    );
+
+    openSection(firstIncomplete);
+
+});
+
+/* END OF MASTER INTERACTIVE LESSON ENGINE */
+</script><script defer src="../../../assets/js/lesson.js" onerror="var fallback=document.createElement('script');fallback.textContent=document.getElementById('ncctc-engine-fallback').textContent;document.head.appendChild(fallback);"></script></head><body><div class="lesson-container"><header class="lesson-header"><p class="school-name">Noxubee County Career &amp; Technical Center</p><p class="course-name">Business, Marketing &amp; Finance I</p><hr class="gold-divider"><h1 class="lesson-title">Understanding the Role of Price</h1><p class="lesson-identifier">Module 23 | Day 01</p><p class="lesson-duration">45 Minutes • Instructor-Led Lesson • 25 Daily Points</p></header><main class="lesson-content"><noscript>JavaScript is required to complete this lesson. Contact your instructor.</noscript><div class="essential-question"><strong>Essential Question</strong><p>Why is price important to consumers, businesses, and the economy?</p></div><div class="learning-objectives"><strong>Learning Objectives</strong><p>Explain how price acts as a signal and incentive; analyze how prices influence markets, buyers, and sellers; calculate revenue, total cost, and profit or loss; and apply pricing decisions to your existing venture.</p></div><div class="student-information"><label for="student-name">Student Name</label><input autocomplete="off" id="student-name" required="" type="text"><p class="save-status" id="save-status" role="status">Draft saving is limited to this browser session. On a shared computer, select Finish Lesson and Clear Responses after confirming submission in Canvas, then close the tab when finished.</p></div><div class="progress-container"><div class="progress-heading"><span>Lesson Progress</span><span id="progress-text">0%</span></div><div class="progress-track"><div aria-label="Lesson completion" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="progress-fill" id="progress-fill" role="progressbar"></div></div></div><section class="lesson-section"><button aria-controls="section-1" aria-expanded="true" class="section-header" type="button"><span class="section-number">01</span><span class="section-heading"><span class="section-title">Bell Ringer</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-1"><p>A local organization wants to buy 12 event posters from the Business Lab. Each poster sells for $10. Assume the total cost of completing the order, including materials and labor, is $84. All 12 posters are sold.</p><div class="table-wrapper"><table><caption>Hypothetical poster order</caption><thead><tr><th scope="col">Posters sold</th><th scope="col">Price per poster</th><th scope="col">Total cost</th></tr></thead><tbody><tr><td>12</td><td>$10.00</td><td>$84.00</td></tr></tbody></table></div><div class="response-group"><label for="bell">Calculate the total sales revenue and profit. Show your work. If the selling price falls to $8 and the quantity sold and total cost stay the same, what is the new profit?</label><textarea data-label="Calculate the total sales revenue and profit. Show your work. If the selling price falls to $8 and the quantity sold and total cost stay the same, what is the new profit?" data-response="" id="bell" required></textarea></div><p class="learning-note">Revenue is money received from sales. Profit is revenue minus total cost. The figures in this lesson are hypothetical.</p><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-2" aria-expanded="false" class="section-header" type="button"><span class="section-number">02</span><span class="section-heading"><span class="section-title">Know and Want to Know</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-2" hidden=""><div class="response-group"><label for="know">What do you already know about why prices for similar products or services may differ?</label><textarea data-label="What do you already know about why prices for similar products or services may differ?" data-response="" id="know" required></textarea></div><div class="response-group"><label for="want">What do you want to learn about how businesses set prices and how buyers respond?</label><textarea data-label="What do you want to learn about how businesses set prices and how buyers respond?" data-response="" id="want" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-3" aria-expanded="false" class="section-header" type="button"><span class="section-number">03</span><span class="section-heading"><span class="section-title">Instructor-Led Learning</span><span class="section-duration">15 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-3" hidden=""><div class="instructor-checkpoint"><strong>Instructor-led instruction</strong><p>Wait for your instructor’s directions. Read and discuss each example together. Ask questions before continuing.</p></div>
+<h3>From voluntary exchange to price</h3><p>Last week, you learned that buyers and sellers trade when they expect to benefit. Price is one of the main terms of an exchange. In a market economy, buyers and sellers respond to price signals as they decide what to purchase, produce, and sell. In the United States, many prices are set through markets, although rules and other conditions can also affect them.</p>
+<h3>Key vocabulary</h3><div class="table-wrapper"><table><caption>Words used in market pricing</caption><thead><tr><th scope="col">Term</th><th scope="col">Meaning</th><th scope="col">Example</th></tr></thead><tbody><tr><td>Price</td><td>Amount of money asked or paid for a good or service.</td><td>A print shop charges $10 for a poster.</td></tr><tr><td>Market price</td><td>Price at which a good or service trades in a market.</td><td>Customers and sellers agree on a $10 price.</td></tr><tr><td>Price signal</td><td>Information that a price or a change in price sends to buyers and sellers.</td><td>Higher prices may signal limited availability or stronger demand.</td></tr><tr><td>Purchasing power</td><td>How much goods or services money can buy.</td><td>With $20, a buyer can afford two $10 posters.</td></tr><tr><td>Willingness to pay</td><td>The most a buyer would be willing to pay for a good or service.</td><td>A club values a poster at up to $12.</td></tr><tr><td>Revenue</td><td>Money earned from sales before subtracting costs.</td><td>12 posters × $10 = $120.</td></tr><tr><td>Cost</td><td>Money or other resources used to produce or sell a good or service.</td><td>Paper, ink, labor, and equipment use.</td></tr><tr><td>Profit</td><td>Amount left after all costs are subtracted from revenue. A negative result is a loss.</td><td>$120 − $84 = $36 profit.</td></tr><tr><td>Competition</td><td>Businesses or sellers trying to attract the same customers.</td><td>Two print shops offer similar posters.</td></tr><tr><td>Perceived value</td><td>The worth a customer believes a good or service offers.</td><td>A buyer may value fast delivery or better quality.</td></tr></tbody></table></div><h3>Three perspectives on price</h3>
+<div class="organizer-grid"><div class="organizer-card"><h4>Market – price as a signal</h4><p>Prices help communicate information about scarcity, demand, and costs. When demand increases but supply stays the same, prices may rise. Higher prices can encourage sellers to offer more and buyers to consider alternatives. Prices help guide how limited resources are used.</p></div><div class="organizer-card"><h4>Buyer – price as a decision</h4><p>A buyer compares the price with a budget, expected benefits, and alternatives. Other things equal, a higher price usually means buyers are willing and able to buy fewer units. Some buyers may still pay more for quality, convenience, or a service they value.</p></div><div class="organizer-card"><h4>Seller – price as an incentive</h4><p>A seller considers costs, competitors, customer demand, and production limits. A higher price can bring more revenue per unit, but fewer sales may result. A lower price may attract customers, yet the business must still cover costs. Higher prices do not always mean higher total profits.</p></div></div>
+<div class="guided-example"><strong>Worked example – event photography packages</strong><p>Suppose a business can provide 10 photo packages at $20 each. If all 10 are sold, sales revenue is $200. Assume all costs for those 10 packages total $140. Profit is $60 ($200 − $140). At $15 per package, if the same 10 packages sell and costs remain $140, profit falls to $10. A lower price could attract more customers, but this example holds sales and costs constant so we can isolate the price change.</p><ul><li>Revenue = selling price × quantity sold.</li><li>Profit or loss = revenue − total cost.</li></ul></div><div class="response-group"><label for="reading">Why might a buyer prefer the $15 package while the seller prefers the $20 price? Explain one reason the lower price could still be a reasonable choice for the seller.</label><textarea data-label="Why might a buyer prefer the $15 package while the seller prefers the $20 price? Explain one reason the lower price could still be a reasonable choice for the seller." data-response="" id="reading" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-4" aria-expanded="false" class="section-header" type="button"><span class="section-number">04</span><span class="section-heading"><span class="section-title">Market, Buyer, and Seller Graphic Organizer</span><span class="section-duration">8 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-4" hidden=""><p>Suppose the Business Lab is comparing three possible prices for the same custom poster package. All figures are hypothetical. Assume production matches estimated sales, each package costs $6 to produce, and total fixed weekly costs are $30. A customer with a $30 budget has a maximum willingness to pay of $12 per package.</p><div class="table-wrapper"><table><caption>Three proposed weekly prices</caption><thead><tr><th scope="col">Price per package</th><th scope="col">Estimated packages sold</th><th scope="col">Total cost (fixed + variable)</th></tr></thead><tbody><tr><td>$8</td><td>15</td><td>$120</td></tr><tr><td>$12</td><td>10</td><td>$90</td></tr><tr><td>$16</td><td>5</td><td>$60</td></tr></tbody></table></div><p>Use the table to complete the organizer. Revenue = price × estimated packages sold. Profit or loss = revenue − total cost. Assume all other factors are held constant for this example.</p><div class="organizer-grid"><div class="response-group"><label for="market">Market: What happens to estimated quantity sold as price rises? What signal might the seller receive if customers buy fewer packages?</label><textarea data-label="Market: What happens to estimated quantity sold as price rises? What signal might the seller receive if customers buy fewer packages?" data-response="" id="market" required></textarea></div><div class="response-group"><label for="buyer">Buyer: At which of the three prices is this customer willing and able to buy one package? At each acceptable price, how many packages could the $30 budget buy at most?</label><textarea data-label="Buyer: At which of the three prices is this customer willing and able to buy one package? At each acceptable price, how many packages could the $30 budget buy at most?" data-response="" id="buyer" required></textarea></div><div class="response-group"><label for="seller">Seller: Calculate projected revenue and profit or loss for each of the three prices. Show your calculations.</label><textarea data-label="Seller: Calculate projected revenue and profit or loss for each of the three prices. Show your calculations." data-response="" id="seller" required></textarea></div><div class="response-group"><label for="choice">Decision: Which price has the highest projected profit? Explain one possible trade-off for customers and one limitation of using estimated sales to decide.</label><textarea data-label="Decision: Which price has the highest projected profit? Explain one possible trade-off for customers and one limitation of using estimated sales to decide." data-response="" id="choice" required></textarea></div></div><p class="learning-note">Compare your answers with your instructor. Estimated sales are not guaranteed. A budget shows ability to pay; willingness to pay also depends on value and preferences.</p><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-5" aria-expanded="false" class="section-header" type="button"><span class="section-number">05</span><span class="section-heading"><span class="section-title">Mid-Lesson Check-In</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-5" hidden=""><fieldset data-question=""><legend>If the price of an unchanged product rises, what generally happens to quantity demanded, other things equal?</legend><label><input data-correct="false" data-label="If the price of an unchanged product rises, what generally happens to quantity demanded, other things equal?" data-response="" id="q1-0" name="q1" required type="radio" value="It increases."> It increases.</label><label><input data-correct="true" data-label="If the price of an unchanged product rises, what generally happens to quantity demanded, other things equal?" data-response="" id="q1-1" name="q1" required type="radio" value="It decreases."> It decreases.</label><label><input data-correct="false" data-label="If the price of an unchanged product rises, what generally happens to quantity demanded, other things equal?" data-response="" id="q1-2" name="q1" required type="radio" value="It must stay the same."> It must stay the same.</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><fieldset data-question=""><legend>A business sells 8 packages for $15 each. Total cost is $90. What is its profit?</legend><label><input data-correct="true" data-label="A business sells 8 packages for $15 each. Total cost is $90. What is its profit?" data-response="" id="q2-0" name="q2" required type="radio" value="$30"> $30</label><label><input data-correct="false" data-label="A business sells 8 packages for $15 each. Total cost is $90. What is its profit?" data-response="" id="q2-1" name="q2" required type="radio" value="$120"> $120</label><label><input data-correct="false" data-label="A business sells 8 packages for $15 each. Total cost is $90. What is its profit?" data-response="" id="q2-2" name="q2" required type="radio" value="$90"> $90</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><fieldset data-question=""><legend>Demand for a service increases while supply stays the same. Which price signal may occur in a competitive market?</legend><label><input data-correct="false" data-label="Demand for a service increases while supply stays the same. Which price signal may occur in a competitive market?" data-response="" id="q3-0" name="q3" required type="radio" value="Prices are guaranteed to fall."> Prices are guaranteed to fall.</label><label><input data-correct="false" data-label="Demand for a service increases while supply stays the same. Which price signal may occur in a competitive market?" data-response="" id="q3-1" name="q3" required type="radio" value="The business must stop producing."> The business must stop producing.</label><label><input data-correct="true" data-label="Demand for a service increases while supply stays the same. Which price signal may occur in a competitive market?" data-response="" id="q3-2" name="q3" required type="radio" value="Prices may rise, encouraging sellers to offer more."> Prices may rise, encouraging sellers to offer more.</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-6" aria-expanded="false" class="section-header" type="button"><span class="section-number">06</span><span class="section-heading"><span class="section-title">Write, Pair, Share</span><span class="section-duration">5 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-6" hidden=""><p>A local club is considering two hypothetical offers for the same event video. The Business Lab proposes $75 with delivery in five days; a competing service proposes $65 with delivery in ten days. The club has a $75 budget and needs the video within seven days. Assume the Lab's total cost is $55 for the job.</p><div class="response-group"><label for="write">Write: Which offer might the club choose and why? Calculate the Lab’s profit at $75. If the Lab matched the competitor’s $65 price with the same costs, how would its profit change? Recommend a decision and explain a trade-off.</label><textarea data-label="Write: Which offer might the club choose and why? Calculate the Lab’s profit at $75. If the Lab matched the competitor’s $65 price with the same costs, how would its profit change? Recommend a decision and explain a trade-off." data-response="" id="write" required></textarea></div><p>Pair: Compare your reasoning with an assigned partner. Consider each buyer’s needs, the seller’s costs, and competing offers. Share when called upon.</p><div class="response-group"><label for="pair">Record one idea you gained or refined during the discussion.</label><textarea data-label="Record one idea you gained or refined during the discussion." data-response="" id="pair" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-7" aria-expanded="false" class="section-header" type="button"><span class="section-number">07</span><span class="section-heading"><span class="section-title">Business Laboratory Connection</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-7" hidden=""><p>Continue your existing approved 16-slide Venture Blueprint. Do not start a new venture. If your proposal has not received approval, review instructor feedback first.</p><div class="response-group"><label for="exit">Name your existing venture and Business Lab division. Identify one proposed product or service and a hypothetical selling price. Explain one factor that could influence customers’ willingness to pay and one cost or competing offer you would need to research before recommending a price.</label><textarea data-label="Name your existing venture and Business Lab division. Identify one proposed product or service and a hypothetical selling price. Explain one factor that could influence customers’ willingness to pay and one cost or competing offer you would need to research before recommending a price." data-response="" id="exit" required></textarea></div><p>Use this response to begin planning your Innovation Exchange post. These are planning decisions only. No purchases, sales, sponsorships, or commitments to customers are authorized without instructor and applicable district approval.</p><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-8" aria-expanded="false" class="section-header" type="button"><span class="section-number">08</span><span class="section-heading"><span class="section-title">Understand This Week&#x27;s Work</span><span class="section-duration">5 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-8" hidden=""><label for="confidence">How confident are you that you understand today’s expectations?</label><select data-label="Confidence" data-response="" id="confidence" required><option value="">Choose one</option><option>Confident</option><option>Somewhat confident</option><option>Need more help</option></select><div class="response-group"><label for="remaining">What question do you still have? If none, identify one important takeaway.</label><textarea data-label="What question do you still have? If none, identify one important takeaway." data-response="" id="remaining" required></textarea></div><div class="instructor-checkpoint"><h3>This week's assignments – February 1–5, 2027</h3><ul>
+<li><strong>Monday, February 1:</strong> Day 01 – Understanding the Role of Price (25 Daily points).</li>
+<li><strong>Tuesday, February 2:</strong> Day 02 – Market Equilibrium, Shortages, and Surpluses (25 Daily points).</li>
+<li><strong>Wednesday, February 3:</strong> Day 03 – Economic Theories and Free Markets (25 Daily points).</li>
+<li><strong>Thursday, February 4:</strong> Day 04 – The Business Pricing Challenge (25 Daily points).</li>
+<li><strong>Friday, February 5:</strong> Day 05 – Unit 03 Competency 4 Test (100 Test points).</li></ul>
+<p>Daily assignments are due at 11:10 a.m. for second block and 1:15 p.m. for third block. Late daily work loses 5% of the total possible points per calendar day (1.25 points per day for a 25-point lesson). Module 23 daily makeup closes Wednesday, February 10, at 11:59 p.m. Check your Canvas access dates and speak with your instructor if makeup access is needed.</p>
+<div class="learning-note"><strong>Module 22 makeup reminders</strong><ul><li>Tuesday, February 2, during class: supervised makeup for the combined Unit 03 Competencies 2 and 3 Test. A one-time 10-point deduction applies unless an exception is approved. Follow instructor directions.</li><li>Wednesday, February 3, at 11:59 p.m.: Module 22 daily makeup work closes. Late daily work receives the normal deduction. Module 22 homework does not have a routine makeup period.</li></ul><p>This is separate from Module 23 work.</p></div>
+<h3>The Innovation Exchange – Finding the Right Price (50 Homework points)</h3><p>Submit your own initial discussion post by <strong>Monday, February 1, at 11:59 p.m.</strong> Use your existing venture. Address the venture, comparable market price, customer buying behavior, business costs, preliminary pricing strategy, and professional communication. Optional peer collaboration ends Friday, February 5, at 11:59 p.m. Obtain instructor approval before developing or revising your project.</p>
+<h3>The Enterprise Challenge – Developing a Competitive Pricing Strategy (50 Homework points)</h3><p>Retain Slides 01–15 of your approved 16-slide Venture Blueprint. Move the old references to Slide 20 and update them. Develop four new pricing slides and update the references:</p><ol start="16"><li>Market Pricing Analysis</li><li>Customer Buying Behavior</li><li>Business Pricing Strategy</li><li>Pricing Decisions and Recommendations</li><li>Updated References</li></ol>
+<p>Research at least two comparable offers, compare at least three price options, and evaluate changing market conditions before defending your recommended price. Cite credible instructor-approved sources, identify hypothetical estimates, and explain your own contribution if working on an approved team. Submit the complete 20-slide presentation and required explanations by <strong>Friday, February 5, at 11:59 p.m.</strong> Follow the assignment instructions. Your project is complementary evidence of extended thinking for Competency 4.</p>
+<p>Homework is graded as submitted by the closing time. No routine late deduction or makeup period applies.</p>
+<h3>Weekly Learning and Study Guide (ungraded)</h3><p>The guide opens Thursday, February 4, at 3:00 p.m. and closes Friday, February 5, at 10:00 a.m. Review vocabulary, completed organizers, worked calculations, and practice questions. No submission is required. The guide is not available during testing.</p>
+<h3>Unit 03 Competency 4 Test (100 Test points)</h3><p>Friday, February 5, during class. The test contains 25 questions worth four points each. You will have 45 minutes and one attempt under instructor supervision. It is closed-book. Do not use notes, the study guide, unauthorized resources, personal devices, or assistance. Do not copy, photograph, share, or discuss test questions or access codes. Follow your instructor's directions for access and report technical problems immediately. The planned makeup test is Tuesday, February 9, during class with a one-time 10-point deduction unless an approved exception applies.</p>
+<div class="learning-note"><strong>Weekly total: 300 points</strong><p>Daily: 100 points | Homework: 100 points | Test: 100 points</p></div><p>Review the course homepage policy and your assigned dates in Canvas with your instructor. Ask questions before acknowledging the weekly work. All times are Central Time.</p></div><div class="response-group"><label for="weekly-acknowledgment">Type this statement: I understand what I am to do this week.</label><input autocomplete="off" data-label="Understand This Week's Work" data-response="" id="weekly-acknowledgment" pattern="I understand what I am to do this week[.]" required title="I understand what I am to do this week." type="text"></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="submission-panel"><h2>Lesson Submission</h2><p>Complete all eight sections. Generate and copy your report, paste it into the Canvas assignment text entry, and submit. Verify successful submission in Canvas, then select Finish Lesson and Clear Responses below. Do not clear your responses before submitting.</p><div class="button-group"><button class="btn btn-primary" disabled id="generate-report" type="button">Generate Report</button><button class="btn btn-success" disabled id="copy-report" type="button">Copy Report</button></div><label for="report-output">Student Response Report</label><textarea class="report-output" id="report-output" readonly></textarea><button class="btn btn-reset btn-full" id="reset-lesson" type="button">Reset Lesson</button></section></main><footer class="lesson-footer"><p class="footer-motto">LEARN • APPLY • ACHIEVE</p><p class="footer-program">NCCTC Innovation and Multimedia Business Laboratory</p><p>Business, Marketing &amp; Finance I</p></footer></div></body></html>
