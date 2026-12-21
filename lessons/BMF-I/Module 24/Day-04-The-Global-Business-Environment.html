@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<!-- NCCTC Module 24 Day 04 | Version 1.0.0 | 2025 Mississippi Business, Marketing and Finance curriculum, Unit 03 Competency 5, DOK 2. Source design: approved Module 23 Day 01; shared lesson.css v1.0.0 and lesson.js v1.1.0. Dormant offline fallbacks mirror shared assets. --><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1" name="viewport"><title>BMF I | Module 24 | The Global Business Environment</title><style id="ncctc-style-fallback" media="not all">/* ==================================================
+   NCCTC MASTER INTERACTIVE LESSON STYLESHEET
+   Business, Marketing & Finance
+   Version: 1.0.0
+   ================================================== */
+
+/* 01. Institutional Branding */
+
+:root {
+    --navy: #040F26;
+    --gold: #BE902F;
+    --royal-blue: #2457A7;
+    --light-blue: #EAF0F6;
+    --light-gold: #F8F5ED;
+    --platinum: #D5DBE2;
+    --white: #FFFFFF;
+    --background: #F2F4F6;
+    --text: #222222;
+    --success: #287A45;
+    --error: #B42318;
+    --radius: 8px;
+}
+
+/* 02. Global Layout */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 16px;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.lesson-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+/* 03. Institutional Header */
+
+.lesson-header {
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 30px 20px;
+    border-bottom: 5px solid var(--gold);
+}
+
+.school-name {
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.course-name {
+    font-size: 22px;
+    margin: 12px 0;
+}
+
+.lesson-title {
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.lesson-identifier {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.lesson-duration {
+    font-size: 14px;
+}
+
+.gold-divider {
+    border: 0;
+    border-top: 2px solid var(--gold);
+    margin: 20px auto;
+    width: 85%;
+}
+
+/* 04. Main Lesson Content */
+
+.lesson-content {
+    padding: 25px;
+}
+
+h2 {
+    color: var(--navy);
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 8px;
+}
+
+h3, h4 {
+    color: var(--navy);
+}
+
+/* 05. Instructional Panels */
+
+.essential-question,
+.learning-objectives,
+.instructor-checkpoint {
+    background: var(--light-gold);
+    border-left: 5px solid var(--gold);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+.instructions,
+.learning-note,
+.guided-example {
+    background: var(--light-blue);
+    border-left: 5px solid var(--royal-blue);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+/* 06. Student Information */
+
+.student-information {
+    padding: 20px;
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 6px;
+}
+
+/* 07. Progress Indicator */
+
+.progress-container {
+    margin: 20px 0 25px;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    background: var(--platinum);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--gold);
+    transition: width 0.3s ease;
+}
+
+/* 08. Expandable Lesson Sections */
+
+.lesson-section {
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 18px;
+    background: var(--white);
+    color: var(--navy);
+    text-align: left;
+    border: 0;
+    cursor: pointer;
+}
+
+.section-header:hover {
+    background: var(--light-blue);
+}
+
+.section-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background: var(--navy);
+    color: var(--gold);
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+.section-heading {
+    flex: 1;
+}
+
+.section-title {
+    display: block;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.section-duration {
+    display: block;
+    color: #555555;
+    font-size: 13px;
+}
+
+.section-content {
+    padding: 20px;
+    border-top: 1px solid var(--platinum);
+}
+
+.section-content[hidden] {
+    display: none;
+}
+
+.lesson-section.completed {
+    border-color: var(--success);
+}
+
+.lesson-section.completed .section-number {
+    background: var(--success);
+    color: var(--white);
+}
+
+/* 09. Student Response Fields */
+
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #929CAA;
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 16px;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: var(--royal-blue);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid var(--royal-blue);
+    outline-offset: 2px;
+}
+
+.response-group {
+    margin-bottom: 20px;
+}
+
+/* 10. Vocabulary and Graphic Organizers */
+
+.vocabulary-card,
+.organizer-card {
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin: 15px 0;
+}
+
+.vocabulary-term {
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.organizer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+/* 11. Instructional Tables */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th {
+    background: var(--navy);
+    color: var(--white);
+    text-align: left;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid var(--platinum);
+    vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+    background: var(--background);
+}
+
+/* 12. Instructional Videos */
+
+.video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--navy);
+    overflow: hidden;
+    border-radius: var(--radius);
+    margin: 20px 0;
+}
+
+.video-container iframe,
+.video-container video {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* 13. Buttons and Navigation */
+
+button {
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-primary {
+    background: var(--royal-blue);
+    color: var(--white);
+}
+
+.btn-secondary {
+    background: var(--white);
+    color: var(--navy);
+    border-color: var(--navy);
+}
+
+.btn-success {
+    background: var(--success);
+    color: var(--white);
+}
+
+.btn-reset {
+    background: var(--white);
+    color: var(--error);
+    border-color: var(--error);
+}
+
+.btn-full {
+    width: 100%;
+    margin-top: 12px;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--royal-blue);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+/* 14. Feedback and Validation */
+
+.feedback {
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 6px;
+}
+
+.feedback-success {
+    background: #E8F5EC;
+    color: var(--success);
+    border-left: 4px solid var(--success);
+}
+
+.feedback-error {
+    background: #FDECEC;
+    color: var(--error);
+    border-left: 4px solid var(--error);
+}
+
+.invalid-response {
+    border: 2px solid var(--error) !important;
+}
+
+/* 15. Lesson Submission */
+
+.submission-panel {
+    background: var(--light-gold);
+    padding: 25px;
+    border: 1px solid var(--platinum);
+    border-top: 4px solid var(--gold);
+    border-radius: var(--radius);
+    margin-top: 30px;
+}
+
+.report-output {
+    min-height: 250px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: var(--white);
+}
+
+.save-status {
+    font-size: 13px;
+    color: #555555;
+}
+
+/* 16. Institutional Footer */
+
+.lesson-footer {
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 25px 15px;
+    border-top: 5px solid var(--gold);
+}
+
+.footer-motto {
+    color: var(--gold);
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.footer-program {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+/* 17. Responsive Design */
+
+@media (max-width: 600px) {
+    body {
+        padding: 5px;
+    }
+
+    .lesson-content {
+        padding: 15px;
+    }
+
+    .lesson-title {
+        font-size: 25px;
+    }
+
+    .course-name {
+        font-size: 19px;
+    }
+
+    .section-header {
+        padding: 12px;
+    }
+
+    .section-content {
+        padding: 15px;
+    }
+
+    .organizer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .button-group .btn {
+        width: 100%;
+    }
+}
+
+/* 18. Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* END OF MASTER LESSON STYLESHEET */
+</style><link href="../../../assets/css/lesson.css" rel="stylesheet" onerror="document.getElementById('ncctc-style-fallback').media='all'"><script id="ncctc-engine-fallback" type="text/plain">/* ==================================================
+   NCCTC MASTER INTERACTIVE LESSON ENGINE
+   Business, Marketing & Finance
+   Version: 1.1.0
+   ================================================== */
+
+"use strict";
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const sections = Array.from(
+        document.querySelectorAll(".lesson-section")
+    );
+
+    if (!sections.length) return;
+
+    const studentName = document.getElementById("student-name");
+    const progressFill = document.getElementById("progress-fill");
+    const progressText = document.getElementById("progress-text");
+    const reportOutput = document.getElementById("report-output");
+    const generateButton = document.getElementById("generate-report");
+    const copyButton = document.getElementById("copy-report");
+    const resetButton = document.getElementById("reset-lesson");
+    const saveStatus = document.getElementById("save-status");
+
+    const storageKey = "NCCTC-LESSON:" + window.location.pathname;
+
+    const completed = new Set();
+
+    const fields = Array.from(
+        document.querySelectorAll("[data-response]")
+    );
+
+    /* 01. Expandable Lesson Sections */
+
+    function openSection(index) {
+        sections.forEach((section, i) => {
+            const content = section.querySelector(".section-content");
+            const header = section.querySelector(".section-header");
+            const isOpen = i === index;
+
+            if (content) content.hidden = !isOpen;
+
+            if (header) {
+                header.setAttribute("aria-expanded", String(isOpen));
+            }
+        });
+    }
+
+    sections.forEach((section, index) => {
+        const header = section.querySelector(".section-header");
+
+        if (header) {
+            header.addEventListener("click", () => {
+                const content = section.querySelector(".section-content");
+                if (content) {
+                    openSection(content.hidden ? index : -1);
+                }
+            });
+        }
+    });
+
+    /* 02. Response Validation */
+
+    function hasResponse(field) {
+        if (field.type === "checkbox") {
+            return field.checked;
+        }
+
+        if (field.type === "radio") {
+            return fields.some(item =>
+                item.type === "radio" &&
+                item.name === field.name &&
+                item.checked
+            );
+        }
+
+        return String(field.value).trim().length > 0 &&
+               field.checkValidity();
+    }
+
+    function validateSection(section) {
+        const required = Array.from(
+            section.querySelectorAll("[data-response][required]")
+        );
+
+        let valid = true;
+        let firstInvalid = null;
+
+        required.forEach(field => {
+            const answered = hasResponse(field);
+
+            field.classList.toggle("invalid-response", !answered);
+
+            if (!answered) {
+                valid = false;
+                if (!firstInvalid) firstInvalid = field;
+            }
+        });
+
+        if (firstInvalid) firstInvalid.focus();
+
+        return valid;
+    }
+
+    /* 03. Progress Tracking */
+
+    function updateProgress() {
+        const percentage = Math.round(
+            completed.size / sections.length * 100
+        );
+
+        if (progressFill) {
+            progressFill.style.width = percentage + "%";
+            progressFill.setAttribute("aria-valuenow", percentage);
+        }
+
+        if (progressText) {
+            progressText.textContent = percentage + "%";
+        }
+
+        sections.forEach((section, index) => {
+            section.classList.toggle(
+                "completed",
+                completed.has(index)
+            );
+        });
+
+        if (generateButton) {
+            generateButton.disabled =
+                completed.size !== sections.length ||
+                !studentName ||
+                !studentName.value.trim();
+        }
+    }
+
+    /* 04. Complete and Continue */
+
+    sections.forEach((section, index) => {
+        const button = section.querySelector("[data-complete]");
+
+        if (!button) return;
+
+        button.addEventListener("click", () => {
+            if (!validateSection(section)) {
+                alert("Please complete all required responses.");
+                return;
+            }
+
+            completed.add(index);
+
+            updateProgress();
+            saveDraft();
+
+            if (index < sections.length - 1) {
+                openSection(index + 1);
+                sections[index + 1].scrollIntoView({
+                    block: "start"
+                });
+            } else {
+                openSection(-1);
+
+                const submission = document.querySelector(
+                    ".submission-panel"
+                );
+
+                if (submission) {
+                    submission.scrollIntoView({
+                        block: "start"
+                    });
+                }
+            }
+        });
+    });
+
+    /* 05. Automatic Session Saving */
+
+    function saveDraft() {
+        try {
+            const draft = {
+                studentName: studentName ? studentName.value : "",
+                completed: Array.from(completed),
+                responses: fields.map(field => ({
+                    id: field.id,
+                    value: field.value,
+                    checked: field.checked
+                }))
+            };
+
+            sessionStorage.setItem(
+                storageKey,
+                JSON.stringify(draft)
+            );
+
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Draft saved for this browser session.";
+            }
+
+        } catch (error) {
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Automatic saving is unavailable.";
+            }
+        }
+    }
+
+    function restoreDraft() {
+        try {
+            const saved = sessionStorage.getItem(storageKey);
+
+            if (!saved) return;
+
+            const draft = JSON.parse(saved);
+
+            if (studentName) {
+                studentName.value = draft.studentName || "";
+            }
+
+            (draft.responses || []).forEach(response => {
+                const field = fields.find(
+                    item => item.id === response.id
+                );
+
+                if (!field) return;
+
+                field.value = response.value;
+
+                if (
+                    field.type === "checkbox" ||
+                    field.type === "radio"
+                ) {
+                    field.checked = response.checked;
+                }
+            });
+
+            (draft.completed || []).forEach(index => {
+                if (
+                    sections[index] &&
+                    Array.from(sections[index].querySelectorAll(
+                        "[data-response][required]"
+                    )).every(hasResponse)
+                ) {
+                    completed.add(index);
+                }
+            });
+
+        } catch (error) {
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Previous draft could not be restored.";
+            }
+        }
+    }
+
+    /* 06. Monitor Response Changes */
+
+    function clearReport() {
+        if (reportOutput) reportOutput.value = "";
+        if (copyButton) copyButton.disabled = true;
+    }
+
+    function responseChanged(field) {
+        field.classList.remove("invalid-response");
+
+        const section = field.closest(".lesson-section");
+        const index = sections.indexOf(section);
+
+        if (index >= 0) {
+            completed.delete(index);
+        }
+
+        clearReport();
+        updateProgress();
+        saveDraft();
+    }
+
+    fields.forEach(field => {
+        field.addEventListener("input", () => responseChanged(field));
+        field.addEventListener("change", () => responseChanged(field));
+    });
+
+    if (studentName) {
+        studentName.addEventListener("input", () => {
+            clearReport();
+            updateProgress();
+            saveDraft();
+        });
+    }
+
+    /* 07. Practice Knowledge Check Feedback */
+
+    document.querySelectorAll("[data-check-answer]").forEach(button => {
+        button.addEventListener("click", () => {
+            const question = button.closest("[data-question]");
+
+            if (!question) return;
+
+            const selected = question.querySelector(
+                'input[type="radio"]:checked'
+            );
+
+            const feedback = question.querySelector(".feedback");
+
+            if (!feedback) return;
+
+            feedback.hidden = false;
+
+            if (!selected) {
+                feedback.textContent = "Select an answer first.";
+                feedback.className = "feedback feedback-error";
+                return;
+            }
+
+            const correct = selected.dataset.correct === "true";
+
+            feedback.textContent = correct
+                ? "Correct. Well done!"
+                : "Review the instructional material and try again.";
+
+            feedback.className = correct
+                ? "feedback feedback-success"
+                : "feedback feedback-error";
+        });
+    });
+
+    /* 08. Generate Student Response Report */
+
+    function generateReport() {
+        if (!studentName || !studentName.value.trim()) {
+            alert("Please enter your full name.");
+            if (studentName) studentName.focus();
+            return;
+        }
+
+        if (completed.size !== sections.length) {
+            alert("Complete every lesson section first.");
+            return;
+        }
+
+        for (let i = 0; i < sections.length; i++) {
+            const required = Array.from(
+                sections[i].querySelectorAll(
+                    "[data-response][required]"
+                )
+            );
+
+            if (!required.every(hasResponse)) {
+                completed.delete(i);
+                openSection(i);
+                validateSection(sections[i]);
+                updateProgress();
+                saveDraft();
+                return;
+            }
+        }
+
+        const lessonTitle =
+            document.querySelector(".lesson-title")?.textContent.trim()
+            || document.title;
+
+        const lessonIdentifier =
+            document.querySelector(".lesson-identifier")?.textContent.trim()
+            || "";
+
+        const lines = [
+            "NCCTC INTERACTIVE LESSON RESPONSE REPORT",
+            "========================================",
+            "",
+            "Student: " + studentName.value.trim(),
+            "Lesson: " + lessonTitle,
+            "Identifier: " + lessonIdentifier,
+            "Report Generated: " + new Date().toLocaleString(),
+            "Sections Completed: " + completed.size +
+                " of " + sections.length,
+            ""
+        ];
+
+        sections.forEach((section, index) => {
+            const title =
+                section.querySelector(".section-title")?.textContent.trim()
+                || "Section " + (index + 1);
+
+            lines.push("----------------------------------------");
+            lines.push((index + 1) + ". " + title);
+            lines.push("");
+
+            section.querySelectorAll("[data-response]").forEach(field => {
+
+                if (field.type === "radio" && !field.checked) return;
+
+                const label =
+                    field.dataset.label ||
+                    field.name ||
+                    field.id ||
+                    "Response";
+
+                let answer = field.value.trim();
+
+                if (field.type === "checkbox") {
+                    answer = field.checked ? "Yes" : "No";
+                }
+
+                lines.push(label + ":");
+                lines.push(answer || "Not answered");
+                lines.push("");
+            });
+        });
+
+        lines.push("END OF STUDENT RESPONSE REPORT");
+        lines.push("LEARN • APPLY • ACHIEVE");
+
+        if (reportOutput) {
+            reportOutput.value = lines.join("\n");
+        }
+
+        if (copyButton) copyButton.disabled = false;
+
+        saveDraft();
+    }
+
+    if (generateButton) {
+        generateButton.addEventListener("click", generateReport);
+    }
+
+    /* 09. Copy Report for Canvas Submission */
+
+    if (copyButton) {
+        copyButton.addEventListener("click", async () => {
+            if (!reportOutput || !reportOutput.value) return;
+
+            try {
+                await navigator.clipboard.writeText(
+                    reportOutput.value
+                );
+
+                alert(
+                    "Report copied. Paste it into your Canvas assignment."
+                );
+
+            } catch (error) {
+                reportOutput.focus();
+                reportOutput.select();
+
+                alert(
+                    "Press Ctrl+C or Command+C to copy your selected report."
+                );
+            }
+        });
+    }
+
+    /* 10. Reset Lesson */
+
+    if (resetButton) {
+        resetButton.addEventListener("click", () => {
+
+            const confirmed = confirm(
+                "Reset this lesson? All current responses will be erased."
+            );
+
+            if (!confirmed) return;
+
+            fields.forEach(field => {
+                if (
+                    field.type === "checkbox" ||
+                    field.type === "radio"
+                ) {
+                    field.checked = false;
+                } else {
+                    field.value = "";
+                }
+
+                field.classList.remove("invalid-response");
+            });
+
+            if (studentName) studentName.value = "";
+
+            document.querySelectorAll(".feedback").forEach(feedback => {
+                feedback.textContent = "";
+                feedback.hidden = true;
+            });
+
+            completed.clear();
+            clearReport();
+
+            try {
+                sessionStorage.removeItem(storageKey);
+            } catch (error) {
+                // Continue resetting if storage is unavailable.
+            }
+
+            updateProgress();
+            openSection(0);
+
+            if (saveStatus) {
+                saveStatus.textContent = "Lesson reset.";
+            }
+
+            window.scrollTo(0, 0);
+        });
+    }
+/* 10A. Finish Lesson and Clear Responses */
+
+const submissionPanel = document.querySelector(".submission-panel");
+
+if (submissionPanel && resetButton) {
+
+    const finishPanel = document.createElement("div");
+
+    finishPanel.className = "instructions";
+    finishPanel.style.marginTop = "25px";
+
+    finishPanel.innerHTML = `
+        <h3>Finish Your Lesson</h3>
+
+        <p>After submitting your student response report
+        in Canvas, confirm your submission below.</p>
+
+        <label style="display:flex; align-items:flex-start;
+                      gap:10px; font-weight:normal;">
+
+            <input type="checkbox"
+                   id="confirm-canvas-submission"
+                   style="margin-top:6px;">
+
+            <span>I have successfully submitted my
+            assignment in Canvas.</span>
+
+        </label>
+
+        <button type="button"
+                id="finish-lesson"
+                class="btn btn-success btn-full"
+                disabled>
+
+            Finish Lesson and Clear Responses
+
+        </button>
+
+        <p id="finish-status"
+           role="status"
+           aria-live="polite"></p>
+    `;
+
+    submissionPanel.appendChild(finishPanel);
+
+    const confirmation = document.getElementById(
+        "confirm-canvas-submission"
+    );
+
+    const finishButton = document.getElementById(
+        "finish-lesson"
+    );
+
+    const finishStatus = document.getElementById(
+        "finish-status"
+    );
+
+    function updateFinishButton() {
+        finishButton.disabled =
+            !confirmation.checked ||
+            completed.size !== sections.length ||
+            !reportOutput ||
+            !reportOutput.value.trim();
+    }
+
+    confirmation.addEventListener(
+        "change", updateFinishButton
+    );
+
+    if (generateButton) {
+        generateButton.addEventListener(
+            "click", updateFinishButton
+        );
+    }
+
+    fields.forEach(field => {
+        field.addEventListener("input", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+
+        field.addEventListener("change", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+    });
+
+    if (studentName) {
+        studentName.addEventListener("input", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+    }
+
+    resetButton.addEventListener("click", () => {
+        confirmation.checked = false;
+        finishStatus.textContent = "";
+        updateFinishButton();
+    });
+
+    finishButton.addEventListener("click", () => {
+
+        if (finishButton.disabled) return;
+
+        const confirmed = confirm(
+            "Have you successfully submitted your report " +
+            "in Canvas? Your lesson responses will now " +
+            "be permanently cleared from this session."
+        );
+
+        if (!confirmed) return;
+
+        fields.forEach(field => {
+
+            if (
+                field.type === "checkbox" ||
+                field.type === "radio"
+            ) {
+                field.checked = false;
+            } else {
+                field.value = "";
+            }
+
+            field.classList.remove("invalid-response");
+        });
+
+        if (studentName) studentName.value = "";
+
+        document.querySelectorAll(".feedback")
+            .forEach(feedback => {
+                feedback.textContent = "";
+                feedback.hidden = true;
+            });
+
+        completed.clear();
+        clearReport();
+
+        try {
+            sessionStorage.removeItem(storageKey);
+        } catch (error) {
+            // Continue clearing visible responses.
+        }
+
+        confirmation.checked = false;
+
+        updateProgress();
+        updateFinishButton();
+        openSection(-1);
+
+        if (saveStatus) {
+            saveStatus.textContent = "Lesson responses cleared.";
+        }
+
+        finishStatus.className =
+            "feedback feedback-success";
+
+        finishStatus.textContent =
+            "Lesson finished. Your responses have been " +
+            "cleared. You may proceed to your next " +
+            "Canvas activity.";
+    });
+}
+
+    /* 11. Initialize Lesson */
+
+    restoreDraft();
+    clearReport();
+    updateProgress();
+
+    const firstIncomplete = sections.findIndex(
+        (section, index) => !completed.has(index)
+    );
+
+    openSection(firstIncomplete);
+
+});
+
+/* END OF MASTER INTERACTIVE LESSON ENGINE */
+</script><script defer src="../../../assets/js/lesson.js" onerror="var fallback=document.createElement('script');fallback.textContent=document.getElementById('ncctc-engine-fallback').textContent;document.head.appendChild(fallback);"></script></head><body><div class="lesson-container"><header class="lesson-header"><p class="school-name">Noxubee County Career &amp; Technical Center</p><p class="course-name">Business, Marketing &amp; Finance I</p><hr class="gold-divider"><h1 class="lesson-title">The Global Business Environment</h1><p class="lesson-identifier">Module 24 | Day 04</p><p class="lesson-duration">45 Minutes • Practical Application • 25 Daily Points</p></header><main class="lesson-content"><noscript>JavaScript is required to complete this lesson. Contact your instructor.</noscript><div class="essential-question"><strong>Essential Question</strong><p>How can businesses use evidence about global economic conditions to make responsible choices about limited resources?</p></div><div class="learning-objectives"><strong>Learning Objectives</strong><p>Describe the global business environment; compare hypothetical supplier offers using cost and time constraints; explain how economic systems and quality-of-life evidence relate to business decisions; and prepare evidence for the Venture Blueprint.</p></div><div class="student-information"><label for="student-name">Student Name</label><input autocomplete="off" id="student-name" required="" type="text"><p class="save-status" id="save-status" role="status">Draft saving is limited to this browser session. On a shared computer, select Finish Lesson and Clear Responses after confirming submission in Canvas, then close the tab when finished.</p></div><div class="progress-container"><div class="progress-heading"><span>Lesson Progress</span><span id="progress-text">0%</span></div><div class="progress-track"><div aria-label="Lesson completion" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="progress-fill" id="progress-fill" role="progressbar"></div></div></div><section class="lesson-section"><button aria-controls="section-1" aria-expanded="true" class="section-header" type="button"><span class="section-number">01</span><span class="section-heading"><span class="section-title">Bell Ringer</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-1"><p>The Business Lab needs 10 blank name badges for a hypothetical event. Supplier A offers each badge for $9, plus a $15 delivery charge. Supplier B offers each badge for $7, plus a $30 delivery charge. The budget is $110. Both offers meet the required quality.</p><div class="table-wrapper"><table><caption>Hypothetical badge offers</caption><thead><tr><th scope="col">Supplier</th><th scope="col">Price per badge</th><th scope="col">Delivery charge</th></tr></thead><tbody><tr><td>A</td><td>$9</td><td>$15</td></tr><tr><td>B</td><td>$7</td><td>$30</td></tr></tbody></table></div><div class="response-group"><label for="bell">Calculate the total cost of each order. How much of the $110 budget would remain with each supplier? Which is less expensive after delivery is included? Explain why comparing only the price per badge could lead to a poor allocation decision.</label><textarea data-label="Calculate the total cost of each order. How much of the $110 budget would remain with each supplier? Which is less expensive after delivery is included? Explain why comparing only the price per badge could lead to a poor allocation decision." data-response="" id="bell" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-2" aria-expanded="false" class="section-header" type="button"><span class="section-number">02</span><span class="section-heading"><span class="section-title">Know and Want to Know</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-2" hidden=""><div class="response-group"><label for="know">What do you already know about why businesses compare suppliers instead of buying the first product they find?</label><textarea data-label="What do you already know about why businesses compare suppliers instead of buying the first product they find?" data-response="" id="know" required></textarea></div><div class="response-group"><label for="want">What would you like to learn about how economic conditions, resource availability, or trade affect global business decisions?</label><textarea data-label="What would you like to learn about how economic conditions, resource availability, or trade affect global business decisions?" data-response="" id="want" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-3" aria-expanded="false" class="section-header" type="button"><span class="section-number">03</span><span class="section-heading"><span class="section-title">Reading and Vocabulary</span><span class="section-duration">9 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-3" hidden=""><div class="instructions"><strong>Practical application</strong><p>Use what you learned about resource allocation, economic freedom, and quality of life to complete the supplier challenge. All supplier offers are classroom examples, not approved purchases.</p></div><p>During this week, you examined how different economic systems organize choices by individuals and groups. You also compared economic freedom scores and separate indicators of quality of life. Businesses can use this information as a starting point, then investigate the actual conditions affecting their resources, costs, customers, and workers.</p><div class="table-wrapper"><table><caption>Key vocabulary</caption><thead><tr><th scope="col">Term</th><th scope="col">Meaning</th><th scope="col">Business Lab example</th></tr></thead><tbody><tr><td>Global business environment</td><td>The economic, social, and rule-based conditions affecting businesses across countries.</td><td>Researching the conditions that could affect obtaining equipment or delivering digital services.</td></tr><tr><td>Supplier</td><td>A person or business that provides a good or service to another business.</td><td>A company providing blank badge materials.</td></tr><tr><td>Domestic supplier</td><td>A supplier located within the same country as the buyer.</td><td>A U.S. venture buys supplies from another U.S. business.</td></tr><tr><td>International supplier</td><td>A supplier located in another country.</td><td>A venture compares an offer from outside the United States.</td></tr><tr><td>Total purchase cost</td><td>The cost of the goods plus charges required to obtain them.</td><td>Item cost plus delivery and any applicable fees.</td></tr><tr><td>Lead time</td><td>Time from placing an order until the goods or services are received.</td><td>An order is expected to arrive seven days after it is placed.</td></tr><tr><td>Constraint</td><td>A limit that affects what choices are possible.</td><td>A $220 budget and an eight-day delivery deadline.</td></tr><tr><td>Feasible choice</td><td>An option that meets the stated requirements.</td><td>An offer costs no more than the budget and arrives on time.</td></tr></tbody></table></div><h3>Consider more than price</h3><p>Individuals and businesses may compare offers, select suppliers, and decide how to use their budgets. Collective decisions, such as school purchasing rules, public infrastructure, and trade policies, can influence the choices available. A business may need to balance cost, timing, product quality, reliability, and responsible use of resources.</p><div class="guided-example"><strong>Worked example – comparing a total purchase cost</strong><p>Suppose a fictional supplier offers 20 items at $5 each plus $15 delivery and a $10 additional fee. The total purchase cost is (20 × $5) + $15 + $10 = $125. A $130 budget leaves $5. If the goods arrive after the required event, the offer does not meet the timeline even though it meets the budget.</p><ul><li>Total purchase cost = quantity × unit price + delivery cost + additional fee.</li><li>Remaining budget = available budget − total purchase cost.</li><li>A feasible option must meet all stated constraints.</li></ul></div><div class="response-group"><label for="reading">Describe one individual business decision and one collective rule or decision that could affect a venture’s access to supplies. Explain why an offer that costs less may still be a poor choice if it does not meet a business requirement.</label><textarea data-label="Describe one individual business decision and one collective rule or decision that could affect a venture’s access to supplies. Explain why an offer that costs less may still be a poor choice if it does not meet a business requirement." data-response="" id="reading" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-4" aria-expanded="false" class="section-header" type="button"><span class="section-number">04</span><span class="section-heading"><span class="section-title">Global Supplier Decision Simulator</span><span class="section-duration">12 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-4" hidden=""><p>The Business Lab needs exactly 24 sets of materials for a hypothetical project. Assume all three offers meet the same product quality and quantity requirements. The base budget is $220, and the materials must arrive within eight days. Costs and delivery times are illustrative; the example suppliers are not real businesses or country-specific predictions.</p><div class="table-wrapper"><table><caption>Hypothetical offers for 24 material sets</caption><thead><tr><th scope="col">Supplier</th><th scope="col">Price per set</th><th scope="col">Delivery cost</th><th scope="col">Additional fee</th><th scope="col">Base lead time</th></tr></thead><tbody><tr><td>A – Domestic</td><td>$8</td><td>$20</td><td>$0</td><td>5 days</td></tr><tr><td>B – International</td><td>$6</td><td>$30</td><td>$20</td><td>12 days</td></tr><tr><td>C – International</td><td>$7</td><td>$25</td><td>$15</td><td>7 days</td></tr></tbody></table></div><div class="organizer-card"><h3>Global Supplier Decision Simulator</h3><label for="scenario">Select an operating condition</label><select data-label="Final selected operating condition" data-response="" id="scenario" required><option value="">Choose one</option><option value="base">Base: $220 budget, 8-day deadline</option><option value="delay">International delivery delay: 4 extra days, $220 budget</option><option value="budget">Reduced budget: $200, original delivery times</option></select><label for="supplier">Select a supplier</label><select data-label="Final selected supplier" data-response="" id="supplier" required><option value="">Choose one</option><option value="A">A – Domestic</option><option value="B">B – International</option><option value="C">C – International</option></select><div class="table-wrapper"><table><caption>Selected planning outcome</caption><thead><tr><th scope="col">Budget</th><th scope="col">Total cost</th><th scope="col">Budget remaining</th><th scope="col">Lead time</th><th scope="col">Meets requirements?</th></tr></thead><tbody><tr><td id="sim-budget">—</td><td id="sim-cost">—</td><td id="sim-remaining">—</td><td id="sim-time">—</td><td id="sim-feasible">—</td></tr></tbody></table></div><p id="sim-feedback" role="status" aria-live="polite">Choose a condition and supplier to see the outcome.</p></div><p>Compare total costs, budget remaining, and lead times. For the delay condition, add four days only to international offers. For the reduced budget, use the original lead times and $200 instead of $220. The eight-day deadline remains the same for each condition. You can also calculate the results by hand using the reference table.</p><div class="response-group"><label for="base-comparison">Test A, B, and C under the base condition. Record the total cost, remaining budget, lead time, and whether each meets both constraints. Show one total-cost calculation. Which is the least expensive feasible offer?</label><textarea data-label="Test A, B, and C under the base condition. Record the total cost, remaining budget, lead time, and whether each meets both constraints. Show one total-cost calculation. Which is the least expensive feasible offer?" data-response="" id="base-comparison" required></textarea></div><div class="response-group"><label for="changed-conditions">Test the three offers under the international delivery delay and the reduced budget conditions. State which suppliers, if any, meet both constraints in each condition. Explain one reasonable next step if no offer meets both requirements. Do not change the requirements or commit to a purchase without approval.</label><textarea data-label="Test the three offers under the international delivery delay and the reduced budget conditions. State which suppliers, if any, meet both constraints in each condition. Explain one reasonable next step if no offer meets both requirements. Do not change the requirements or commit to a purchase without approval." data-response="" id="changed-conditions" required></textarea></div><div class="response-group"><label for="recommendation">Recommend a supplier under the base condition and explain one trade-off related to cost, timing, or reliability. Describe how your choice might change if international delivery is delayed. Leave your recommended supplier and its condition selected so they appear in your report.</label><textarea data-label="Recommend a supplier under the base condition and explain one trade-off related to cost, timing, or reliability. Describe how your choice might change if international delivery is delayed. Leave your recommended supplier and its condition selected so they appear in your report." data-response="" id="recommendation" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-5" aria-expanded="false" class="section-header" type="button"><span class="section-number">05</span><span class="section-heading"><span class="section-title">Mid-Lesson Check-In</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-5" hidden=""><fieldset data-question=""><legend>A business needs 10 items at $8 each, with a $20 delivery fee. What is the total purchase cost?</legend><label><input data-correct="false" data-label="A business needs 10 items at $8 each, with a $20 delivery fee. What is the total purchase cost?" data-response="" id="q1-0" name="q1" required type="radio" value="$80"> $80</label><label><input data-correct="true" data-label="A business needs 10 items at $8 each, with a $20 delivery fee. What is the total purchase cost?" data-response="" id="q1-1" name="q1" required type="radio" value="$100"> $100</label><label><input data-correct="false" data-label="A business needs 10 items at $8 each, with a $20 delivery fee. What is the total purchase cost?" data-response="" id="q1-2" name="q1" required type="radio" value="$28"> $28</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><fieldset data-question=""><legend>An offer costs $150, but delivery will take ten days. The budget is $160 and the deadline is eight days. Does the offer meet the requirements?</legend><label><input data-correct="true" data-label="An offer costs $150, but delivery will take ten days. The budget is $160 and the deadline is eight days. Does the offer meet the requirements?" data-response="" id="q2-0" name="q2" required type="radio" value="No, it meets the budget but misses the deadline."> No, it meets the budget but misses the deadline.</label><label><input data-correct="false" data-label="An offer costs $150, but delivery will take ten days. The budget is $160 and the deadline is eight days. Does the offer meet the requirements?" data-response="" id="q2-1" name="q2" required type="radio" value="Yes, because it costs less than the budget."> Yes, because it costs less than the budget.</label><label><input data-correct="false" data-label="An offer costs $150, but delivery will take ten days. The budget is $160 and the deadline is eight days. Does the offer meet the requirements?" data-response="" id="q2-2" name="q2" required type="radio" value="Yes, because a deadline never matters."> Yes, because a deadline never matters.</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><fieldset data-question=""><legend>Why should a business research actual supplier conditions rather than relying only on a country’s economic freedom score?</legend><label><input data-correct="false" data-label="Why should a business research actual supplier conditions rather than relying only on a country’s economic freedom score?" data-response="" id="q3-0" name="q3" required type="radio" value="The score always guarantees timely delivery."> The score always guarantees timely delivery.</label><label><input data-correct="false" data-label="Why should a business research actual supplier conditions rather than relying only on a country’s economic freedom score?" data-response="" id="q3-1" name="q3" required type="radio" value="The score tells the exact cost of every product."> The score tells the exact cost of every product.</label><label><input data-correct="true" data-label="Why should a business research actual supplier conditions rather than relying only on a country’s economic freedom score?" data-response="" id="q3-2" name="q3" required type="radio" value="The score summarizes broad economic conditions, not the details of a specific offer."> The score summarizes broad economic conditions, not the details of a specific offer.</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-6" aria-expanded="false" class="section-header" type="button"><span class="section-number">06</span><span class="section-heading"><span class="section-title">Evidence-Based Global Business Decisions</span><span class="section-duration">8 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-6" hidden=""><p>Review the fixed snapshots used in Days 02 and 03. These selected indicators are published data, not supplier information. Do not associate the fictional suppliers in the simulator with these countries.</p><div class="table-wrapper"><table><caption>Evidence from prior lessons</caption><thead><tr><th scope="col">Indicator (edition or data year)</th><th scope="col">United States</th><th scope="col">Canada</th><th scope="col">Mexico</th></tr></thead><tbody><tr><td>Economic freedom score (2026 Index; 0–100)</td><td>72.8</td><td>75.6</td><td>59.8</td></tr><tr><td>Safely managed sanitation (2024; % of population)</td><td>97</td><td>81</td><td>63</td></tr><tr><td>Mean years of schooling (2023 UNDP column*; years)</td><td>13.9</td><td>13.9</td><td>9.3</td></tr><tr><td>Life expectancy at birth (2023; years)</td><td>79.3</td><td>82.6</td><td>75.1</td></tr><tr><td>Intentional homicide rate (2023; per 100,000 people, rounded)</td><td>5.8</td><td>2.0</td><td>24.9</td></tr></tbody></table></div><p><strong>Source record:</strong> <a href="https://static.heritage.org/index/pdf/2026/2026_indexofeconomicfreedom.pdf" target="_blank" rel="noopener">The Heritage Foundation, 2026 Index of Economic Freedom</a>; <a href="https://data.worldbank.org/?locations=CA-US-MX" target="_blank" rel="noopener">World Bank, World Development Indicators</a>; <a href="https://hdr.undp.org/sites/default/files/2025_HDR/HDR25_Statistical_Annex_HDI_Table.pdf" target="_blank" rel="noopener">UNDP, Human Development Report 2025, Statistical Annex, Table 1</a>. Source check: December 20, 2026. *The schooling values appear in UNDP’s 2023 reporting column; some underlying values may use the latest available data or estimates. Sanitation is a housing-related proxy, not a complete housing measure.</p><div class="response-group"><label for="evidence">Choose Canada or Mexico and compare its economic freedom score and two quality-of-life indicators with the U.S. Record the data year or edition and units. Explain one way an individual decision and one collective decision could influence resource allocation. Do not claim the index score caused the observed conditions.</label><textarea data-label="Choose Canada or Mexico and compare its economic freedom score and two quality-of-life indicators with the U.S. Record the data year or edition and units. Explain one way an individual decision and one collective decision could influence resource allocation. Do not claim the index score caused the observed conditions." data-response="" id="evidence" required></textarea></div><div class="response-group"><label for="limitation">Explain one possible business opportunity or challenge that you would investigate using such information. Identify at least one additional source or type of country-specific evidence about actual resources, business conditions, or quality of life that you would need before making a recommendation.</label><textarea data-label="Explain one possible business opportunity or challenge that you would investigate using such information. Identify at least one additional source or type of country-specific evidence about actual resources, business conditions, or quality of life that you would need before making a recommendation." data-response="" id="limitation" required></textarea></div><p class="learning-note">A published score, a national average, and a specific business offer answer different questions. Use credible evidence and explain its limitations. Do not assume all people or businesses in a country have the same experience.</p><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-7" aria-expanded="false" class="section-header" type="button"><span class="section-number">07</span><span class="section-heading"><span class="section-title">Business Laboratory Connection</span><span class="section-duration">4 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-7" hidden=""><p>Continue your approved 20-slide Venture Blueprint. The Enterprise Challenge will expand it to 24 slides. Keep previously approved Slides 01–19; move and update the references on Slide 24.</p><ul><li>Slide 20 – Global Economic Systems Analysis</li><li>Slide 21 – Resource Allocation and Availability</li><li>Slide 22 – Economic Freedom and Quality of Life</li><li>Slide 23 – Global Business Opportunities and Challenges</li><li>Slide 24 – Updated References</li></ul><div class="response-group"><label for="venture">Name your existing venture and research country. Identify one business resource, one possible opportunity, and one possible challenge. Explain what individual and collective choices could affect that resource. Identify one verified source or next research step for Slide 23, and distinguish verified evidence from assumptions.</label><textarea data-label="Name your existing venture and research country. Identify one business resource, one possible opportunity, and one possible challenge. Explain what individual and collective choices could affect that resource. Identify one verified source or next research step for Slide 23, and distinguish verified evidence from assumptions." data-response="" id="venture" required></textarea></div><p>Use your response to refine the instructor-approved project. Your final presentation must compare the selected country with the United States, include separate evidence on housing conditions, education, health, and safety, and address all four new content slides. This is educational planning only; no purchases, sales, sponsorships, contracts, international transactions, or customer commitments are authorized.</p><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-8" aria-expanded="false" class="section-header" type="button"><span class="section-number">08</span><span class="section-heading"><span class="section-title">End-of-Lesson Knowledge Check</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-8" hidden=""><fieldset data-question=""><legend>A supplier meets a business’s delivery deadline but costs more than the approved budget. What should the business do?</legend><label><input data-correct="false" data-label="A supplier meets a business’s delivery deadline but costs more than the approved budget. What should the business do?" data-response="" id="q4-0" name="q4" required type="radio" value="Purchase the supplies without requesting approval."> Purchase the supplies without requesting approval.</label><label><input data-correct="false" data-label="A supplier meets a business’s delivery deadline but costs more than the approved budget. What should the business do?" data-response="" id="q4-1" name="q4" required type="radio" value="Pretend the extra costs do not exist."> Pretend the extra costs do not exist.</label><label><input data-correct="true" data-label="A supplier meets a business’s delivery deadline but costs more than the approved budget. What should the business do?" data-response="" id="q4-2" name="q4" required type="radio" value="Identify the constraint, seek alternatives or instructor approval, and avoid an unauthorized purchase."> Identify the constraint, seek alternatives or instructor approval, and avoid an unauthorized purchase.</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><div class="response-group"><label for="exit">Explain why comparing costs, available resources, country evidence, and business requirements helps people make better allocation choices. Identify one topic you will review before tomorrow’s competency test.</label><textarea data-label="Explain why comparing costs, available resources, country evidence, and business requirements helps people make better allocation choices. Identify one topic you will review before tomorrow’s competency test." data-response="" id="exit" required></textarea></div><div class="learning-note"><strong>Prepare for Friday, February 12</strong><ul><li>Weekly Learning and Study Guide opens today at 4:00 p.m. and closes tomorrow at 10:00 a.m. Central Time. It is ungraded and unavailable during the test.</li><li>Unit 03 Competency 5 Test: Friday during class, instructor-proctored, 25 questions, 100 points, 45 minutes, one attempt. Closed-book; no notes, unauthorized resources, or assistance.</li><li>Enterprise Challenge and optional Innovation Exchange collaboration close Friday at 11:59 p.m. Central Time.</li><li>Module 23 routine makeup period has ended. Speak with your instructor if an approved exception applies. Module 24 makeup test is planned for Tuesday, February 16; late daily work closes Wednesday, February 17, at 11:59 p.m.</li></ul></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="submission-panel"><h2>Lesson Submission</h2><p>Complete all eight sections. Generate and copy your report, paste it into the Canvas assignment text entry, and submit. Verify successful submission in Canvas, then select Finish Lesson and Clear Responses below. Do not clear your responses before submitting.</p><div class="button-group"><button class="btn btn-primary" disabled id="generate-report" type="button">Generate Report</button><button class="btn btn-success" disabled id="copy-report" type="button">Copy Report</button></div><label for="report-output">Student Response Report</label><textarea class="report-output" id="report-output" readonly></textarea><button class="btn btn-reset btn-full" id="reset-lesson" type="button">Reset Lesson</button></section></main><footer class="lesson-footer"><p class="footer-motto">LEARN • APPLY • ACHIEVE</p><p class="footer-program">NCCTC Innovation and Multimedia Business Laboratory</p><p>Business, Marketing &amp; Finance I</p></footer></div><script>
+/* Module 24 Day 04 — supplier comparison, hypothetical costs and constraints. */
+(function(){
+"use strict";
+const offers=Object.freeze({A:{unit:8,delivery:20,fee:0,time:5,international:false},B:{unit:6,delivery:30,fee:20,time:12,international:true},C:{unit:7,delivery:25,fee:15,time:7,international:true}});
+const scenarios=["base","delay","budget"];
+function attach(){
+const scenario=document.getElementById("scenario"),supplier=document.getElementById("supplier");
+if(!scenario||!supplier)return;
+const byId=id=>document.getElementById(id),put=(id,v)=>{byId(id).textContent=v;};
+const fmt=n=>(n<0?"−$":"$")+Math.abs(n).toFixed(2);
+function update(){
+if(!scenarios.includes(scenario.value)||!Object.prototype.hasOwnProperty.call(offers,supplier.value)){
+["sim-budget","sim-cost","sim-remaining","sim-time","sim-feasible"].forEach(id=>put(id,"—"));put("sim-feedback","Choose a condition and supplier to see the outcome.");return;
+}
+const o=offers[supplier.value],budget=scenario.value==="budget"?200:220,cost=24*o.unit+o.delivery+o.fee,remaining=budget-cost,time=o.time+(scenario.value==="delay"&&o.international?4:0),withinBudget=remaining>=0,onTime=time<=8,feasible=withinBudget&&onTime;
+put("sim-budget",fmt(budget));put("sim-cost",fmt(cost));put("sim-remaining",fmt(remaining));put("sim-time",time+" days");put("sim-feasible",feasible?"Yes":"No");
+const notes=[];
+if(!withinBudget)notes.push("exceeds budget by "+fmt(-remaining));
+if(!onTime)notes.push("misses the deadline by "+(time-8)+" day"+(time-8===1?"":"s"));
+put("sim-feedback",feasible?"This offer meets the stated budget and delivery requirements. Verify real conditions before making any purchase.":"This offer "+notes.join(" and ")+". Consider alternatives or seek instructor approval.");
+}
+[scenario,supplier].forEach(el=>{el.addEventListener("input",update);el.addEventListener("change",update);});
+["reset-lesson","finish-lesson"].forEach(id=>{const el=byId(id);if(el)el.addEventListener("click",()=>setTimeout(update,0));});
+update();
+}
+window.addEventListener("load",attach);
+}());
+</script></body></html>
