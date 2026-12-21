@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<!-- NCCTC Module 23 Day 04 | Version 1.0.0 | 2025 Mississippi Business, Marketing and Finance curriculum, Unit 03 Competency 4, DOK 4 (scaffolded practical application). Source design: approved Module 23 Day 03; shared lesson.css v1.0.0 and lesson.js v1.1.0. Dormant offline fallbacks mirror shared assets. --><!-- Source record: 2025 MDE Business, Marketing, and Finance, Unit 03 Competency 4; approved Module 23 Days 01–03 and Innovation Exchange. Original instructional scenario, prices, demand forecasts, and costs are hypothetical. --><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1" name="viewport"><title>BMF I | Module 23 | The Business Pricing Challenge</title><style id="ncctc-style-fallback" media="not all">/* ==================================================
+   NCCTC MASTER INTERACTIVE LESSON STYLESHEET
+   Business, Marketing & Finance
+   Version: 1.0.0
+   ================================================== */
+
+/* 01. Institutional Branding */
+
+:root {
+    --navy: #040F26;
+    --gold: #BE902F;
+    --royal-blue: #2457A7;
+    --light-blue: #EAF0F6;
+    --light-gold: #F8F5ED;
+    --platinum: #D5DBE2;
+    --white: #FFFFFF;
+    --background: #F2F4F6;
+    --text: #222222;
+    --success: #287A45;
+    --error: #B42318;
+    --radius: 8px;
+}
+
+/* 02. Global Layout */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 16px;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.lesson-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+/* 03. Institutional Header */
+
+.lesson-header {
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 30px 20px;
+    border-bottom: 5px solid var(--gold);
+}
+
+.school-name {
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.course-name {
+    font-size: 22px;
+    margin: 12px 0;
+}
+
+.lesson-title {
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.lesson-identifier {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.lesson-duration {
+    font-size: 14px;
+}
+
+.gold-divider {
+    border: 0;
+    border-top: 2px solid var(--gold);
+    margin: 20px auto;
+    width: 85%;
+}
+
+/* 04. Main Lesson Content */
+
+.lesson-content {
+    padding: 25px;
+}
+
+h2 {
+    color: var(--navy);
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 8px;
+}
+
+h3, h4 {
+    color: var(--navy);
+}
+
+/* 05. Instructional Panels */
+
+.essential-question,
+.learning-objectives,
+.instructor-checkpoint {
+    background: var(--light-gold);
+    border-left: 5px solid var(--gold);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+.instructions,
+.learning-note,
+.guided-example {
+    background: var(--light-blue);
+    border-left: 5px solid var(--royal-blue);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+/* 06. Student Information */
+
+.student-information {
+    padding: 20px;
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 6px;
+}
+
+/* 07. Progress Indicator */
+
+.progress-container {
+    margin: 20px 0 25px;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    background: var(--platinum);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--gold);
+    transition: width 0.3s ease;
+}
+
+/* 08. Expandable Lesson Sections */
+
+.lesson-section {
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 18px;
+    background: var(--white);
+    color: var(--navy);
+    text-align: left;
+    border: 0;
+    cursor: pointer;
+}
+
+.section-header:hover {
+    background: var(--light-blue);
+}
+
+.section-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background: var(--navy);
+    color: var(--gold);
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+.section-heading {
+    flex: 1;
+}
+
+.section-title {
+    display: block;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.section-duration {
+    display: block;
+    color: #555555;
+    font-size: 13px;
+}
+
+.section-content {
+    padding: 20px;
+    border-top: 1px solid var(--platinum);
+}
+
+.section-content[hidden] {
+    display: none;
+}
+
+.lesson-section.completed {
+    border-color: var(--success);
+}
+
+.lesson-section.completed .section-number {
+    background: var(--success);
+    color: var(--white);
+}
+
+/* 09. Student Response Fields */
+
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #929CAA;
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 16px;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: var(--royal-blue);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid var(--royal-blue);
+    outline-offset: 2px;
+}
+
+.response-group {
+    margin-bottom: 20px;
+}
+
+/* 10. Vocabulary and Graphic Organizers */
+
+.vocabulary-card,
+.organizer-card {
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin: 15px 0;
+}
+
+.vocabulary-term {
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.organizer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+/* 11. Instructional Tables */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th {
+    background: var(--navy);
+    color: var(--white);
+    text-align: left;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid var(--platinum);
+    vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+    background: var(--background);
+}
+
+/* 12. Instructional Videos */
+
+.video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--navy);
+    overflow: hidden;
+    border-radius: var(--radius);
+    margin: 20px 0;
+}
+
+.video-container iframe,
+.video-container video {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* 13. Buttons and Navigation */
+
+button {
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-primary {
+    background: var(--royal-blue);
+    color: var(--white);
+}
+
+.btn-secondary {
+    background: var(--white);
+    color: var(--navy);
+    border-color: var(--navy);
+}
+
+.btn-success {
+    background: var(--success);
+    color: var(--white);
+}
+
+.btn-reset {
+    background: var(--white);
+    color: var(--error);
+    border-color: var(--error);
+}
+
+.btn-full {
+    width: 100%;
+    margin-top: 12px;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--royal-blue);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+/* 14. Feedback and Validation */
+
+.feedback {
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 6px;
+}
+
+.feedback-success {
+    background: #E8F5EC;
+    color: var(--success);
+    border-left: 4px solid var(--success);
+}
+
+.feedback-error {
+    background: #FDECEC;
+    color: var(--error);
+    border-left: 4px solid var(--error);
+}
+
+.invalid-response {
+    border: 2px solid var(--error) !important;
+}
+
+/* 15. Lesson Submission */
+
+.submission-panel {
+    background: var(--light-gold);
+    padding: 25px;
+    border: 1px solid var(--platinum);
+    border-top: 4px solid var(--gold);
+    border-radius: var(--radius);
+    margin-top: 30px;
+}
+
+.report-output {
+    min-height: 250px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: var(--white);
+}
+
+.save-status {
+    font-size: 13px;
+    color: #555555;
+}
+
+/* 16. Institutional Footer */
+
+.lesson-footer {
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 25px 15px;
+    border-top: 5px solid var(--gold);
+}
+
+.footer-motto {
+    color: var(--gold);
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.footer-program {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+/* 17. Responsive Design */
+
+@media (max-width: 600px) {
+    body {
+        padding: 5px;
+    }
+
+    .lesson-content {
+        padding: 15px;
+    }
+
+    .lesson-title {
+        font-size: 25px;
+    }
+
+    .course-name {
+        font-size: 19px;
+    }
+
+    .section-header {
+        padding: 12px;
+    }
+
+    .section-content {
+        padding: 15px;
+    }
+
+    .organizer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .button-group .btn {
+        width: 100%;
+    }
+}
+
+/* 18. Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* END OF MASTER LESSON STYLESHEET */
+</style><link href="../../../assets/css/lesson.css" rel="stylesheet" onerror="document.getElementById('ncctc-style-fallback').media='all'"><script id="ncctc-engine-fallback" type="text/plain">/* ==================================================
+   NCCTC MASTER INTERACTIVE LESSON ENGINE
+   Business, Marketing & Finance
+   Version: 1.1.0
+   ================================================== */
+
+"use strict";
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const sections = Array.from(
+        document.querySelectorAll(".lesson-section")
+    );
+
+    if (!sections.length) return;
+
+    const studentName = document.getElementById("student-name");
+    const progressFill = document.getElementById("progress-fill");
+    const progressText = document.getElementById("progress-text");
+    const reportOutput = document.getElementById("report-output");
+    const generateButton = document.getElementById("generate-report");
+    const copyButton = document.getElementById("copy-report");
+    const resetButton = document.getElementById("reset-lesson");
+    const saveStatus = document.getElementById("save-status");
+
+    const storageKey = "NCCTC-LESSON:" + window.location.pathname;
+
+    const completed = new Set();
+
+    const fields = Array.from(
+        document.querySelectorAll("[data-response]")
+    );
+
+    /* 01. Expandable Lesson Sections */
+
+    function openSection(index) {
+        sections.forEach((section, i) => {
+            const content = section.querySelector(".section-content");
+            const header = section.querySelector(".section-header");
+            const isOpen = i === index;
+
+            if (content) content.hidden = !isOpen;
+
+            if (header) {
+                header.setAttribute("aria-expanded", String(isOpen));
+            }
+        });
+    }
+
+    sections.forEach((section, index) => {
+        const header = section.querySelector(".section-header");
+
+        if (header) {
+            header.addEventListener("click", () => {
+                const content = section.querySelector(".section-content");
+                if (content) {
+                    openSection(content.hidden ? index : -1);
+                }
+            });
+        }
+    });
+
+    /* 02. Response Validation */
+
+    function hasResponse(field) {
+        if (field.type === "checkbox") {
+            return field.checked;
+        }
+
+        if (field.type === "radio") {
+            return fields.some(item =>
+                item.type === "radio" &&
+                item.name === field.name &&
+                item.checked
+            );
+        }
+
+        return String(field.value).trim().length > 0 &&
+               field.checkValidity();
+    }
+
+    function validateSection(section) {
+        const required = Array.from(
+            section.querySelectorAll("[data-response][required]")
+        );
+
+        let valid = true;
+        let firstInvalid = null;
+
+        required.forEach(field => {
+            const answered = hasResponse(field);
+
+            field.classList.toggle("invalid-response", !answered);
+
+            if (!answered) {
+                valid = false;
+                if (!firstInvalid) firstInvalid = field;
+            }
+        });
+
+        if (firstInvalid) firstInvalid.focus();
+
+        return valid;
+    }
+
+    /* 03. Progress Tracking */
+
+    function updateProgress() {
+        const percentage = Math.round(
+            completed.size / sections.length * 100
+        );
+
+        if (progressFill) {
+            progressFill.style.width = percentage + "%";
+            progressFill.setAttribute("aria-valuenow", percentage);
+        }
+
+        if (progressText) {
+            progressText.textContent = percentage + "%";
+        }
+
+        sections.forEach((section, index) => {
+            section.classList.toggle(
+                "completed",
+                completed.has(index)
+            );
+        });
+
+        if (generateButton) {
+            generateButton.disabled =
+                completed.size !== sections.length ||
+                !studentName ||
+                !studentName.value.trim();
+        }
+    }
+
+    /* 04. Complete and Continue */
+
+    sections.forEach((section, index) => {
+        const button = section.querySelector("[data-complete]");
+
+        if (!button) return;
+
+        button.addEventListener("click", () => {
+            if (!validateSection(section)) {
+                alert("Please complete all required responses.");
+                return;
+            }
+
+            completed.add(index);
+
+            updateProgress();
+            saveDraft();
+
+            if (index < sections.length - 1) {
+                openSection(index + 1);
+                sections[index + 1].scrollIntoView({
+                    block: "start"
+                });
+            } else {
+                openSection(-1);
+
+                const submission = document.querySelector(
+                    ".submission-panel"
+                );
+
+                if (submission) {
+                    submission.scrollIntoView({
+                        block: "start"
+                    });
+                }
+            }
+        });
+    });
+
+    /* 05. Automatic Session Saving */
+
+    function saveDraft() {
+        try {
+            const draft = {
+                studentName: studentName ? studentName.value : "",
+                completed: Array.from(completed),
+                responses: fields.map(field => ({
+                    id: field.id,
+                    value: field.value,
+                    checked: field.checked
+                }))
+            };
+
+            sessionStorage.setItem(
+                storageKey,
+                JSON.stringify(draft)
+            );
+
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Draft saved for this browser session.";
+            }
+
+        } catch (error) {
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Automatic saving is unavailable.";
+            }
+        }
+    }
+
+    function restoreDraft() {
+        try {
+            const saved = sessionStorage.getItem(storageKey);
+
+            if (!saved) return;
+
+            const draft = JSON.parse(saved);
+
+            if (studentName) {
+                studentName.value = draft.studentName || "";
+            }
+
+            (draft.responses || []).forEach(response => {
+                const field = fields.find(
+                    item => item.id === response.id
+                );
+
+                if (!field) return;
+
+                field.value = response.value;
+
+                if (
+                    field.type === "checkbox" ||
+                    field.type === "radio"
+                ) {
+                    field.checked = response.checked;
+                }
+            });
+
+            (draft.completed || []).forEach(index => {
+                if (
+                    sections[index] &&
+                    Array.from(sections[index].querySelectorAll(
+                        "[data-response][required]"
+                    )).every(hasResponse)
+                ) {
+                    completed.add(index);
+                }
+            });
+
+        } catch (error) {
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Previous draft could not be restored.";
+            }
+        }
+    }
+
+    /* 06. Monitor Response Changes */
+
+    function clearReport() {
+        if (reportOutput) reportOutput.value = "";
+        if (copyButton) copyButton.disabled = true;
+    }
+
+    function responseChanged(field) {
+        field.classList.remove("invalid-response");
+
+        const section = field.closest(".lesson-section");
+        const index = sections.indexOf(section);
+
+        if (index >= 0) {
+            completed.delete(index);
+        }
+
+        clearReport();
+        updateProgress();
+        saveDraft();
+    }
+
+    fields.forEach(field => {
+        field.addEventListener("input", () => responseChanged(field));
+        field.addEventListener("change", () => responseChanged(field));
+    });
+
+    if (studentName) {
+        studentName.addEventListener("input", () => {
+            clearReport();
+            updateProgress();
+            saveDraft();
+        });
+    }
+
+    /* 07. Practice Knowledge Check Feedback */
+
+    document.querySelectorAll("[data-check-answer]").forEach(button => {
+        button.addEventListener("click", () => {
+            const question = button.closest("[data-question]");
+
+            if (!question) return;
+
+            const selected = question.querySelector(
+                'input[type="radio"]:checked'
+            );
+
+            const feedback = question.querySelector(".feedback");
+
+            if (!feedback) return;
+
+            feedback.hidden = false;
+
+            if (!selected) {
+                feedback.textContent = "Select an answer first.";
+                feedback.className = "feedback feedback-error";
+                return;
+            }
+
+            const correct = selected.dataset.correct === "true";
+
+            feedback.textContent = correct
+                ? "Correct. Well done!"
+                : "Review the instructional material and try again.";
+
+            feedback.className = correct
+                ? "feedback feedback-success"
+                : "feedback feedback-error";
+        });
+    });
+
+    /* 08. Generate Student Response Report */
+
+    function generateReport() {
+        if (!studentName || !studentName.value.trim()) {
+            alert("Please enter your full name.");
+            if (studentName) studentName.focus();
+            return;
+        }
+
+        if (completed.size !== sections.length) {
+            alert("Complete every lesson section first.");
+            return;
+        }
+
+        for (let i = 0; i < sections.length; i++) {
+            const required = Array.from(
+                sections[i].querySelectorAll(
+                    "[data-response][required]"
+                )
+            );
+
+            if (!required.every(hasResponse)) {
+                completed.delete(i);
+                openSection(i);
+                validateSection(sections[i]);
+                updateProgress();
+                saveDraft();
+                return;
+            }
+        }
+
+        const lessonTitle =
+            document.querySelector(".lesson-title")?.textContent.trim()
+            || document.title;
+
+        const lessonIdentifier =
+            document.querySelector(".lesson-identifier")?.textContent.trim()
+            || "";
+
+        const lines = [
+            "NCCTC INTERACTIVE LESSON RESPONSE REPORT",
+            "========================================",
+            "",
+            "Student: " + studentName.value.trim(),
+            "Lesson: " + lessonTitle,
+            "Identifier: " + lessonIdentifier,
+            "Report Generated: " + new Date().toLocaleString(),
+            "Sections Completed: " + completed.size +
+                " of " + sections.length,
+            ""
+        ];
+
+        sections.forEach((section, index) => {
+            const title =
+                section.querySelector(".section-title")?.textContent.trim()
+                || "Section " + (index + 1);
+
+            lines.push("----------------------------------------");
+            lines.push((index + 1) + ". " + title);
+            lines.push("");
+
+            section.querySelectorAll("[data-response]").forEach(field => {
+
+                if (field.type === "radio" && !field.checked) return;
+
+                const label =
+                    field.dataset.label ||
+                    field.name ||
+                    field.id ||
+                    "Response";
+
+                let answer = field.value.trim();
+
+                if (field.type === "checkbox") {
+                    answer = field.checked ? "Yes" : "No";
+                }
+
+                lines.push(label + ":");
+                lines.push(answer || "Not answered");
+                lines.push("");
+            });
+        });
+
+        lines.push("END OF STUDENT RESPONSE REPORT");
+        lines.push("LEARN • APPLY • ACHIEVE");
+
+        if (reportOutput) {
+            reportOutput.value = lines.join("\n");
+        }
+
+        if (copyButton) copyButton.disabled = false;
+
+        saveDraft();
+    }
+
+    if (generateButton) {
+        generateButton.addEventListener("click", generateReport);
+    }
+
+    /* 09. Copy Report for Canvas Submission */
+
+    if (copyButton) {
+        copyButton.addEventListener("click", async () => {
+            if (!reportOutput || !reportOutput.value) return;
+
+            try {
+                await navigator.clipboard.writeText(
+                    reportOutput.value
+                );
+
+                alert(
+                    "Report copied. Paste it into your Canvas assignment."
+                );
+
+            } catch (error) {
+                reportOutput.focus();
+                reportOutput.select();
+
+                alert(
+                    "Press Ctrl+C or Command+C to copy your selected report."
+                );
+            }
+        });
+    }
+
+    /* 10. Reset Lesson */
+
+    if (resetButton) {
+        resetButton.addEventListener("click", () => {
+
+            const confirmed = confirm(
+                "Reset this lesson? All current responses will be erased."
+            );
+
+            if (!confirmed) return;
+
+            fields.forEach(field => {
+                if (
+                    field.type === "checkbox" ||
+                    field.type === "radio"
+                ) {
+                    field.checked = false;
+                } else {
+                    field.value = "";
+                }
+
+                field.classList.remove("invalid-response");
+            });
+
+            if (studentName) studentName.value = "";
+
+            document.querySelectorAll(".feedback").forEach(feedback => {
+                feedback.textContent = "";
+                feedback.hidden = true;
+            });
+
+            completed.clear();
+            clearReport();
+
+            try {
+                sessionStorage.removeItem(storageKey);
+            } catch (error) {
+                // Continue resetting if storage is unavailable.
+            }
+
+            updateProgress();
+            openSection(0);
+
+            if (saveStatus) {
+                saveStatus.textContent = "Lesson reset.";
+            }
+
+            window.scrollTo(0, 0);
+        });
+    }
+/* 10A. Finish Lesson and Clear Responses */
+
+const submissionPanel = document.querySelector(".submission-panel");
+
+if (submissionPanel && resetButton) {
+
+    const finishPanel = document.createElement("div");
+
+    finishPanel.className = "instructions";
+    finishPanel.style.marginTop = "25px";
+
+    finishPanel.innerHTML = `
+        <h3>Finish Your Lesson</h3>
+
+        <p>After submitting your student response report
+        in Canvas, confirm your submission below.</p>
+
+        <label style="display:flex; align-items:flex-start;
+                      gap:10px; font-weight:normal;">
+
+            <input type="checkbox"
+                   id="confirm-canvas-submission"
+                   style="margin-top:6px;">
+
+            <span>I have successfully submitted my
+            assignment in Canvas.</span>
+
+        </label>
+
+        <button type="button"
+                id="finish-lesson"
+                class="btn btn-success btn-full"
+                disabled>
+
+            Finish Lesson and Clear Responses
+
+        </button>
+
+        <p id="finish-status"
+           role="status"
+           aria-live="polite"></p>
+    `;
+
+    submissionPanel.appendChild(finishPanel);
+
+    const confirmation = document.getElementById(
+        "confirm-canvas-submission"
+    );
+
+    const finishButton = document.getElementById(
+        "finish-lesson"
+    );
+
+    const finishStatus = document.getElementById(
+        "finish-status"
+    );
+
+    function updateFinishButton() {
+        finishButton.disabled =
+            !confirmation.checked ||
+            completed.size !== sections.length ||
+            !reportOutput ||
+            !reportOutput.value.trim();
+    }
+
+    confirmation.addEventListener(
+        "change", updateFinishButton
+    );
+
+    if (generateButton) {
+        generateButton.addEventListener(
+            "click", updateFinishButton
+        );
+    }
+
+    fields.forEach(field => {
+        field.addEventListener("input", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+
+        field.addEventListener("change", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+    });
+
+    if (studentName) {
+        studentName.addEventListener("input", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+    }
+
+    resetButton.addEventListener("click", () => {
+        confirmation.checked = false;
+        finishStatus.textContent = "";
+        updateFinishButton();
+    });
+
+    finishButton.addEventListener("click", () => {
+
+        if (finishButton.disabled) return;
+
+        const confirmed = confirm(
+            "Have you successfully submitted your report " +
+            "in Canvas? Your lesson responses will now " +
+            "be permanently cleared from this session."
+        );
+
+        if (!confirmed) return;
+
+        fields.forEach(field => {
+
+            if (
+                field.type === "checkbox" ||
+                field.type === "radio"
+            ) {
+                field.checked = false;
+            } else {
+                field.value = "";
+            }
+
+            field.classList.remove("invalid-response");
+        });
+
+        if (studentName) studentName.value = "";
+
+        document.querySelectorAll(".feedback")
+            .forEach(feedback => {
+                feedback.textContent = "";
+                feedback.hidden = true;
+            });
+
+        completed.clear();
+        clearReport();
+
+        try {
+            sessionStorage.removeItem(storageKey);
+        } catch (error) {
+            // Continue clearing visible responses.
+        }
+
+        confirmation.checked = false;
+
+        updateProgress();
+        updateFinishButton();
+        openSection(-1);
+
+        if (saveStatus) {
+            saveStatus.textContent = "Lesson responses cleared.";
+        }
+
+        finishStatus.className =
+            "feedback feedback-success";
+
+        finishStatus.textContent =
+            "Lesson finished. Your responses have been " +
+            "cleared. You may proceed to your next " +
+            "Canvas activity.";
+    });
+}
+
+    /* 11. Initialize Lesson */
+
+    restoreDraft();
+    clearReport();
+    updateProgress();
+
+    const firstIncomplete = sections.findIndex(
+        (section, index) => !completed.has(index)
+    );
+
+    openSection(firstIncomplete);
+
+});
+
+/* END OF MASTER INTERACTIVE LESSON ENGINE */
+</script><script defer src="../../../assets/js/lesson.js" onerror="var fallback=document.createElement('script');fallback.textContent=document.getElementById('ncctc-engine-fallback').textContent;document.head.appendChild(fallback);"></script></head><body><div class="lesson-container"><header class="lesson-header"><p class="school-name">Noxubee County Career &amp; Technical Center</p><p class="course-name">Business, Marketing &amp; Finance I</p><hr class="gold-divider"><h1 class="lesson-title">The Business Pricing Challenge</h1><p class="lesson-identifier">Module 23 | Day 04</p><p class="lesson-duration">45 Minutes • Practical Application • 25 Daily Points</p></header><main class="lesson-content"><noscript>JavaScript is required to complete this lesson. Contact your instructor.</noscript><div class="essential-question"><strong>Essential Question</strong><p>How can a business choose a competitive price that meets customer needs, covers costs, and supports sustainable operations?</p></div><div class="learning-objectives"><strong>Learning Objectives</strong><p>Calculate estimated revenue, total costs, and profit for alternative prices; compare how market prices influence buyers and sellers; evaluate the effect of higher production costs; recommend and justify a pricing strategy using evidence.</p></div><div class="student-information"><label for="student-name">Student Name</label><input autocomplete="off" id="student-name" required="" type="text"><p class="save-status" id="save-status" role="status">Draft saving is limited to this browser session. On a shared computer, select Finish Lesson and Clear Responses after confirming submission in Canvas, then close the tab when finished.</p></div><div class="progress-container"><div class="progress-heading"><span>Lesson Progress</span><span id="progress-text">0%</span></div><div class="progress-track"><div aria-label="Lesson completion" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="progress-fill" id="progress-fill" role="progressbar"></div></div></div><section class="lesson-section"><button aria-controls="section-1" aria-expanded="true" class="section-header" type="button"><span class="section-number">01</span><span class="section-heading"><span class="section-title">Bell Ringer</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-1"><p>A hypothetical Business Lab venture offers custom graphic packages. At $12, it expects to sell 10 packages. At $16, it expects to sell 8 packages. Each package costs $8 to produce, and the business has $20 in fixed weekly costs.</p><div class="response-group"><label for="bell">Calculate the estimated revenue at each price. Which price produces more revenue in this example? Explain why a higher selling price does not always mean higher profit.</label><textarea data-label="Calculate the estimated revenue at each price. Which price produces more revenue in this example? Explain why a higher selling price does not always mean higher profit." data-response="" id="bell" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-2" aria-expanded="false" class="section-header" type="button"><span class="section-number">02</span><span class="section-heading"><span class="section-title">Know and Want to Know</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-2" hidden=""><div class="response-group"><label for="know">What do you already know about how price affects customer choices and business earnings?</label><textarea data-label="What do you already know about how price affects customer choices and business earnings?" data-response="" id="know" required></textarea></div><div class="response-group"><label for="want">What would you like to know about choosing a price that is competitive and covers business costs?</label><textarea data-label="What would you like to know about choosing a price that is competitive and covers business costs?" data-response="" id="want" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-3" aria-expanded="false" class="section-header" type="button"><span class="section-number">03</span><span class="section-heading"><span class="section-title">Reading and Vocabulary</span><span class="section-duration">9 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-3" hidden=""><p>Earlier this week, you learned that prices send signals to buyers and sellers, markets may face shortages or surpluses, and competition and broader economic conditions influence prices. Today you will use those ideas to recommend a price for a venture.</p><div class="table-wrapper"><table><caption>Key vocabulary</caption><thead><tr><th scope="col">Term</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>Cost-based pricing</td><td>Setting a price by starting with costs and considering the earnings needed to sustain operations.</td></tr><tr><td>Competition-based pricing</td><td>Considering the prices of comparable market offers when setting a price.</td></tr><tr><td>Value-based pricing</td><td>Considering the benefits customers receive and what they are willing and able to pay.</td></tr><tr><td>Fixed costs</td><td>Costs that stay the same over the relevant range of production, such as a weekly software or equipment charge.</td></tr><tr><td>Variable costs</td><td>Costs that change with the number of units produced, such as materials or per-unit labor.</td></tr><tr><td>Revenue</td><td>Price multiplied by the actual number of units sold; the money earned from sales before expenses.</td></tr><tr><td>Profit or loss</td><td>Revenue minus total cost. A positive result is profit; a negative result is a loss.</td></tr></tbody></table></div><div class="guided-example"><strong>Pricing calculation guide</strong><ul><li>Estimated units sold = the smaller of projected demand and production capacity, under the assumptions in this activity.</li><li>Revenue = selling price × estimated units sold.</li><li>Total variable cost = variable cost per unit × units produced.</li><li>Total cost = fixed cost + total variable cost.</li><li>Estimated profit or loss = revenue − total cost.</li></ul><p>In the following example, the business makes only the units expected to sell; thus units produced equal estimated units sold. This is a planning assumption, not a guarantee.</p><p>Suppose you expect to sell 10 units at $15, each unit costs $8 to make, and fixed costs are $30. Revenue = 10 × $15 = $150; total cost = $30 + (10 × $8) = $110; estimated profit = $150 − $110 = $40.</p></div><p>Buyers compare price, benefits, affordability, quality, and alternatives. Sellers consider costs, sales volume, competition, and customer value. A competitive price does not have to be the lowest price, and the market equilibrium price is not automatically the best price for every individual business. Forecasts should be checked against actual evidence before a decision is implemented.</p><div class="response-group"><label for="reading">Explain how cost-based, competition-based, and value-based pricing could work together rather than as three separate choices. Identify one reason a price that covers unit costs may still result in a loss.</label><textarea data-label="Explain how cost-based, competition-based, and value-based pricing could work together rather than as three separate choices. Identify one reason a price that covers unit costs may still result in a loss." data-response="" id="reading" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-4" aria-expanded="false" class="section-header" type="button"><span class="section-number">04</span><span class="section-heading"><span class="section-title">Business Pricing Simulator</span><span class="section-duration">12 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-4" hidden=""><p>You manage a hypothetical Business Lab venture selling customized event graphic packages. Assume weekly fixed costs of $60 and capacity of 30 packages. At the original variable cost, each package costs $8 to produce. If supply costs increase, each costs $10. You will test all three selling prices under both cost conditions.</p><div class="table-wrapper"><table><caption>Hypothetical demand estimates and market comparisons</caption><thead><tr><th scope="col">Selling price</th><th scope="col">Projected customer demand per week</th></tr></thead><tbody><tr><td>$12</td><td>35</td></tr><tr><td>$16</td><td>24</td></tr><tr><td>$20</td><td>15</td></tr></tbody></table></div><p>For this classroom model, comparable offers are a basic package at $14 and a premium package at $18. These are invented examples for analysis, not verified competitor research. Assume comparable quality within each category and unchanged demand estimates in the higher-cost scenario. The business produces only the units estimated to sell; it cannot sell more than 30 packages in a week.</p><div class="organizer-card"><h3>Business Pricing Simulator</h3><div class="response-group"><label for="pricing-condition">Cost condition</label><select id="pricing-condition" data-label="Final cost condition selected" data-response="" required><option value="">Choose a condition</option><option value="normal">Original variable cost ($8/unit)</option><option value="higher">Higher variable cost ($10/unit)</option></select></div><div class="response-group"><label for="pricing-price">Selling price per package</label><select id="pricing-price" data-label="Final selling price selected ($ per package)" data-response="" required><option value="">Choose a price</option><option value="12">$12</option><option value="16">$16</option><option value="20">$20</option></select></div><div class="table-wrapper"><table><caption>Estimated weekly business results</caption><thead><tr><th scope="col">Projected demand</th><th scope="col">Estimated units sold</th><th scope="col">Revenue</th><th scope="col">Total cost</th><th scope="col">Profit or loss</th></tr></thead><tbody><tr><td id="sim-demand">—</td><td id="sim-sold">—</td><td id="sim-revenue">—</td><td id="sim-cost">—</td><td id="sim-profit">—</td></tr></tbody></table></div><p id="sim-feedback" role="status" aria-live="polite">Choose both a cost condition and a selling price to see estimated results.</p></div><noscript><p>For an alternative calculation, use the prices, quantities, fixed costs, and variable costs above. Contact the instructor for assistance.</p></noscript><div class="response-group"><label for="pricing-log">Record all six results (three prices at $8 variable cost, then three prices at $10). For each, record estimated units sold, revenue, total cost, and profit or loss. Show the calculations for at least one price under each cost condition.</label><textarea data-label="Record all six results (three prices at $8 variable cost, then three prices at $10). For each, record estimated units sold, revenue, total cost, and profit or loss. Show the calculations for at least one price under each cost condition." data-response="" id="pricing-log" required></textarea></div><div class="response-group"><label for="price-evaluation">Which selling price produces the highest estimated profit under each cost condition? Which price allows the most units to be sold? Compare your recommended prices with the hypothetical $14 and $18 offers and explain a trade-off involving buyers, sellers, or production capacity. If your recommendation changes when costs rise, explain why.</label><textarea data-label="Which selling price produces the highest estimated profit under each cost condition? Which price allows the most units to be sold? Compare your recommended prices with the hypothetical $14 and $18 offers and explain a trade-off involving buyers, sellers, or production capacity. If your recommendation changes when costs rise, explain why." data-response="" id="price-evaluation" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-5" aria-expanded="false" class="section-header" type="button"><span class="section-number">05</span><span class="section-heading"><span class="section-title">Mid-Lesson Check-In</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-5" hidden=""><fieldset data-question=""><legend>A venture sells 20 packages for $15 each. What is its revenue?</legend><label><input data-correct="false" data-label="A venture sells 20 packages for $15 each. What is its revenue?" data-response="" id="q1-0" name="q1" required type="radio" value="$35"> $35</label><label><input data-correct="true" data-label="A venture sells 20 packages for $15 each. What is its revenue?" data-response="" id="q1-1" name="q1" required type="radio" value="$300"> $300</label><label><input data-correct="false" data-label="A venture sells 20 packages for $15 each. What is its revenue?" data-response="" id="q1-2" name="q1" required type="radio" value="$150"> $150</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><fieldset data-question=""><legend>A venture has fixed costs of $60 and produces 20 packages at a variable cost of $8 each. What is its total cost?</legend><label><input data-correct="false" data-label="A venture has fixed costs of $60 and produces 20 packages at a variable cost of $8 each. What is its total cost?" data-response="" id="q2-0" name="q2" required type="radio" value="$160"> $160</label><label><input data-correct="false" data-label="A venture has fixed costs of $60 and produces 20 packages at a variable cost of $8 each. What is its total cost?" data-response="" id="q2-1" name="q2" required type="radio" value="$68"> $68</label><label><input data-correct="true" data-label="A venture has fixed costs of $60 and produces 20 packages at a variable cost of $8 each. What is its total cost?" data-response="" id="q2-2" name="q2" required type="radio" value="$220"> $220</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><fieldset data-question=""><legend>If a competing business offers a similar package for less, what is a reasonable first response?</legend><label><input data-correct="true" data-label="If a competing business offers a similar package for less, what is a reasonable first response?" data-response="" id="q3-0" name="q3" required type="radio" value="Compare costs, customer value, and features before choosing a price."> Compare costs, customer value, and features before choosing a price.</label><label><input data-correct="false" data-label="If a competing business offers a similar package for less, what is a reasonable first response?" data-response="" id="q3-1" name="q3" required type="radio" value="Always set your price below the competitor, even if it creates a loss."> Always set your price below the competitor, even if it creates a loss.</label><label><input data-correct="false" data-label="If a competing business offers a similar package for less, what is a reasonable first response?" data-response="" id="q3-2" name="q3" required type="radio" value="Ignore customer preferences and charge the highest possible price."> Ignore customer preferences and charge the highest possible price.</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-6" aria-expanded="false" class="section-header" type="button"><span class="section-number">06</span><span class="section-heading"><span class="section-title">Pricing Decisions in Action</span><span class="section-duration">8 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-6" hidden=""><p>A different hypothetical venture sells event photo packages. Weekly fixed costs are $40, each package costs $6 to produce, and production capacity is 25 packages per week. The venture makes only the units it expects to sell. Its estimated demand at each price is below. Assume no other changes.</p><div class="table-wrapper"><table><caption>Photo-package pricing alternatives</caption><thead><tr><th scope="col">Price</th><th scope="col">Estimated units demanded</th></tr></thead><tbody><tr><td>$10</td><td>24</td></tr><tr><td>$14</td><td>18</td></tr><tr><td>$18</td><td>12</td></tr></tbody></table></div><div class="response-group"><label for="analysis">Calculate revenue, total costs, and profit or loss for all three alternatives. Identify the price with the highest estimated profit and the price with the most estimated customers served. Show your calculations.</label><textarea data-label="Calculate revenue, total costs, and profit or loss for all three alternatives. Identify the price with the highest estimated profit and the price with the most estimated customers served. Show your calculations." data-response="" id="analysis" required></textarea></div><div class="response-group"><label for="decision">Recommend a price for the venture. Explain how your numbers, customer affordability, expected demand, and the seller’s costs inform your decision. Describe one risk and one piece of real market evidence you would need before implementing the price.</label><textarea data-label="Recommend a price for the venture. Explain how your numbers, customer affordability, expected demand, and the seller’s costs inform your decision. Describe one risk and one piece of real market evidence you would need before implementing the price." data-response="" id="decision" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-7" aria-expanded="false" class="section-header" type="button"><span class="section-number">07</span><span class="section-heading"><span class="section-title">Business Laboratory Connection</span><span class="section-duration">4 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-7" hidden=""><p>Use the existing Venture Blueprint and your approved or pending Innovation Exchange pricing proposal. The Enterprise Challenge will require two comparable offers and three pricing alternatives, then an evidence-based recommendation. Keep your present work as planning only. Do not invent competitor prices, actual sales, or customer feedback. Obtain instructor approval before developing or implementing a project.</p><div class="response-group"><label for="venture">Name your venture and one proposed product or service. Identify three possible prices, clearly label unverified amounts as hypothetical, and name at least two costs or resources you will investigate. Explain which market data and customer information you would need to justify a competitive price for Slide 18 and a recommendation for Slide 19.</label><textarea data-label="Name your venture and one proposed product or service. Identify three possible prices, clearly label unverified amounts as hypothetical, and name at least two costs or resources you will investigate. Explain which market data and customer information you would need to justify a competitive price for Slide 18 and a recommendation for Slide 19." data-response="" id="venture" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-8" aria-expanded="false" class="section-header" type="button"><span class="section-number">08</span><span class="section-heading"><span class="section-title">End-of-Lesson Knowledge Check</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-8" hidden=""><fieldset data-question=""><legend>A business sells 12 units at $20 each. Total costs are $180. What is the estimated profit?</legend><label><input data-correct="false" data-label="A business sells 12 units at $20 each. Total costs are $180. What is the estimated profit?" data-response="" id="q4-0" name="q4" required type="radio" value="$420"> $420</label><label><input data-correct="true" data-label="A business sells 12 units at $20 each. Total costs are $180. What is the estimated profit?" data-response="" id="q4-1" name="q4" required type="radio" value="$60"> $60</label><label><input data-correct="false" data-label="A business sells 12 units at $20 each. Total costs are $180. What is the estimated profit?" data-response="" id="q4-2" name="q4" required type="radio" value="$180"> $180</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><div class="response-group"><label for="exit">Explain why the highest price, the lowest price, and the price with the highest estimated profit are not always the same. Identify one step you will take before finalizing your Enterprise Challenge pricing recommendation.</label><textarea data-label="Explain why the highest price, the lowest price, and the price with the highest estimated profit are not always the same. Identify one step you will take before finalizing your Enterprise Challenge pricing recommendation." data-response="" id="exit" required></textarea></div><div class="learning-note"><strong>Prepare for Friday:</strong><p>Review the Weekly Learning and Study Guide when available. Be prepared for the instructor-proctored Unit 03 Competency 4 test. The Enterprise Challenge is planned to close Friday, February 5, at 11:59 p.m. Central Time. Any eligible Module 22 makeup exception must be approved by your instructor; the routine makeup deadline has passed.</p></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="submission-panel"><h2>Lesson Submission</h2><p>Complete all eight sections. Generate and copy your report, paste it into the Canvas assignment text entry, and submit. Verify successful submission in Canvas, then select Finish Lesson and Clear Responses below. Do not clear your responses before submitting.</p><div class="button-group"><button class="btn btn-primary" disabled id="generate-report" type="button">Generate Report</button><button class="btn btn-success" disabled id="copy-report" type="button">Copy Report</button></div><label for="report-output">Student Response Report</label><textarea class="report-output" id="report-output" readonly></textarea><button class="btn btn-reset btn-full" id="reset-lesson" type="button">Reset Lesson</button></section></main><footer class="lesson-footer"><p class="footer-motto">LEARN • APPLY • ACHIEVE</p><p class="footer-program">NCCTC Innovation and Multimedia Business Laboratory</p><p>Business, Marketing &amp; Finance I</p></footer></div>
+<script>
+(function () {
+  "use strict";
+  const demands = {12:35,16:24,20:15};
+  const variableCosts = {normal:8,higher:10};
+  function calculate(price,condition) {
+    if (!Object.prototype.hasOwnProperty.call(demands,price) || !Object.prototype.hasOwnProperty.call(variableCosts,condition)) return null;
+    const demand=demands[price], sold=Math.min(30,demand), revenue=Number(price)*sold, cost=60+variableCosts[condition]*sold;
+    return {demand,sold,revenue,cost,profit:revenue-cost};
+  }
+  function attach() {
+    const el=id=>document.getElementById(id), condition=el("pricing-condition"), price=el("pricing-price");
+    function update() {
+      const r=calculate(price.value,condition.value);
+      ["sim-demand","sim-sold","sim-revenue","sim-cost","sim-profit"].forEach(id=>el(id).textContent="—");
+      el("sim-feedback").textContent="Choose both a cost condition and a selling price to see estimated results.";
+      if(!r)return;
+      const money=n=>n<0?"−$"+Math.abs(n):"$"+n;
+      el("sim-demand").textContent=r.demand;
+      el("sim-sold").textContent=r.sold;
+      el("sim-revenue").textContent=money(r.revenue);
+      el("sim-cost").textContent=money(r.cost);
+      el("sim-profit").textContent=money(r.profit);
+      const cap=r.demand>30?"Projected demand exceeds the venture’s capacity by "+(r.demand-30)+" packages. This is a capacity limit for the venture, not proof of a market-wide shortage.":"Projected demand is within the venture’s weekly capacity.";
+      el("sim-feedback").textContent=cap+" Estimated profit or loss is "+money(r.profit)+". This outcome depends on forecast sales and costs, not guaranteed earnings.";
+    }
+    [condition,price].forEach(s=>{s.addEventListener("input",update);s.addEventListener("change",update);});
+    ["reset-lesson","finish-lesson"].forEach(id=>{const btn=el(id);if(btn)btn.addEventListener("click",()=>setTimeout(update,0));});
+    update();
+  }
+  window.addEventListener("load",attach);
+}());
+</script></body></html>
