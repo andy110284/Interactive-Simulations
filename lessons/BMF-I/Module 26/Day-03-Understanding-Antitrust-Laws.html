@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<!-- NCCTC Module 26 Day 03 | Version 1.0.0 | MDE Unit 06 Competency 3 (DOK 4) | Approved Module 25 Day 03 design; shared lesson.css v1.0.0 and lesson.js v1.1.0 with offline fallbacks. --><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1" name="viewport"><title>BMF I | Module 26 | Understanding Antitrust Laws</title><style id="ncctc-style-fallback" media="not all">/* ==================================================
+   NCCTC MASTER INTERACTIVE LESSON STYLESHEET
+   Business, Marketing & Finance
+   Version: 1.0.0
+   ================================================== */
+
+/* 01. Institutional Branding */
+
+:root {
+    --navy: #040F26;
+    --gold: #BE902F;
+    --royal-blue: #2457A7;
+    --light-blue: #EAF0F6;
+    --light-gold: #F8F5ED;
+    --platinum: #D5DBE2;
+    --white: #FFFFFF;
+    --background: #F2F4F6;
+    --text: #222222;
+    --success: #287A45;
+    --error: #B42318;
+    --radius: 8px;
+}
+
+/* 02. Global Layout */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 16px;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.lesson-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+/* 03. Institutional Header */
+
+.lesson-header {
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 30px 20px;
+    border-bottom: 5px solid var(--gold);
+}
+
+.school-name {
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.course-name {
+    font-size: 22px;
+    margin: 12px 0;
+}
+
+.lesson-title {
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.lesson-identifier {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.lesson-duration {
+    font-size: 14px;
+}
+
+.gold-divider {
+    border: 0;
+    border-top: 2px solid var(--gold);
+    margin: 20px auto;
+    width: 85%;
+}
+
+/* 04. Main Lesson Content */
+
+.lesson-content {
+    padding: 25px;
+}
+
+h2 {
+    color: var(--navy);
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 8px;
+}
+
+h3, h4 {
+    color: var(--navy);
+}
+
+/* 05. Instructional Panels */
+
+.essential-question,
+.learning-objectives,
+.instructor-checkpoint {
+    background: var(--light-gold);
+    border-left: 5px solid var(--gold);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+.instructions,
+.learning-note,
+.guided-example {
+    background: var(--light-blue);
+    border-left: 5px solid var(--royal-blue);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+/* 06. Student Information */
+
+.student-information {
+    padding: 20px;
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 6px;
+}
+
+/* 07. Progress Indicator */
+
+.progress-container {
+    margin: 20px 0 25px;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    background: var(--platinum);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--gold);
+    transition: width 0.3s ease;
+}
+
+/* 08. Expandable Lesson Sections */
+
+.lesson-section {
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 18px;
+    background: var(--white);
+    color: var(--navy);
+    text-align: left;
+    border: 0;
+    cursor: pointer;
+}
+
+.section-header:hover {
+    background: var(--light-blue);
+}
+
+.section-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background: var(--navy);
+    color: var(--gold);
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+.section-heading {
+    flex: 1;
+}
+
+.section-title {
+    display: block;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.section-duration {
+    display: block;
+    color: #555555;
+    font-size: 13px;
+}
+
+.section-content {
+    padding: 20px;
+    border-top: 1px solid var(--platinum);
+}
+
+.section-content[hidden] {
+    display: none;
+}
+
+.lesson-section.completed {
+    border-color: var(--success);
+}
+
+.lesson-section.completed .section-number {
+    background: var(--success);
+    color: var(--white);
+}
+
+/* 09. Student Response Fields */
+
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #929CAA;
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 16px;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: var(--royal-blue);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid var(--royal-blue);
+    outline-offset: 2px;
+}
+
+.response-group {
+    margin-bottom: 20px;
+}
+
+/* 10. Vocabulary and Graphic Organizers */
+
+.vocabulary-card,
+.organizer-card {
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin: 15px 0;
+}
+
+.vocabulary-term {
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.organizer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+/* 11. Instructional Tables */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th {
+    background: var(--navy);
+    color: var(--white);
+    text-align: left;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid var(--platinum);
+    vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+    background: var(--background);
+}
+
+/* 12. Instructional Videos */
+
+.video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--navy);
+    overflow: hidden;
+    border-radius: var(--radius);
+    margin: 20px 0;
+}
+
+.video-container iframe,
+.video-container video {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* 13. Buttons and Navigation */
+
+button {
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-primary {
+    background: var(--royal-blue);
+    color: var(--white);
+}
+
+.btn-secondary {
+    background: var(--white);
+    color: var(--navy);
+    border-color: var(--navy);
+}
+
+.btn-success {
+    background: var(--success);
+    color: var(--white);
+}
+
+.btn-reset {
+    background: var(--white);
+    color: var(--error);
+    border-color: var(--error);
+}
+
+.btn-full {
+    width: 100%;
+    margin-top: 12px;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--royal-blue);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+/* 14. Feedback and Validation */
+
+.feedback {
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 6px;
+}
+
+.feedback-success {
+    background: #E8F5EC;
+    color: var(--success);
+    border-left: 4px solid var(--success);
+}
+
+.feedback-error {
+    background: #FDECEC;
+    color: var(--error);
+    border-left: 4px solid var(--error);
+}
+
+.invalid-response {
+    border: 2px solid var(--error) !important;
+}
+
+/* 15. Lesson Submission */
+
+.submission-panel {
+    background: var(--light-gold);
+    padding: 25px;
+    border: 1px solid var(--platinum);
+    border-top: 4px solid var(--gold);
+    border-radius: var(--radius);
+    margin-top: 30px;
+}
+
+.report-output {
+    min-height: 250px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: var(--white);
+}
+
+.save-status {
+    font-size: 13px;
+    color: #555555;
+}
+
+/* 16. Institutional Footer */
+
+.lesson-footer {
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 25px 15px;
+    border-top: 5px solid var(--gold);
+}
+
+.footer-motto {
+    color: var(--gold);
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.footer-program {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+/* 17. Responsive Design */
+
+@media (max-width: 600px) {
+    body {
+        padding: 5px;
+    }
+
+    .lesson-content {
+        padding: 15px;
+    }
+
+    .lesson-title {
+        font-size: 25px;
+    }
+
+    .course-name {
+        font-size: 19px;
+    }
+
+    .section-header {
+        padding: 12px;
+    }
+
+    .section-content {
+        padding: 15px;
+    }
+
+    .organizer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .button-group .btn {
+        width: 100%;
+    }
+}
+
+/* 18. Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* END OF MASTER LESSON STYLESHEET */
+</style><link href="../../../assets/css/lesson.css" rel="stylesheet" onerror="document.getElementById('ncctc-style-fallback').media='all'"><script id="ncctc-engine-fallback" type="text/plain">/* ==================================================
+   NCCTC MASTER INTERACTIVE LESSON ENGINE
+   Business, Marketing & Finance
+   Version: 1.1.0
+   ================================================== */
+
+"use strict";
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const sections = Array.from(
+        document.querySelectorAll(".lesson-section")
+    );
+
+    if (!sections.length) return;
+
+    const studentName = document.getElementById("student-name");
+    const progressFill = document.getElementById("progress-fill");
+    const progressText = document.getElementById("progress-text");
+    const reportOutput = document.getElementById("report-output");
+    const generateButton = document.getElementById("generate-report");
+    const copyButton = document.getElementById("copy-report");
+    const resetButton = document.getElementById("reset-lesson");
+    const saveStatus = document.getElementById("save-status");
+
+    const storageKey = "NCCTC-LESSON:" + window.location.pathname;
+
+    const completed = new Set();
+
+    const fields = Array.from(
+        document.querySelectorAll("[data-response]")
+    );
+
+    /* 01. Expandable Lesson Sections */
+
+    function openSection(index) {
+        sections.forEach((section, i) => {
+            const content = section.querySelector(".section-content");
+            const header = section.querySelector(".section-header");
+            const isOpen = i === index;
+
+            if (content) content.hidden = !isOpen;
+
+            if (header) {
+                header.setAttribute("aria-expanded", String(isOpen));
+            }
+        });
+    }
+
+    sections.forEach((section, index) => {
+        const header = section.querySelector(".section-header");
+
+        if (header) {
+            header.addEventListener("click", () => {
+                const content = section.querySelector(".section-content");
+                if (content) {
+                    openSection(content.hidden ? index : -1);
+                }
+            });
+        }
+    });
+
+    /* 02. Response Validation */
+
+    function hasResponse(field) {
+        if (field.type === "checkbox") {
+            return field.checked;
+        }
+
+        if (field.type === "radio") {
+            return fields.some(item =>
+                item.type === "radio" &&
+                item.name === field.name &&
+                item.checked
+            );
+        }
+
+        return String(field.value).trim().length > 0 &&
+               field.checkValidity();
+    }
+
+    function validateSection(section) {
+        const required = Array.from(
+            section.querySelectorAll("[data-response][required]")
+        );
+
+        let valid = true;
+        let firstInvalid = null;
+
+        required.forEach(field => {
+            const answered = hasResponse(field);
+
+            field.classList.toggle("invalid-response", !answered);
+
+            if (!answered) {
+                valid = false;
+                if (!firstInvalid) firstInvalid = field;
+            }
+        });
+
+        if (firstInvalid) firstInvalid.focus();
+
+        return valid;
+    }
+
+    /* 03. Progress Tracking */
+
+    function updateProgress() {
+        const percentage = Math.round(
+            completed.size / sections.length * 100
+        );
+
+        if (progressFill) {
+            progressFill.style.width = percentage + "%";
+            progressFill.setAttribute("aria-valuenow", percentage);
+        }
+
+        if (progressText) {
+            progressText.textContent = percentage + "%";
+        }
+
+        sections.forEach((section, index) => {
+            section.classList.toggle(
+                "completed",
+                completed.has(index)
+            );
+        });
+
+        if (generateButton) {
+            generateButton.disabled =
+                completed.size !== sections.length ||
+                !studentName ||
+                !studentName.value.trim();
+        }
+    }
+
+    /* 04. Complete and Continue */
+
+    sections.forEach((section, index) => {
+        const button = section.querySelector("[data-complete]");
+
+        if (!button) return;
+
+        button.addEventListener("click", () => {
+            if (!validateSection(section)) {
+                alert("Please complete all required responses.");
+                return;
+            }
+
+            completed.add(index);
+
+            updateProgress();
+            saveDraft();
+
+            if (index < sections.length - 1) {
+                openSection(index + 1);
+                sections[index + 1].scrollIntoView({
+                    block: "start"
+                });
+            } else {
+                openSection(-1);
+
+                const submission = document.querySelector(
+                    ".submission-panel"
+                );
+
+                if (submission) {
+                    submission.scrollIntoView({
+                        block: "start"
+                    });
+                }
+            }
+        });
+    });
+
+    /* 05. Automatic Session Saving */
+
+    function saveDraft() {
+        try {
+            const draft = {
+                studentName: studentName ? studentName.value : "",
+                completed: Array.from(completed),
+                responses: fields.map(field => ({
+                    id: field.id,
+                    value: field.value,
+                    checked: field.checked
+                }))
+            };
+
+            sessionStorage.setItem(
+                storageKey,
+                JSON.stringify(draft)
+            );
+
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Draft saved for this browser session.";
+            }
+
+        } catch (error) {
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Automatic saving is unavailable.";
+            }
+        }
+    }
+
+    function restoreDraft() {
+        try {
+            const saved = sessionStorage.getItem(storageKey);
+
+            if (!saved) return;
+
+            const draft = JSON.parse(saved);
+
+            if (studentName) {
+                studentName.value = draft.studentName || "";
+            }
+
+            (draft.responses || []).forEach(response => {
+                const field = fields.find(
+                    item => item.id === response.id
+                );
+
+                if (!field) return;
+
+                field.value = response.value;
+
+                if (
+                    field.type === "checkbox" ||
+                    field.type === "radio"
+                ) {
+                    field.checked = response.checked;
+                }
+            });
+
+            (draft.completed || []).forEach(index => {
+                if (
+                    sections[index] &&
+                    Array.from(sections[index].querySelectorAll(
+                        "[data-response][required]"
+                    )).every(hasResponse)
+                ) {
+                    completed.add(index);
+                }
+            });
+
+        } catch (error) {
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Previous draft could not be restored.";
+            }
+        }
+    }
+
+    /* 06. Monitor Response Changes */
+
+    function clearReport() {
+        if (reportOutput) reportOutput.value = "";
+        if (copyButton) copyButton.disabled = true;
+    }
+
+    function responseChanged(field) {
+        field.classList.remove("invalid-response");
+
+        const section = field.closest(".lesson-section");
+        const index = sections.indexOf(section);
+
+        if (index >= 0) {
+            completed.delete(index);
+        }
+
+        clearReport();
+        updateProgress();
+        saveDraft();
+    }
+
+    fields.forEach(field => {
+        field.addEventListener("input", () => responseChanged(field));
+        field.addEventListener("change", () => responseChanged(field));
+    });
+
+    if (studentName) {
+        studentName.addEventListener("input", () => {
+            clearReport();
+            updateProgress();
+            saveDraft();
+        });
+    }
+
+    /* 07. Practice Knowledge Check Feedback */
+
+    document.querySelectorAll("[data-check-answer]").forEach(button => {
+        button.addEventListener("click", () => {
+            const question = button.closest("[data-question]");
+
+            if (!question) return;
+
+            const selected = question.querySelector(
+                'input[type="radio"]:checked'
+            );
+
+            const feedback = question.querySelector(".feedback");
+
+            if (!feedback) return;
+
+            feedback.hidden = false;
+
+            if (!selected) {
+                feedback.textContent = "Select an answer first.";
+                feedback.className = "feedback feedback-error";
+                return;
+            }
+
+            const correct = selected.dataset.correct === "true";
+
+            feedback.textContent = correct
+                ? "Correct. Well done!"
+                : "Review the instructional material and try again.";
+
+            feedback.className = correct
+                ? "feedback feedback-success"
+                : "feedback feedback-error";
+        });
+    });
+
+    /* 08. Generate Student Response Report */
+
+    function generateReport() {
+        if (!studentName || !studentName.value.trim()) {
+            alert("Please enter your full name.");
+            if (studentName) studentName.focus();
+            return;
+        }
+
+        if (completed.size !== sections.length) {
+            alert("Complete every lesson section first.");
+            return;
+        }
+
+        for (let i = 0; i < sections.length; i++) {
+            const required = Array.from(
+                sections[i].querySelectorAll(
+                    "[data-response][required]"
+                )
+            );
+
+            if (!required.every(hasResponse)) {
+                completed.delete(i);
+                openSection(i);
+                validateSection(sections[i]);
+                updateProgress();
+                saveDraft();
+                return;
+            }
+        }
+
+        const lessonTitle =
+            document.querySelector(".lesson-title")?.textContent.trim()
+            || document.title;
+
+        const lessonIdentifier =
+            document.querySelector(".lesson-identifier")?.textContent.trim()
+            || "";
+
+        const lines = [
+            "NCCTC INTERACTIVE LESSON RESPONSE REPORT",
+            "========================================",
+            "",
+            "Student: " + studentName.value.trim(),
+            "Lesson: " + lessonTitle,
+            "Identifier: " + lessonIdentifier,
+            "Report Generated: " + new Date().toLocaleString(),
+            "Sections Completed: " + completed.size +
+                " of " + sections.length,
+            ""
+        ];
+
+        sections.forEach((section, index) => {
+            const title =
+                section.querySelector(".section-title")?.textContent.trim()
+                || "Section " + (index + 1);
+
+            lines.push("----------------------------------------");
+            lines.push((index + 1) + ". " + title);
+            lines.push("");
+
+            section.querySelectorAll("[data-response]").forEach(field => {
+
+                if (field.type === "radio" && !field.checked) return;
+
+                const label =
+                    field.dataset.label ||
+                    field.name ||
+                    field.id ||
+                    "Response";
+
+                let answer = field.value.trim();
+
+                if (field.type === "checkbox") {
+                    answer = field.checked ? "Yes" : "No";
+                }
+
+                lines.push(label + ":");
+                lines.push(answer || "Not answered");
+                lines.push("");
+            });
+        });
+
+        lines.push("END OF STUDENT RESPONSE REPORT");
+        lines.push("LEARN • APPLY • ACHIEVE");
+
+        if (reportOutput) {
+            reportOutput.value = lines.join("\n");
+        }
+
+        if (copyButton) copyButton.disabled = false;
+
+        saveDraft();
+    }
+
+    if (generateButton) {
+        generateButton.addEventListener("click", generateReport);
+    }
+
+    /* 09. Copy Report for Canvas Submission */
+
+    if (copyButton) {
+        copyButton.addEventListener("click", async () => {
+            if (!reportOutput || !reportOutput.value) return;
+
+            try {
+                await navigator.clipboard.writeText(
+                    reportOutput.value
+                );
+
+                alert(
+                    "Report copied. Paste it into your Canvas assignment."
+                );
+
+            } catch (error) {
+                reportOutput.focus();
+                reportOutput.select();
+
+                alert(
+                    "Press Ctrl+C or Command+C to copy your selected report."
+                );
+            }
+        });
+    }
+
+    /* 10. Reset Lesson */
+
+    if (resetButton) {
+        resetButton.addEventListener("click", () => {
+
+            const confirmed = confirm(
+                "Reset this lesson? All current responses will be erased."
+            );
+
+            if (!confirmed) return;
+
+            fields.forEach(field => {
+                if (
+                    field.type === "checkbox" ||
+                    field.type === "radio"
+                ) {
+                    field.checked = false;
+                } else {
+                    field.value = "";
+                }
+
+                field.classList.remove("invalid-response");
+            });
+
+            if (studentName) studentName.value = "";
+
+            document.querySelectorAll(".feedback").forEach(feedback => {
+                feedback.textContent = "";
+                feedback.hidden = true;
+            });
+
+            completed.clear();
+            clearReport();
+
+            try {
+                sessionStorage.removeItem(storageKey);
+            } catch (error) {
+                // Continue resetting if storage is unavailable.
+            }
+
+            updateProgress();
+            openSection(0);
+
+            if (saveStatus) {
+                saveStatus.textContent = "Lesson reset.";
+            }
+
+            window.scrollTo(0, 0);
+        });
+    }
+/* 10A. Finish Lesson and Clear Responses */
+
+const submissionPanel = document.querySelector(".submission-panel");
+
+if (submissionPanel && resetButton) {
+
+    const finishPanel = document.createElement("div");
+
+    finishPanel.className = "instructions";
+    finishPanel.style.marginTop = "25px";
+
+    finishPanel.innerHTML = `
+        <h3>Finish Your Lesson</h3>
+
+        <p>After submitting your student response report
+        in Canvas, confirm your submission below.</p>
+
+        <label style="display:flex; align-items:flex-start;
+                      gap:10px; font-weight:normal;">
+
+            <input type="checkbox"
+                   id="confirm-canvas-submission"
+                   style="margin-top:6px;">
+
+            <span>I have successfully submitted my
+            assignment in Canvas.</span>
+
+        </label>
+
+        <button type="button"
+                id="finish-lesson"
+                class="btn btn-success btn-full"
+                disabled>
+
+            Finish Lesson and Clear Responses
+
+        </button>
+
+        <p id="finish-status"
+           role="status"
+           aria-live="polite"></p>
+    `;
+
+    submissionPanel.appendChild(finishPanel);
+
+    const confirmation = document.getElementById(
+        "confirm-canvas-submission"
+    );
+
+    const finishButton = document.getElementById(
+        "finish-lesson"
+    );
+
+    const finishStatus = document.getElementById(
+        "finish-status"
+    );
+
+    function updateFinishButton() {
+        finishButton.disabled =
+            !confirmation.checked ||
+            completed.size !== sections.length ||
+            !reportOutput ||
+            !reportOutput.value.trim();
+    }
+
+    confirmation.addEventListener(
+        "change", updateFinishButton
+    );
+
+    if (generateButton) {
+        generateButton.addEventListener(
+            "click", updateFinishButton
+        );
+    }
+
+    fields.forEach(field => {
+        field.addEventListener("input", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+
+        field.addEventListener("change", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+    });
+
+    if (studentName) {
+        studentName.addEventListener("input", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+    }
+
+    resetButton.addEventListener("click", () => {
+        confirmation.checked = false;
+        finishStatus.textContent = "";
+        updateFinishButton();
+    });
+
+    finishButton.addEventListener("click", () => {
+
+        if (finishButton.disabled) return;
+
+        const confirmed = confirm(
+            "Have you successfully submitted your report " +
+            "in Canvas? Your lesson responses will now " +
+            "be permanently cleared from this session."
+        );
+
+        if (!confirmed) return;
+
+        fields.forEach(field => {
+
+            if (
+                field.type === "checkbox" ||
+                field.type === "radio"
+            ) {
+                field.checked = false;
+            } else {
+                field.value = "";
+            }
+
+            field.classList.remove("invalid-response");
+        });
+
+        if (studentName) studentName.value = "";
+
+        document.querySelectorAll(".feedback")
+            .forEach(feedback => {
+                feedback.textContent = "";
+                feedback.hidden = true;
+            });
+
+        completed.clear();
+        clearReport();
+
+        try {
+            sessionStorage.removeItem(storageKey);
+        } catch (error) {
+            // Continue clearing visible responses.
+        }
+
+        confirmation.checked = false;
+
+        updateProgress();
+        updateFinishButton();
+        openSection(-1);
+
+        if (saveStatus) {
+            saveStatus.textContent = "Lesson responses cleared.";
+        }
+
+        finishStatus.className =
+            "feedback feedback-success";
+
+        finishStatus.textContent =
+            "Lesson finished. Your responses have been " +
+            "cleared. You may proceed to your next " +
+            "Canvas activity.";
+    });
+}
+
+    /* 11. Initialize Lesson */
+
+    restoreDraft();
+    clearReport();
+    updateProgress();
+
+    const firstIncomplete = sections.findIndex(
+        (section, index) => !completed.has(index)
+    );
+
+    openSection(firstIncomplete);
+
+});
+
+/* END OF MASTER INTERACTIVE LESSON ENGINE */
+</script><script defer src="../../../assets/js/lesson.js" onerror="var fallback=document.createElement('script');fallback.textContent=document.getElementById('ncctc-engine-fallback').textContent;document.head.appendChild(fallback);"></script></head><body><div class="lesson-container"><header class="lesson-header"><p class="school-name">Noxubee County Career &amp; Technical Center</p><p class="course-name">Business, Marketing &amp; Finance I</p><hr class="gold-divider"><h1 class="lesson-title">Understanding Antitrust Laws</h1><p class="lesson-identifier">Module 26 | Day 03</p><p class="lesson-duration">45 Minutes • Independent Application • 25 Daily Points</p></header><main class="lesson-content"><noscript>JavaScript is required to complete this lesson. Contact your instructor.</noscript><div class="essential-question"><strong>Essential Question</strong><p>How do antitrust laws protect competition, and why should businesses make their own fair and responsible decisions?</p></div><div class="learning-objectives"><strong>Learning Objectives</strong><p>Explain the purpose of antitrust law; compare the five required federal laws and the conduct they address; identify likely competition concerns and evidence needed to assess them; and connect a documented antitrust case to responsible decisions for your venture.</p></div><div class="student-information"><label for="student-name">Student Name</label><input autocomplete="off" id="student-name" required="" type="text"><p class="save-status" id="save-status" role="status">Draft saving is limited to this browser session. On a shared computer, select Finish Lesson and Clear Responses after confirming submission in Canvas, then close the tab when finished.</p></div><div class="progress-container"><div class="progress-heading"><span>Lesson Progress</span><span id="progress-text">0%</span></div><div class="progress-track"><div aria-label="Lesson completion" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="progress-fill" id="progress-fill" role="progressbar"></div></div></div><section class="lesson-section"><button aria-controls="section-1" aria-expanded="true" class="section-header" type="button"><span class="section-number">01</span><span class="section-heading"><span class="section-title">Bell Ringer</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-1"><p>Imagine that two independent businesses compete for customers. One decides to offer a better product and set its own price. The other suggests that both businesses agree to charge the same higher price so customers cannot shop for a lower price. These are fictional classroom examples.</p><div class="response-group"><label for="bell">Which approach supports competition? Explain how the second approach could affect customer choices and prices.</label><textarea data-label="Which approach supports competition? Explain how the second approach could affect customer choices and prices." data-response="" id="bell" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-2" aria-expanded="false" class="section-header" type="button"><span class="section-number">02</span><span class="section-heading"><span class="section-title">Know and Want to Know</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-2" hidden><div class="response-group"><label for="know">What do you already know about competition, market power, and independent pricing from Days 01 and 02?</label><textarea data-label="What do you already know about competition, market power, and independent pricing from Days 01 and 02?" data-response="" id="know" required></textarea></div><div class="response-group"><label for="want">What do you want to learn about laws that protect competition and help businesses make responsible decisions?</label><textarea data-label="What do you want to learn about laws that protect competition and help businesses make responsible decisions?" data-response="" id="want" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-3" aria-expanded="false" class="section-header" type="button"><span class="section-number">03</span><span class="section-heading"><span class="section-title">Reading and Vocabulary</span><span class="section-duration">10 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-3" hidden><h3>Why protect competition?</h3><p>Competition can encourage businesses to offer value through price, quality, service, and innovation. Customers benefit when they can choose among meaningful alternatives. Antitrust laws protect the competitive process, not a particular competitor from every loss of business. A firm may succeed by offering a better or more efficient product. A large business, monopoly, or price difference is not automatically unlawful.</p>
+<p>In the United States, the Department of Justice (DOJ) Antitrust Division and the Federal Trade Commission help enforce federal antitrust laws. The DOJ handles criminal antitrust enforcement. Courts and enforcement agencies examine the facts and legal requirements. Our classroom scenarios identify potential concerns, not legal judgments about actual businesses.</p>
+<h3>Key vocabulary</h3><div class="table-wrapper"><table><caption>Vocabulary for fair competition</caption><thead><tr><th scope="col">Term</th><th scope="col">Meaning</th><th scope="col">Classroom example</th></tr></thead><tbody><tr><td>Antitrust laws</td><td>Laws that protect competition by addressing certain practices that harm or threaten it.</td><td>Businesses make independent price and production decisions.</td></tr><tr><td>Price fixing</td><td>An agreement among competitors to set or control prices rather than compete independently.</td><td>Rival sellers agree to charge the same price.</td></tr><tr><td>Monopolization</td><td>Improper conduct used to gain or maintain monopoly power, not merely becoming large through success.</td><td>A firm with monopoly power uses exclusionary conduct rather than competing on merit.</td></tr><tr><td>Merger</td><td>Combination of businesses.</td><td>Two media suppliers propose combining.</td></tr><tr><td>Acquisition</td><td>Buying a business, its shares, or some assets such as equipment.</td><td>A firm buys another supplier’s production equipment.</td></tr><tr><td>Price discrimination</td><td>Charging different buyers different prices for comparable goods. Some differences are lawful.</td><td>Competing retail stores purchase the same type of merchandise at different wholesale prices.</td></tr><tr><td>Unfair methods of competition</td><td>Business methods that may unlawfully harm the competitive process.</td><td>A suspected practice is reviewed based on its effect on competition and relevant evidence.</td></tr></tbody></table></div><h3>Compare the five laws</h3><div class="table-wrapper"><table><caption>Five federal antitrust laws and related protections</caption><thead><tr><th scope="col">Law and year</th><th scope="col">Main purpose</th><th scope="col">What to examine</th></tr></thead><tbody><tr><td>Sherman Antitrust Act (1890)</td><td>Addresses unreasonable restraints on trade, including agreements among competitors to fix prices or divide markets, and unlawful monopolization.</td><td>Whether competitors agreed to restrict competition, or whether monopoly power was gained or maintained through unlawful conduct.</td></tr><tr><td>Clayton Act (1914)</td><td>Addresses specified practices that threaten competition, including certain mergers and acquisitions. Section 7 targets acquisitions likely to substantially reduce competition or create monopoly risk.</td><td>Whether a proposed transaction may substantially harm competition. Not every merger is prohibited.</td></tr><tr><td>Federal Trade Commission Act (1914)</td><td>Established the Federal Trade Commission (FTC). Section 5 addresses unfair methods of competition and also unfair or deceptive practices affecting commerce.</td><td>Potential harm to the competitive process; false or misleading marketing can raise a separate consumer-protection concern under the Act.</td></tr><tr><td>Robinson-Patman Act (1936)</td><td>Amended the Clayton Act to address certain discriminatory prices and promotional terms for goods sold to competing buyers.</td><td>Comparable goods, sales to competing buyers, relevant commerce and possible competitive harm; price differences can have lawful explanations such as justified cost savings.</td></tr><tr><td>Celler-Kefauver Antimerger Act (1950)</td><td>Expanded Clayton Act Section 7 merger review to cover asset acquisitions and more types of acquisitions, not just stock purchases between direct competitors.</td><td>Whether acquiring assets or another business may substantially lessen competition. Buying equipment or another company is not automatically unlawful.</td></tr></tbody></table></div><p class="learning-note">The five laws overlap. Robinson-Patman and Celler-Kefauver amended the Clayton Act. A merger may involve Clayton Act Section 7 as amended; a price-fixing agreement can also raise other competition concerns. For practice, select the law or amendment most directly connected to the facts given. Do not label ordinary price matching, independent discounts, or business growth unlawful without evidence.</p>
+<p class="learning-note"><strong>Reading sources:</strong> 2025 MDE Business, Marketing, and Finance curriculum, Unit 06, Competency 3; Federal Trade Commission, <a href="https://www.ftc.gov/advice-guidance/competition-guidance/guide-antitrust-laws/antitrust-laws" target="_blank" rel="noopener">The Antitrust Laws</a> and <a href="https://www.ftc.gov/advice-guidance/competition-guidance/guide-antitrust-laws/price-discrimination-robinson-patman-violations" target="_blank" rel="noopener">Robinson-Patman Act guidance</a>; DOJ, <a href="https://www.justice.gov/archives/opa/speech/remarks-assistant-attorney-general-bill-baer-american-bar-association-clayton-act-100th" target="_blank" rel="noopener">History of Clayton Act Section 7</a>. The original instructional explanation above is complete without opening the links.</p><div class="response-group"><label for="reading">Explain why a successful business becoming large is different from competitors agreeing to set prices. Why do antitrust laws focus on competition rather than guaranteeing every competitor a profit?</label><textarea data-label="Explain why a successful business becoming large is different from competitors agreeing to set prices. Why do antitrust laws focus on competition rather than guaranteeing every competitor a profit?" data-response="" id="reading" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-4" aria-expanded="false" class="section-header" type="button"><span class="section-number">04</span><span class="section-heading"><span class="section-title">Antitrust Law Comparison Organizer</span><span class="section-duration">12 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-4" hidden><p>Read each fictional case. First predict the most directly relevant law or amendment, then choose the case in the interactive reference tool to check your reasoning. The tool identifies a concern and information to investigate, not a legal verdict. Each case is simplified and designed to highlight one law; laws can overlap.</p><div class="table-wrapper"><table><caption>Five classroom cases</caption><thead><tr><th scope="col">Case</th><th scope="col">Situation</th></tr></thead><tbody><tr><td>A — Competitor price agreement</td><td>Two independent suppliers agree to set the same higher price instead of competing for orders.</td></tr><tr><td>B — Proposed stock acquisition</td><td>One major supplier plans to acquire the shares of another. The combined firm could leave customers with few alternatives.</td></tr><tr><td>C — Misleading product claim</td><td>A seller promotes a product using a claim that the product cannot deliver.</td></tr><tr><td>D — Unequal wholesale terms</td><td>A wholesaler charges two competing retailers different prices for comparable identical goods. One retailer says the difference puts it at a disadvantage.</td></tr><tr><td>E — Purchase of production assets</td><td>A large supplier proposes buying a smaller supplier’s key production assets. The loss of the smaller supplier could reduce customer choices.</td></tr></tbody></table></div><div class="response-group"><label for="initial-prediction">Before using the tool, record your preliminary law matches for Cases A–E and one clue for each.</label><textarea data-label="Before using the tool, record your preliminary law matches for Cases A–E and one clue for each." data-response="" id="initial-prediction" required></textarea></div><div class="organizer-card"><h3>Fair Competition Case Tool</h3><div class="response-group"><label for="law-case">Select a classroom case to review</label><select data-label="Select a classroom case to review" data-response="" id="law-case" required><option value="">Choose one</option><option>A — Competitor price agreement</option><option>B — Proposed stock acquisition</option><option>C — Misleading product claim</option><option>D — Unequal wholesale terms</option><option>E — Purchase of production assets</option></select></div><div class="table-wrapper"><table><caption>Review guide for the selected case</caption><thead><tr><th scope="col">Most directly relevant law</th><th scope="col">Concern</th><th scope="col">Evidence to examine</th><th scope="col">Responsible business action</th></tr></thead><tbody><tr><td id="law-name">—</td><td id="law-concern">—</td><td id="law-evidence">—</td><td id="law-action">—</td></tr></tbody></table></div><p id="law-feedback" role="status" aria-live="polite">Select a case to review the results.</p></div>
+<p>Use the five-law reference table in Section 03 if the tool is unavailable. Explain your thinking rather than copying the review guide.</p><div class="response-group"><label for="case-analysis">Review all five cases. For A–E, name the most directly relevant law, explain the concern in your own words, and identify one piece of evidence that would help assess it. Note any match you revised after reviewing the tool. Leave one case selected for your report.</label><textarea data-label="Review all five cases. For A–E, name the most directly relevant law, explain the concern in your own words, and identify one piece of evidence that would help assess it. Note any match you revised after reviewing the tool. Leave one case selected for your report." data-response="" id="case-analysis" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-5" aria-expanded="false" class="section-header" type="button"><span class="section-number">05</span><span class="section-heading"><span class="section-title">Mid-Lesson Check-In</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-5" hidden><fieldset data-question=""><legend>Two independent competitors agree on a fixed selling price. Which law most directly addresses this agreement?</legend><label><input data-correct="false" data-label="Two independent competitors agree on a fixed selling price. Which law most directly addresses this agreement?" data-response="" id="q1-0" name="q1" required type="radio" value="Celler-Kefauver Antimerger Act"> Celler-Kefauver Antimerger Act</label><label><input data-correct="true" data-label="Two independent competitors agree on a fixed selling price. Which law most directly addresses this agreement?" data-response="" id="q1-1" name="q1" required type="radio" value="Sherman Antitrust Act"> Sherman Antitrust Act</label><label><input data-correct="false" data-label="Two independent competitors agree on a fixed selling price. Which law most directly addresses this agreement?" data-response="" id="q1-2" name="q1" required type="radio" value="Robinson-Patman Act"> Robinson-Patman Act</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><fieldset data-question=""><legend>Which statement about wholesale price differences is most accurate?</legend><label><input data-correct="false" data-label="Which statement about wholesale price differences is most accurate?" data-response="" id="q2-0" name="q2" required type="radio" value="Every price difference is automatically unlawful."> Every price difference is automatically unlawful.</label><label><input data-correct="false" data-label="Which statement about wholesale price differences is most accurate?" data-response="" id="q2-1" name="q2" required type="radio" value="All wholesale discounts are always unlawful."> All wholesale discounts are always unlawful.</label><label><input data-correct="true" data-label="Which statement about wholesale price differences is most accurate?" data-response="" id="q2-2" name="q2" required type="radio" value="Certain differences may be unlawful under the Robinson-Patman Act, but the facts and lawful explanations matter."> Certain differences may be unlawful under the Robinson-Patman Act, but the facts and lawful explanations matter.</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><fieldset data-question=""><legend>Which legislation specifically expanded Section 7 of the Clayton Act to address asset acquisitions?</legend><label><input data-correct="true" data-label="Which legislation specifically expanded Section 7 of the Clayton Act to address asset acquisitions?" data-response="" id="q3-0" name="q3" required type="radio" value="Celler-Kefauver Antimerger Act"> Celler-Kefauver Antimerger Act</label><label><input data-correct="false" data-label="Which legislation specifically expanded Section 7 of the Clayton Act to address asset acquisitions?" data-response="" id="q3-1" name="q3" required type="radio" value="Federal Trade Commission Act"> Federal Trade Commission Act</label><label><input data-correct="false" data-label="Which legislation specifically expanded Section 7 of the Clayton Act to address asset acquisitions?" data-response="" id="q3-2" name="q3" required type="radio" value="Sherman Antitrust Act"> Sherman Antitrust Act</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-6" aria-expanded="false" class="section-header" type="button"><span class="section-number">06</span><span class="section-heading"><span class="section-title">Real Case Preview: E-Book Competition</span><span class="section-duration">7 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-6" hidden><p>Tomorrow, you will analyze a documented antitrust case more deeply. Today’s preview illustrates why the facts, law, evidence, and outcome matter.</p><div class="guided-example"><h3>United States v. Apple Inc. — e-book price fixing</h3><p>In 2012, the U.S. Department of Justice brought a civil antitrust lawsuit alleging that Apple helped coordinate publishers’ conduct to raise retail e-book prices. In 2013, a federal district court found Apple liable for orchestrating an unlawful agreement under Section 1 of the Sherman Act. The federal appeals court affirmed the finding in 2015. In 2016, the U.S. Supreme Court declined to review the case, leaving the lower-court judgment in place. The DOJ reported that the conduct increased prices for many e-book titles.</p><p><strong>Source:</strong> U.S. Department of Justice, <a href="https://www.justice.gov/archives/opa/pr/supreme-court-rejects-apples-request-review-e-books-antitrust-conspiracy-findings" target="_blank" rel="noopener">March 7, 2016 case update</a>; <a href="https://www.justice.gov/archives/opa/pr/second-circuit-affirms-apples-liability-se-unlawful-e-book-price-fixing-conspiracy" target="_blank" rel="noopener">June 30, 2015 appeals update</a>. The summary is provided here so no external site is required to complete this activity.</p></div><div class="response-group"><label for="case-facts">Identify the company, relevant market, law, and documented court outcome. Explain the difference between a lawsuit alleging a violation and a court finding a violation.</label><textarea data-label="Identify the company, relevant market, law, and documented court outcome. Explain the difference between a lawsuit alleging a violation and a court finding a violation." data-response="" id="case-facts" required></textarea></div><div class="response-group"><label for="case-impact">Explain how a price-fixing agreement could harm e-book buyers and independent price competition. Identify one reliable document or additional fact you would want to examine before preparing a multimedia case analysis.</label><textarea data-label="Explain how a price-fixing agreement could harm e-book buyers and independent price competition. Identify one reliable document or additional fact you would want to examine before preparing a multimedia case analysis." data-response="" id="case-impact" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-7" aria-expanded="false" class="section-header" type="button"><span class="section-number">07</span><span class="section-heading"><span class="section-title">Business Laboratory Connection</span><span class="section-duration">4 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-7" hidden><p>Continue your approved 28-slide Venture Blueprint. Today’s work supports Slide 30 – Antitrust Laws and Business Responsibility. Tomorrow, you will use a documented case to support Slide 31 – Antitrust Case Study and Competitive Recommendations.</p><div class="response-group"><label for="venture">Name your approved venture. Choose two of the five laws most relevant to possible decisions or risks in your classroom venture. For each, explain a relevant concern or why it might not apply directly. Recommend two fair practices that protect customer choice and support independent decisions. Identify one source you will use to verify your explanation.</label><textarea data-label="Name your approved venture. Choose two of the five laws most relevant to possible decisions or risks in your classroom venture. For each, explain a relevant concern or why it might not apply directly. Recommend two fair practices that protect customer choice and support independent decisions. Identify one source you will use to verify your explanation." data-response="" id="venture" required></textarea></div><p class="learning-note">A venture proposal is for education only. Do not arrange prices with competitors, make claims without supporting evidence, or implement transactions. No purchases, sales, sponsorships, contracts, competitor contact, or customer commitments are authorized without instructor approval.</p><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-8" aria-expanded="false" class="section-header" type="button"><span class="section-number">08</span><span class="section-heading"><span class="section-title">End-of-Lesson Knowledge Check</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-8" hidden><fieldset data-question=""><legend>Which statement best describes the purpose of antitrust laws?</legend><label><input data-correct="false" data-label="Which statement best describes the purpose of antitrust laws?" data-response="" id="q4-0" name="q4" required type="radio" value="Guarantee a profit for every business."> Guarantee a profit for every business.</label><label><input data-correct="true" data-label="Which statement best describes the purpose of antitrust laws?" data-response="" id="q4-1" name="q4" required type="radio" value="Protect competition and address certain practices that harm or threaten it."> Protect competition and address certain practices that harm or threaten it.</label><label><input data-correct="false" data-label="Which statement best describes the purpose of antitrust laws?" data-response="" id="q4-2" name="q4" required type="radio" value="Prohibit any business from becoming successful."> Prohibit any business from becoming successful.</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><div class="response-group"><label for="exit">Explain one difference between the Sherman Act and the Clayton Act as amended. What is one question you still have about evaluating a real antitrust case?</label><textarea data-label="Explain one difference between the Sherman Act and the Clayton Act as amended. What is one question you still have about evaluating a real antitrust case?" data-response="" id="exit" required></textarea></div><div class="learning-note"><strong>Module 25 makeup reminder</strong><p>Today, Wednesday, February 24, at 11:59 p.m. Central Time, Module 25 daily makeup closes. The normal 5% deduction of possible points per calendar day applies. Module 25 homework has no routine makeup period; the test was deferred to Module 26.</p><p>Today’s daily work is due at 11:10 a.m. for second block and 1:15 p.m. for third block. Module 26 late daily work closes Wednesday, March 3, at 11:59 p.m. Optional Innovation Exchange collaboration and the Enterprise Challenge close Friday, February 26, at 11:59 p.m. The combined Unit 06 test is planned for February 26; follow instructor directions if the NCCTC examination schedule requires changes. Homework has no routine makeup period.</p></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="submission-panel"><h2>Lesson Submission</h2><p>Complete all eight sections. Generate and copy your report, paste it into the Canvas assignment text entry, and submit. Verify successful submission in Canvas, then select Finish Lesson and Clear Responses below. Do not clear your responses before submitting.</p><div class="button-group"><button class="btn btn-primary" disabled id="generate-report" type="button">Generate Report</button><button class="btn btn-success" disabled id="copy-report" type="button">Copy Report</button></div><label for="report-output">Student Response Report</label><textarea class="report-output" id="report-output" readonly></textarea><button class="btn btn-reset btn-full" id="reset-lesson" type="button">Reset Lesson</button></section></main><footer class="lesson-footer"><p class="footer-motto">LEARN • APPLY • ACHIEVE</p><p class="footer-program">NCCTC Innovation and Multimedia Business Laboratory</p><p>Business, Marketing &amp; Finance I</p></footer></div><script id="antitrust-case-tool">
+document.addEventListener("DOMContentLoaded",()=>{
+ const cases={"A — Competitor price agreement": ["Sherman Antitrust Act", "Competitors agreeing to control prices is a serious concern.", "Evidence of an agreement and the parties involved; similar prices alone do not establish an agreement.", "Set prices independently using internal costs and public market information."], "B — Proposed stock acquisition": ["Clayton Act", "Section 7 addresses acquisitions that may substantially harm competition.", "Relevant market, customer alternatives, entry barriers, and likely competitive effects.", "Do not proceed with a real acquisition proposal; seek authorized review."], "C — Misleading product claim": ["Federal Trade Commission Act", "Misleading advertising may raise a consumer-protection concern under Section 5. The Act also addresses unfair methods of competition.", "Actual advertisement, supporting evidence, and what customers understood. A deceptive claim does not automatically prove an antitrust violation.", "Use accurate, supportable descriptions and correct misleading statements."], "D — Unequal wholesale terms": ["Robinson-Patman Act", "Certain discriminatory prices for goods sold to competing buyers may harm competition.", "Comparable goods, competing purchasers, comparable transactions, relevant interstate commerce, competitive injury, costs, and possible lawful explanations.", "Do not conclude that any volume discount is unlawful; record terms and seek authorized guidance."], "E — Purchase of production assets": ["Celler-Kefauver Antimerger Act", "The amendment broadened Clayton Act Section 7 so qualifying asset transactions can be reviewed for harm to competition.", "Which assets are bought, alternatives, entry barriers, and likely market effects.", "Do not implement a transaction; seek authorized review of competitive effects."]};
+ const choice=document.getElementById("law-case");
+ const outputs=["law-name","law-concern","law-evidence","law-action"].map(id=>document.getElementById(id));
+ const note=document.getElementById("law-feedback");
+ function render(){
+  const value=cases[choice.value];
+  if(!value){outputs.forEach(el=>el.textContent="—");note.textContent="Select a case to review the results.";return;}
+  value.forEach((v,i)=>outputs[i].textContent=v);
+  note.textContent="Review the most directly relevant law and evidence for "+choice.value+". This is a classroom example, not a legal determination.";
+ }
+ choice.addEventListener("input",render);choice.addEventListener("change",render);
+ // Refresh after the shared lesson engine restores or clears its controls.
+ setTimeout(()=>{render();for(const id of ["reset-lesson","finish-lesson"]){document.getElementById(id)?.addEventListener("click",()=>setTimeout(render,0));}},0);
+});
+</script></body></html>
