@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<!-- NCCTC Module 25 Day 01 | Version 1.0.0 | MDE Unit 06 Competency 1 (DOK 4), supporting Competencies 4 and 5. Approved Module 24 Day 01 design; shared lesson.css v1.0.0 and lesson.js v1.1.0; matching offline fallbacks. --><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1" name="viewport"><title>BMF I | Module 25 | Understanding Microeconomics and Economic Utility</title><style id="ncctc-style-fallback" media="not all">/* ==================================================
+   NCCTC MASTER INTERACTIVE LESSON STYLESHEET
+   Business, Marketing & Finance
+   Version: 1.0.0
+   ================================================== */
+
+/* 01. Institutional Branding */
+
+:root {
+    --navy: #040F26;
+    --gold: #BE902F;
+    --royal-blue: #2457A7;
+    --light-blue: #EAF0F6;
+    --light-gold: #F8F5ED;
+    --platinum: #D5DBE2;
+    --white: #FFFFFF;
+    --background: #F2F4F6;
+    --text: #222222;
+    --success: #287A45;
+    --error: #B42318;
+    --radius: 8px;
+}
+
+/* 02. Global Layout */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 16px;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.lesson-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+/* 03. Institutional Header */
+
+.lesson-header {
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 30px 20px;
+    border-bottom: 5px solid var(--gold);
+}
+
+.school-name {
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.course-name {
+    font-size: 22px;
+    margin: 12px 0;
+}
+
+.lesson-title {
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.lesson-identifier {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.lesson-duration {
+    font-size: 14px;
+}
+
+.gold-divider {
+    border: 0;
+    border-top: 2px solid var(--gold);
+    margin: 20px auto;
+    width: 85%;
+}
+
+/* 04. Main Lesson Content */
+
+.lesson-content {
+    padding: 25px;
+}
+
+h2 {
+    color: var(--navy);
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 8px;
+}
+
+h3, h4 {
+    color: var(--navy);
+}
+
+/* 05. Instructional Panels */
+
+.essential-question,
+.learning-objectives,
+.instructor-checkpoint {
+    background: var(--light-gold);
+    border-left: 5px solid var(--gold);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+.instructions,
+.learning-note,
+.guided-example {
+    background: var(--light-blue);
+    border-left: 5px solid var(--royal-blue);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+/* 06. Student Information */
+
+.student-information {
+    padding: 20px;
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 6px;
+}
+
+/* 07. Progress Indicator */
+
+.progress-container {
+    margin: 20px 0 25px;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    background: var(--platinum);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--gold);
+    transition: width 0.3s ease;
+}
+
+/* 08. Expandable Lesson Sections */
+
+.lesson-section {
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 18px;
+    background: var(--white);
+    color: var(--navy);
+    text-align: left;
+    border: 0;
+    cursor: pointer;
+}
+
+.section-header:hover {
+    background: var(--light-blue);
+}
+
+.section-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background: var(--navy);
+    color: var(--gold);
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+.section-heading {
+    flex: 1;
+}
+
+.section-title {
+    display: block;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.section-duration {
+    display: block;
+    color: #555555;
+    font-size: 13px;
+}
+
+.section-content {
+    padding: 20px;
+    border-top: 1px solid var(--platinum);
+}
+
+.section-content[hidden] {
+    display: none;
+}
+
+.lesson-section.completed {
+    border-color: var(--success);
+}
+
+.lesson-section.completed .section-number {
+    background: var(--success);
+    color: var(--white);
+}
+
+/* 09. Student Response Fields */
+
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #929CAA;
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 16px;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: var(--royal-blue);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid var(--royal-blue);
+    outline-offset: 2px;
+}
+
+.response-group {
+    margin-bottom: 20px;
+}
+
+/* 10. Vocabulary and Graphic Organizers */
+
+.vocabulary-card,
+.organizer-card {
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin: 15px 0;
+}
+
+.vocabulary-term {
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.organizer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+/* 11. Instructional Tables */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th {
+    background: var(--navy);
+    color: var(--white);
+    text-align: left;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid var(--platinum);
+    vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+    background: var(--background);
+}
+
+/* 12. Instructional Videos */
+
+.video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--navy);
+    overflow: hidden;
+    border-radius: var(--radius);
+    margin: 20px 0;
+}
+
+.video-container iframe,
+.video-container video {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* 13. Buttons and Navigation */
+
+button {
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-primary {
+    background: var(--royal-blue);
+    color: var(--white);
+}
+
+.btn-secondary {
+    background: var(--white);
+    color: var(--navy);
+    border-color: var(--navy);
+}
+
+.btn-success {
+    background: var(--success);
+    color: var(--white);
+}
+
+.btn-reset {
+    background: var(--white);
+    color: var(--error);
+    border-color: var(--error);
+}
+
+.btn-full {
+    width: 100%;
+    margin-top: 12px;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--royal-blue);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+/* 14. Feedback and Validation */
+
+.feedback {
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 6px;
+}
+
+.feedback-success {
+    background: #E8F5EC;
+    color: var(--success);
+    border-left: 4px solid var(--success);
+}
+
+.feedback-error {
+    background: #FDECEC;
+    color: var(--error);
+    border-left: 4px solid var(--error);
+}
+
+.invalid-response {
+    border: 2px solid var(--error) !important;
+}
+
+/* 15. Lesson Submission */
+
+.submission-panel {
+    background: var(--light-gold);
+    padding: 25px;
+    border: 1px solid var(--platinum);
+    border-top: 4px solid var(--gold);
+    border-radius: var(--radius);
+    margin-top: 30px;
+}
+
+.report-output {
+    min-height: 250px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: var(--white);
+}
+
+.save-status {
+    font-size: 13px;
+    color: #555555;
+}
+
+/* 16. Institutional Footer */
+
+.lesson-footer {
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 25px 15px;
+    border-top: 5px solid var(--gold);
+}
+
+.footer-motto {
+    color: var(--gold);
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.footer-program {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+/* 17. Responsive Design */
+
+@media (max-width: 600px) {
+    body {
+        padding: 5px;
+    }
+
+    .lesson-content {
+        padding: 15px;
+    }
+
+    .lesson-title {
+        font-size: 25px;
+    }
+
+    .course-name {
+        font-size: 19px;
+    }
+
+    .section-header {
+        padding: 12px;
+    }
+
+    .section-content {
+        padding: 15px;
+    }
+
+    .organizer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .button-group .btn {
+        width: 100%;
+    }
+}
+
+/* 18. Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* END OF MASTER LESSON STYLESHEET */
+</style><link href="../../../assets/css/lesson.css" rel="stylesheet" onerror="document.getElementById('ncctc-style-fallback').media='all'"><script id="ncctc-engine-fallback" type="text/plain">/* ==================================================
+   NCCTC MASTER INTERACTIVE LESSON ENGINE
+   Business, Marketing & Finance
+   Version: 1.1.0
+   ================================================== */
+
+"use strict";
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const sections = Array.from(
+        document.querySelectorAll(".lesson-section")
+    );
+
+    if (!sections.length) return;
+
+    const studentName = document.getElementById("student-name");
+    const progressFill = document.getElementById("progress-fill");
+    const progressText = document.getElementById("progress-text");
+    const reportOutput = document.getElementById("report-output");
+    const generateButton = document.getElementById("generate-report");
+    const copyButton = document.getElementById("copy-report");
+    const resetButton = document.getElementById("reset-lesson");
+    const saveStatus = document.getElementById("save-status");
+
+    const storageKey = "NCCTC-LESSON:" + window.location.pathname;
+
+    const completed = new Set();
+
+    const fields = Array.from(
+        document.querySelectorAll("[data-response]")
+    );
+
+    /* 01. Expandable Lesson Sections */
+
+    function openSection(index) {
+        sections.forEach((section, i) => {
+            const content = section.querySelector(".section-content");
+            const header = section.querySelector(".section-header");
+            const isOpen = i === index;
+
+            if (content) content.hidden = !isOpen;
+
+            if (header) {
+                header.setAttribute("aria-expanded", String(isOpen));
+            }
+        });
+    }
+
+    sections.forEach((section, index) => {
+        const header = section.querySelector(".section-header");
+
+        if (header) {
+            header.addEventListener("click", () => {
+                const content = section.querySelector(".section-content");
+                if (content) {
+                    openSection(content.hidden ? index : -1);
+                }
+            });
+        }
+    });
+
+    /* 02. Response Validation */
+
+    function hasResponse(field) {
+        if (field.type === "checkbox") {
+            return field.checked;
+        }
+
+        if (field.type === "radio") {
+            return fields.some(item =>
+                item.type === "radio" &&
+                item.name === field.name &&
+                item.checked
+            );
+        }
+
+        return String(field.value).trim().length > 0 &&
+               field.checkValidity();
+    }
+
+    function validateSection(section) {
+        const required = Array.from(
+            section.querySelectorAll("[data-response][required]")
+        );
+
+        let valid = true;
+        let firstInvalid = null;
+
+        required.forEach(field => {
+            const answered = hasResponse(field);
+
+            field.classList.toggle("invalid-response", !answered);
+
+            if (!answered) {
+                valid = false;
+                if (!firstInvalid) firstInvalid = field;
+            }
+        });
+
+        if (firstInvalid) firstInvalid.focus();
+
+        return valid;
+    }
+
+    /* 03. Progress Tracking */
+
+    function updateProgress() {
+        const percentage = Math.round(
+            completed.size / sections.length * 100
+        );
+
+        if (progressFill) {
+            progressFill.style.width = percentage + "%";
+            progressFill.setAttribute("aria-valuenow", percentage);
+        }
+
+        if (progressText) {
+            progressText.textContent = percentage + "%";
+        }
+
+        sections.forEach((section, index) => {
+            section.classList.toggle(
+                "completed",
+                completed.has(index)
+            );
+        });
+
+        if (generateButton) {
+            generateButton.disabled =
+                completed.size !== sections.length ||
+                !studentName ||
+                !studentName.value.trim();
+        }
+    }
+
+    /* 04. Complete and Continue */
+
+    sections.forEach((section, index) => {
+        const button = section.querySelector("[data-complete]");
+
+        if (!button) return;
+
+        button.addEventListener("click", () => {
+            if (!validateSection(section)) {
+                alert("Please complete all required responses.");
+                return;
+            }
+
+            completed.add(index);
+
+            updateProgress();
+            saveDraft();
+
+            if (index < sections.length - 1) {
+                openSection(index + 1);
+                sections[index + 1].scrollIntoView({
+                    block: "start"
+                });
+            } else {
+                openSection(-1);
+
+                const submission = document.querySelector(
+                    ".submission-panel"
+                );
+
+                if (submission) {
+                    submission.scrollIntoView({
+                        block: "start"
+                    });
+                }
+            }
+        });
+    });
+
+    /* 05. Automatic Session Saving */
+
+    function saveDraft() {
+        try {
+            const draft = {
+                studentName: studentName ? studentName.value : "",
+                completed: Array.from(completed),
+                responses: fields.map(field => ({
+                    id: field.id,
+                    value: field.value,
+                    checked: field.checked
+                }))
+            };
+
+            sessionStorage.setItem(
+                storageKey,
+                JSON.stringify(draft)
+            );
+
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Draft saved for this browser session.";
+            }
+
+        } catch (error) {
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Automatic saving is unavailable.";
+            }
+        }
+    }
+
+    function restoreDraft() {
+        try {
+            const saved = sessionStorage.getItem(storageKey);
+
+            if (!saved) return;
+
+            const draft = JSON.parse(saved);
+
+            if (studentName) {
+                studentName.value = draft.studentName || "";
+            }
+
+            (draft.responses || []).forEach(response => {
+                const field = fields.find(
+                    item => item.id === response.id
+                );
+
+                if (!field) return;
+
+                field.value = response.value;
+
+                if (
+                    field.type === "checkbox" ||
+                    field.type === "radio"
+                ) {
+                    field.checked = response.checked;
+                }
+            });
+
+            (draft.completed || []).forEach(index => {
+                if (
+                    sections[index] &&
+                    Array.from(sections[index].querySelectorAll(
+                        "[data-response][required]"
+                    )).every(hasResponse)
+                ) {
+                    completed.add(index);
+                }
+            });
+
+        } catch (error) {
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Previous draft could not be restored.";
+            }
+        }
+    }
+
+    /* 06. Monitor Response Changes */
+
+    function clearReport() {
+        if (reportOutput) reportOutput.value = "";
+        if (copyButton) copyButton.disabled = true;
+    }
+
+    function responseChanged(field) {
+        field.classList.remove("invalid-response");
+
+        const section = field.closest(".lesson-section");
+        const index = sections.indexOf(section);
+
+        if (index >= 0) {
+            completed.delete(index);
+        }
+
+        clearReport();
+        updateProgress();
+        saveDraft();
+    }
+
+    fields.forEach(field => {
+        field.addEventListener("input", () => responseChanged(field));
+        field.addEventListener("change", () => responseChanged(field));
+    });
+
+    if (studentName) {
+        studentName.addEventListener("input", () => {
+            clearReport();
+            updateProgress();
+            saveDraft();
+        });
+    }
+
+    /* 07. Practice Knowledge Check Feedback */
+
+    document.querySelectorAll("[data-check-answer]").forEach(button => {
+        button.addEventListener("click", () => {
+            const question = button.closest("[data-question]");
+
+            if (!question) return;
+
+            const selected = question.querySelector(
+                'input[type="radio"]:checked'
+            );
+
+            const feedback = question.querySelector(".feedback");
+
+            if (!feedback) return;
+
+            feedback.hidden = false;
+
+            if (!selected) {
+                feedback.textContent = "Select an answer first.";
+                feedback.className = "feedback feedback-error";
+                return;
+            }
+
+            const correct = selected.dataset.correct === "true";
+
+            feedback.textContent = correct
+                ? "Correct. Well done!"
+                : "Review the instructional material and try again.";
+
+            feedback.className = correct
+                ? "feedback feedback-success"
+                : "feedback feedback-error";
+        });
+    });
+
+    /* 08. Generate Student Response Report */
+
+    function generateReport() {
+        if (!studentName || !studentName.value.trim()) {
+            alert("Please enter your full name.");
+            if (studentName) studentName.focus();
+            return;
+        }
+
+        if (completed.size !== sections.length) {
+            alert("Complete every lesson section first.");
+            return;
+        }
+
+        for (let i = 0; i < sections.length; i++) {
+            const required = Array.from(
+                sections[i].querySelectorAll(
+                    "[data-response][required]"
+                )
+            );
+
+            if (!required.every(hasResponse)) {
+                completed.delete(i);
+                openSection(i);
+                validateSection(sections[i]);
+                updateProgress();
+                saveDraft();
+                return;
+            }
+        }
+
+        const lessonTitle =
+            document.querySelector(".lesson-title")?.textContent.trim()
+            || document.title;
+
+        const lessonIdentifier =
+            document.querySelector(".lesson-identifier")?.textContent.trim()
+            || "";
+
+        const lines = [
+            "NCCTC INTERACTIVE LESSON RESPONSE REPORT",
+            "========================================",
+            "",
+            "Student: " + studentName.value.trim(),
+            "Lesson: " + lessonTitle,
+            "Identifier: " + lessonIdentifier,
+            "Report Generated: " + new Date().toLocaleString(),
+            "Sections Completed: " + completed.size +
+                " of " + sections.length,
+            ""
+        ];
+
+        sections.forEach((section, index) => {
+            const title =
+                section.querySelector(".section-title")?.textContent.trim()
+                || "Section " + (index + 1);
+
+            lines.push("----------------------------------------");
+            lines.push((index + 1) + ". " + title);
+            lines.push("");
+
+            section.querySelectorAll("[data-response]").forEach(field => {
+
+                if (field.type === "radio" && !field.checked) return;
+
+                const label =
+                    field.dataset.label ||
+                    field.name ||
+                    field.id ||
+                    "Response";
+
+                let answer = field.value.trim();
+
+                if (field.type === "checkbox") {
+                    answer = field.checked ? "Yes" : "No";
+                }
+
+                lines.push(label + ":");
+                lines.push(answer || "Not answered");
+                lines.push("");
+            });
+        });
+
+        lines.push("END OF STUDENT RESPONSE REPORT");
+        lines.push("LEARN • APPLY • ACHIEVE");
+
+        if (reportOutput) {
+            reportOutput.value = lines.join("\n");
+        }
+
+        if (copyButton) copyButton.disabled = false;
+
+        saveDraft();
+    }
+
+    if (generateButton) {
+        generateButton.addEventListener("click", generateReport);
+    }
+
+    /* 09. Copy Report for Canvas Submission */
+
+    if (copyButton) {
+        copyButton.addEventListener("click", async () => {
+            if (!reportOutput || !reportOutput.value) return;
+
+            try {
+                await navigator.clipboard.writeText(
+                    reportOutput.value
+                );
+
+                alert(
+                    "Report copied. Paste it into your Canvas assignment."
+                );
+
+            } catch (error) {
+                reportOutput.focus();
+                reportOutput.select();
+
+                alert(
+                    "Press Ctrl+C or Command+C to copy your selected report."
+                );
+            }
+        });
+    }
+
+    /* 10. Reset Lesson */
+
+    if (resetButton) {
+        resetButton.addEventListener("click", () => {
+
+            const confirmed = confirm(
+                "Reset this lesson? All current responses will be erased."
+            );
+
+            if (!confirmed) return;
+
+            fields.forEach(field => {
+                if (
+                    field.type === "checkbox" ||
+                    field.type === "radio"
+                ) {
+                    field.checked = false;
+                } else {
+                    field.value = "";
+                }
+
+                field.classList.remove("invalid-response");
+            });
+
+            if (studentName) studentName.value = "";
+
+            document.querySelectorAll(".feedback").forEach(feedback => {
+                feedback.textContent = "";
+                feedback.hidden = true;
+            });
+
+            completed.clear();
+            clearReport();
+
+            try {
+                sessionStorage.removeItem(storageKey);
+            } catch (error) {
+                // Continue resetting if storage is unavailable.
+            }
+
+            updateProgress();
+            openSection(0);
+
+            if (saveStatus) {
+                saveStatus.textContent = "Lesson reset.";
+            }
+
+            window.scrollTo(0, 0);
+        });
+    }
+/* 10A. Finish Lesson and Clear Responses */
+
+const submissionPanel = document.querySelector(".submission-panel");
+
+if (submissionPanel && resetButton) {
+
+    const finishPanel = document.createElement("div");
+
+    finishPanel.className = "instructions";
+    finishPanel.style.marginTop = "25px";
+
+    finishPanel.innerHTML = `
+        <h3>Finish Your Lesson</h3>
+
+        <p>After submitting your student response report
+        in Canvas, confirm your submission below.</p>
+
+        <label style="display:flex; align-items:flex-start;
+                      gap:10px; font-weight:normal;">
+
+            <input type="checkbox"
+                   id="confirm-canvas-submission"
+                   style="margin-top:6px;">
+
+            <span>I have successfully submitted my
+            assignment in Canvas.</span>
+
+        </label>
+
+        <button type="button"
+                id="finish-lesson"
+                class="btn btn-success btn-full"
+                disabled>
+
+            Finish Lesson and Clear Responses
+
+        </button>
+
+        <p id="finish-status"
+           role="status"
+           aria-live="polite"></p>
+    `;
+
+    submissionPanel.appendChild(finishPanel);
+
+    const confirmation = document.getElementById(
+        "confirm-canvas-submission"
+    );
+
+    const finishButton = document.getElementById(
+        "finish-lesson"
+    );
+
+    const finishStatus = document.getElementById(
+        "finish-status"
+    );
+
+    function updateFinishButton() {
+        finishButton.disabled =
+            !confirmation.checked ||
+            completed.size !== sections.length ||
+            !reportOutput ||
+            !reportOutput.value.trim();
+    }
+
+    confirmation.addEventListener(
+        "change", updateFinishButton
+    );
+
+    if (generateButton) {
+        generateButton.addEventListener(
+            "click", updateFinishButton
+        );
+    }
+
+    fields.forEach(field => {
+        field.addEventListener("input", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+
+        field.addEventListener("change", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+    });
+
+    if (studentName) {
+        studentName.addEventListener("input", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+    }
+
+    resetButton.addEventListener("click", () => {
+        confirmation.checked = false;
+        finishStatus.textContent = "";
+        updateFinishButton();
+    });
+
+    finishButton.addEventListener("click", () => {
+
+        if (finishButton.disabled) return;
+
+        const confirmed = confirm(
+            "Have you successfully submitted your report " +
+            "in Canvas? Your lesson responses will now " +
+            "be permanently cleared from this session."
+        );
+
+        if (!confirmed) return;
+
+        fields.forEach(field => {
+
+            if (
+                field.type === "checkbox" ||
+                field.type === "radio"
+            ) {
+                field.checked = false;
+            } else {
+                field.value = "";
+            }
+
+            field.classList.remove("invalid-response");
+        });
+
+        if (studentName) studentName.value = "";
+
+        document.querySelectorAll(".feedback")
+            .forEach(feedback => {
+                feedback.textContent = "";
+                feedback.hidden = true;
+            });
+
+        completed.clear();
+        clearReport();
+
+        try {
+            sessionStorage.removeItem(storageKey);
+        } catch (error) {
+            // Continue clearing visible responses.
+        }
+
+        confirmation.checked = false;
+
+        updateProgress();
+        updateFinishButton();
+        openSection(-1);
+
+        if (saveStatus) {
+            saveStatus.textContent = "Lesson responses cleared.";
+        }
+
+        finishStatus.className =
+            "feedback feedback-success";
+
+        finishStatus.textContent =
+            "Lesson finished. Your responses have been " +
+            "cleared. You may proceed to your next " +
+            "Canvas activity.";
+    });
+}
+
+    /* 11. Initialize Lesson */
+
+    restoreDraft();
+    clearReport();
+    updateProgress();
+
+    const firstIncomplete = sections.findIndex(
+        (section, index) => !completed.has(index)
+    );
+
+    openSection(firstIncomplete);
+
+});
+
+/* END OF MASTER INTERACTIVE LESSON ENGINE */
+</script><script defer src="../../../assets/js/lesson.js" onerror="var fallback=document.createElement('script');fallback.textContent=document.getElementById('ncctc-engine-fallback').textContent;document.head.appendChild(fallback);"></script><style id="ncctc-venn-layout">
+.venn-outline{position:relative;height:145px;max-width:420px;margin:10px auto 14px;isolation:isolate}
+.venn-outline::before,.venn-outline::after{content:"";position:absolute;top:4px;width:62%;height:132px;border:2px solid #2457A7;border-radius:50%;background:rgba(36,87,167,.12);z-index:-1}
+.venn-outline::before{left:2%;}.venn-outline::after{right:2%;border-color:#BE902F;background:rgba(190,144,47,.13)}
+.venn-outline .venn-zone-labels{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;text-align:center;font-weight:bold;color:#040F26;padding:0 6px}
+.venn-answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.venn-answers .response-group{min-width:0}
+@media(max-width:600px){.venn-answers{grid-template-columns:1fr}.venn-outline{height:120px}.venn-outline::before,.venn-outline::after{height:110px}.venn-outline .venn-zone-labels{font-size:14px}}
+</style></head><body><div class="lesson-container"><header class="lesson-header"><p class="school-name">Noxubee County Career &amp; Technical Center</p><p class="course-name">Business, Marketing &amp; Finance I</p><hr class="gold-divider"><h1 class="lesson-title">Understanding Microeconomics and Economic Utility</h1><p class="lesson-identifier">Module 25 | Day 01</p><p class="lesson-duration">45 Minutes • Instructor-Led Lesson • 25 Daily Points</p></header><main class="lesson-content"><noscript>JavaScript is required to complete this lesson. Contact your instructor.</noscript><div class="essential-question"><strong>Essential Question</strong><p>How do markets, prices, and economic utilities help businesses create value for customers?</p></div><div class="learning-objectives"><strong>Learning Objectives</strong><p>Define microeconomics and explain how markets and prices guide choices; describe the five economic utilities; compare four utilities in two Venn diagrams; and connect customer value, prices, and business decisions to your existing venture.</p></div><div class="student-information"><label for="student-name">Student Name</label><input autocomplete="off" id="student-name" required="" type="text"><p class="save-status" id="save-status" role="status">Draft saving is limited to this browser session. On a shared computer, select Finish Lesson and Clear Responses after confirming submission in Canvas, then close the tab when finished.</p></div><div class="progress-container"><div class="progress-heading"><span>Lesson Progress</span><span id="progress-text">0%</span></div><div class="progress-track"><div aria-label="Lesson completion" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="progress-fill" id="progress-fill" role="progressbar"></div></div></div><section class="lesson-section"><button aria-controls="section-1" aria-expanded="true" class="section-header" type="button"><span class="section-number">01</span><span class="section-heading"><span class="section-title">Bell Ringer</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-1"><p>Two hypothetical businesses sell the same design notebook. Store A charges $8 and is near school. Store B charges $6, but it is a 30-minute drive away. Both notebooks are the same quality. A customer has $10 and needs a notebook before class.</p><div class="response-group"><label for="bell">Which store might the customer choose? Support your decision using price, location, and the customer’s need. Why might a second customer choose differently?</label><textarea data-label="Which store might the customer choose? Support your decision using price, location, and the customer’s need. Why might a second customer choose differently?" data-response="" id="bell" required></textarea></div><p class="learning-note">Price matters, but buyers also consider the usefulness of a product or service and the effort needed to obtain it. The examples in this lesson are hypothetical.</p><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-2" aria-expanded="false" class="section-header" type="button"><span class="section-number">02</span><span class="section-heading"><span class="section-title">Know and Want to Know</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-2" hidden=""><div class="response-group"><label for="know">What do you already know about how customers and businesses make choices in a market?</label><textarea data-label="What do you already know about how customers and businesses make choices in a market?" data-response="" id="know" required></textarea></div><div class="response-group"><label for="want">What do you want to learn about creating customer value through goods or services?</label><textarea data-label="What do you want to learn about creating customer value through goods or services?" data-response="" id="want" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-3" aria-expanded="false" class="section-header" type="button"><span class="section-number">03</span><span class="section-heading"><span class="section-title">Instructor-Led Learning</span><span class="section-duration">15 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-3" hidden=""><div class="instructor-checkpoint"><strong>Instructor-led instruction</strong><p>Wait for your instructor’s directions. Read and discuss the examples together. Ask questions before continuing.</p></div>
+<h3>From economics to microeconomics</h3><p>In previous modules, you studied scarcity, trade, price signals, and economic systems. <strong>Microeconomics</strong> studies the decisions of individual consumers, businesses, and specific markets. It explores why people buy, why companies produce or sell, and how their decisions affect prices and quantities. For example, a Business Lab team might compare demand for two poster packages and decide how many to produce.</p>
+<p>In the U.S. economy, buyers and sellers interact in markets. Prices provide information and incentives: rising demand may encourage businesses to produce more, while a price above a customer’s budget may lead the customer to select another product. Businesses also consider the value of what they offer. A lower price is not the only way to attract customers. Other things equal, higher willingness and ability to buy at each price can increase demand.</p>
+<h3>Key vocabulary</h3><div class="table-wrapper"><table><caption>Words used in microeconomics</caption><thead><tr><th scope="col">Term</th><th scope="col">Meaning</th><th scope="col">Business Lab example</th></tr></thead><tbody><tr><td>Microeconomics</td><td>Study of choices made by individuals, firms, and specific markets.</td><td>Comparing demand for two school event products.</td></tr><tr><td>Market</td><td>An arrangement in which buyers and sellers exchange goods or services.</td><td>Customers compare prices for printed programs.</td></tr><tr><td>Price</td><td>The amount paid for a good or service.</td><td>A $12 charge for a poster package.</td></tr><tr><td>Utility</td><td>Usefulness or satisfaction a customer gains from a good or service.</td><td>A design meets a customer’s purpose.</td></tr><tr><td>Form utility</td><td>Value created by changing materials or ideas into a useful good or service.</td><td>Turning a photo and text into a finished event flyer.</td></tr><tr><td>Place utility</td><td>Value created by making a good or service available where customers need it.</td><td>Offering an approved pickup location at the school.</td></tr><tr><td>Time utility</td><td>Value created by providing a good or service when customers need it.</td><td>Completing programs before an event.</td></tr><tr><td>Possession utility</td><td>Value created by making ownership or access easier for a customer.</td><td>Providing a simple, approved way to order and receive a print.</td></tr><tr><td>Information utility</td><td>Value created by providing useful information for customer decisions.</td><td>Explaining sizes, features, price, and order requirements.</td></tr></tbody></table></div>
+<h3>Five ways to create customer value</h3><p>Suppose the Business Lab develops a media package for a school event. The team transforms raw images into an edited product (form), makes it available at an accessible location or online channel (place), delivers it by the deadline (time), provides a clear approved ordering and delivery process (possession), and supplies information about formats, features, and cost (information). Several utilities can be present in the same offer. Each describes a different way value is created.</p>
+<p>Utility is not the same as profit. A change that customers value may also increase business costs. The business must consider costs, prices, demand, and its resources before changing an offer.</p><div class="response-group"><label for="reading">Explain how one change to a product or service could create a particular utility, affect a buyer’s choices, and influence the business’s pricing or production decision.</label><textarea data-label="Explain how one change to a product or service could create a particular utility, affect a buyer’s choices, and influence the business’s pricing or production decision." data-response="" id="reading" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-4" aria-expanded="false" class="section-header" type="button"><span class="section-number">04</span><span class="section-heading"><span class="section-title">Economic Utility Venn Diagrams</span><span class="section-duration">8 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-4" hidden=""><p>Complete both Venn diagrams. In each diagram, the outside regions explain ways the two utilities are different. The overlap explains one way they are alike. Use specific workplace or customer examples, not just repeated definitions.</p><div class="organizer-card"><h3>Venn Diagram 1 – Form and Place Utility</h3><div class="venn-outline" role="img" aria-label="Two overlapping circles: Form only, similarities in the overlap, Place only"><div class="venn-zone-labels"><span>Form<br>only</span><span>Both</span><span>Place<br>only</span></div></div><div class="venn-answers"><div class="response-group"><label for="venn1-left">Form only: Define form utility and give one Business Lab or customer example unique to this utility.</label><textarea data-label="Form only: Define form utility and give one Business Lab or customer example unique to this utility." data-response="" id="venn1-left" required></textarea></div><div class="response-group"><label for="venn1-both">Form and Place: Explain one way both utilities are alike in creating customer value.</label><textarea data-label="Form and Place: Explain one way both utilities are alike in creating customer value." data-response="" id="venn1-both" required></textarea></div><div class="response-group"><label for="venn1-right">Place only: Define place utility and give one Business Lab or customer example unique to this utility.</label><textarea data-label="Place only: Define place utility and give one Business Lab or customer example unique to this utility." data-response="" id="venn1-right" required></textarea></div></div></div><div class="organizer-card"><h3>Venn Diagram 2 – Time and Possession Utility</h3><div class="venn-outline" role="img" aria-label="Two overlapping circles: Time only, similarities in the overlap, Possession only"><div class="venn-zone-labels"><span>Time<br>only</span><span>Both</span><span>Possession<br>only</span></div></div><div class="venn-answers"><div class="response-group"><label for="venn2-left">Time only: Define time utility and give one Business Lab or customer example unique to this utility.</label><textarea data-label="Time only: Define time utility and give one Business Lab or customer example unique to this utility." data-response="" id="venn2-left" required></textarea></div><div class="response-group"><label for="venn2-both">Time and Possession: Explain one way both utilities are alike in creating customer value.</label><textarea data-label="Time and Possession: Explain one way both utilities are alike in creating customer value." data-response="" id="venn2-both" required></textarea></div><div class="response-group"><label for="venn2-right">Possession only: Define possession utility and give one Business Lab or customer example unique to this utility.</label><textarea data-label="Possession only: Define possession utility and give one Business Lab or customer example unique to this utility." data-response="" id="venn2-right" required></textarea></div></div></div><div class="learning-note"><strong>Information utility:</strong> You will apply the fifth utility in the next activity. Four utilities are compared in these two diagrams.</div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-5" aria-expanded="false" class="section-header" type="button"><span class="section-number">05</span><span class="section-heading"><span class="section-title">Mid-Lesson Check-In</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-5" hidden=""><fieldset data-question=""><legend>Which situation is most directly an example of form utility?</legend><label><input data-correct="false" data-label="Which situation is most directly an example of form utility?" data-response="" id="q1-0" name="q1" required type="radio" value="Providing a product at a convenient pickup location."> Providing a product at a convenient pickup location.</label><label><input data-correct="true" data-label="Which situation is most directly an example of form utility?" data-response="" id="q1-1" name="q1" required type="radio" value="Turning blank materials into personalized event badges."> Turning blank materials into personalized event badges.</label><label><input data-correct="false" data-label="Which situation is most directly an example of form utility?" data-response="" id="q1-2" name="q1" required type="radio" value="Giving customers a clear list of prices and features."> Giving customers a clear list of prices and features.</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><fieldset data-question=""><legend>A team completes a requested order before a customer’s event. Which utility does this most directly create?</legend><label><input data-correct="true" data-label="A team completes a requested order before a customer’s event. Which utility does this most directly create?" data-response="" id="q2-0" name="q2" required type="radio" value="Time utility."> Time utility.</label><label><input data-correct="false" data-label="A team completes a requested order before a customer’s event. Which utility does this most directly create?" data-response="" id="q2-1" name="q2" required type="radio" value="Place utility."> Place utility.</label><label><input data-correct="false" data-label="A team completes a requested order before a customer’s event. Which utility does this most directly create?" data-response="" id="q2-2" name="q2" required type="radio" value="Possession utility."> Possession utility.</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><fieldset data-question=""><legend>Which statement best explains why a business studies microeconomics?</legend><label><input data-correct="false" data-label="Which statement best explains why a business studies microeconomics?" data-response="" id="q3-0" name="q3" required type="radio" value="It measures all production in an entire country only."> It measures all production in an entire country only.</label><label><input data-correct="false" data-label="Which statement best explains why a business studies microeconomics?" data-response="" id="q3-1" name="q3" required type="radio" value="It guarantees a business will make a profit."> It guarantees a business will make a profit.</label><label><input data-correct="true" data-label="Which statement best explains why a business studies microeconomics?" data-response="" id="q3-2" name="q3" required type="radio" value="It helps explain individual buyer and seller decisions, prices, and choices in specific markets."> It helps explain individual buyer and seller decisions, prices, and choices in specific markets.</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-6" aria-expanded="false" class="section-header" type="button"><span class="section-number">06</span><span class="section-heading"><span class="section-title">Write, Pair, Share</span><span class="section-duration">5 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-6" hidden=""><p>A hypothetical design service offers an $18 event package. Customers are confused about what is included and how to place an order. The team has enough time to create an accurate one-page product description with sample sizes, features, price, and ordering steps. It can also prepare an approved pickup schedule.</p><div class="response-group"><label for="write">Write: Explain how the product description creates information utility, and how the pickup schedule could create time or place utility. Which change would you prioritize for these customers and why? Identify one cost or resource the business should consider.</label><textarea data-label="Write: Explain how the product description creates information utility, and how the pickup schedule could create time or place utility. Which change would you prioritize for these customers and why? Identify one cost or resource the business should consider." data-response="" id="write" required></textarea></div><p><strong>Pair:</strong> Compare your explanation with a partner. Discuss which improvement could influence customers’ willingness to buy at the current price. Share when called upon.</p><div class="response-group"><label for="pair">Record one new idea or evidence-based reason you gained from the discussion. If your instructor directs independent work, record another reasonable viewpoint and explain it.</label><textarea data-label="Record one new idea or evidence-based reason you gained from the discussion. If your instructor directs independent work, record another reasonable viewpoint and explain it." data-response="" id="pair" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-7" aria-expanded="false" class="section-header" type="button"><span class="section-number">07</span><span class="section-heading"><span class="section-title">Business Laboratory Connection</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-7" hidden=""><p>Continue your approved 24-slide Venture Blueprint. The Innovation Exchange and Enterprise Challenge will help you examine customer value, market participants, market conditions, and evidence-based decisions. Do not start a new venture or implement any project without approval.</p><div class="response-group"><label for="venture">Name your existing venture and its product or service. Identify two economic utilities you could strengthen (including information utility if appropriate), explain one improvement for each, and describe how the improvements could affect customer decisions or costs. Identify one piece of customer or market evidence you will need before recommending a change.</label><textarea data-label="Name your existing venture and its product or service. Identify two economic utilities you could strengthen (including information utility if appropriate), explain one improvement for each, and describe how the improvements could affect customer decisions or costs. Identify one piece of customer or market evidence you will need before recommending a change." data-response="" id="venture" required></textarea></div><p class="learning-note">Use this response to begin Slide 24 and your Innovation Exchange post. Treat all unverified costs, demand, or customer responses as assumptions. Approval of a proposal is not authorization for purchases, sales, sponsorships, contracts, or commitments to customers.</p><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="lesson-section"><button aria-controls="section-8" aria-expanded="false" class="section-header" type="button"><span class="section-number">08</span><span class="section-heading"><span class="section-title">Understand This Week&#x27;s Work</span><span class="section-duration">5 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-8" hidden=""><label for="confidence">How confident are you that you understand today’s expectations?</label><select data-label="Confidence" data-response="" id="confidence" required><option value="">Choose one</option><option>Confident</option><option>Somewhat confident</option><option>Need more help</option></select><div class="response-group"><label for="remaining">What question do you still have? If none, identify one important takeaway.</label><textarea data-label="What question do you still have? If none, identify one important takeaway." data-response="" id="remaining" required></textarea></div>
+<div class="instructor-checkpoint"><h3>This week's assignments – February 16–19, 2027</h3>
+<p>Monday, February 15, was a scheduled school holiday. This shortened week has four instructional days.</p>
+<ul><li><strong>Tuesday, February 16:</strong> Day 01 – Understanding Microeconomics and Economic Utility (25 Daily points).</li><li><strong>Wednesday, February 17:</strong> Day 02 – Economic Decision-Makers and Market Participants (25 Daily points).</li><li><strong>Thursday, February 18:</strong> Day 03 – Market Prices, Shortages, Surpluses, and Inventory (25 Daily points).</li><li><strong>Friday, February 19:</strong> Day 04 – The Microeconomics Business Challenge (25 Daily points).</li></ul>
+<p>Daily assignments are due at 11:10 a.m. for second block and 1:15 p.m. for third block. Late daily work loses 5% of the total possible points per calendar day (1.25 points per day for a 25-point lesson). Module 25 daily makeup closes Wednesday, February 24, at 11:59 p.m.</p>
+<div class="learning-note"><strong>Module 24 makeup reminders</strong><ul><li><strong>Today, Tuesday, February 16, during class:</strong> instructor-proctored makeup for the Unit 03 Competency 5 Test. A one-time 10-point deduction applies unless an exception is approved. Follow your instructor’s directions.</li><li><strong>Wednesday, February 17, at 11:59 p.m.:</strong> Module 24 daily makeup work closes. Late daily work receives the normal deduction. Module 24 homework has no routine makeup period.</li></ul><p>This is separate from Module 25 work.</p></div>
+<h3>The Innovation Exchange – Creating Customer Value (50 Homework points)</h3><p>Submit your original initial discussion post by <strong>Tuesday, February 16, at 11:59 p.m.</strong> Continue the same venture and explain how economic utility can strengthen the value offered to customers. Follow the discussion instructions. Optional peer collaboration ends Friday, February 19, at 11:59 p.m. Obtain instructor approval before developing or revising your project.</p>
+<h3>The Enterprise Challenge – Analyzing Market Opportunities (50 Homework points)</h3><p>Retain Slides 01–23 of your approved 24-slide Venture Blueprint. Move references from Slide 24 to Slide 28 and update them. Develop the four new content slides:</p><ol start="24"><li>The Five Economic Utilities</li><li>Economic Decision-Makers and Market Participants</li><li>Market Conditions and Inventory Analysis</li><li>Market Decisions and Recommendations</li><li>Updated References</li></ol>
+<p>Use evidence, explain the five utilities and compare four of them in two Venn diagrams, examine market participants and conditions, and justify a responsible recommendation for your venture. Follow the separate Enterprise Challenge instructions. Submit the complete 28-slide presentation and required explanations by <strong>Friday, February 19, at 11:59 p.m.</strong> Homework is graded as submitted before closure; no routine late deduction or makeup period applies.</p>
+<h3>Weekly Learning and Study Guide and Competency Assessment</h3><p>There is no separate competency test or weekly study guide this shortened week. The guide and combined Unit 06 competency test are planned for Module 26. Continue using your daily lesson reports to review.</p>
+<div class="learning-note"><strong>Weekly total: 200 points</strong><p>Daily: 100 points | Homework: 100 points | Test: deferred to Module 26</p></div>
+<p>Review the course homepage policy and your assigned dates in Canvas with your instructor. Ask questions before acknowledging the weekly work. All times are Central Time.</p></div>
+<div class="response-group"><label for="weekly-acknowledgment">Type this statement: I understand what I am to do this week.</label><input autocomplete="off" data-label="Understand This Week's Work" data-response="" id="weekly-acknowledgment" pattern="I understand what I am to do this week[.]" required title="I understand what I am to do this week." type="text"></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section><section class="submission-panel"><h2>Lesson Submission</h2><p>Complete all eight sections. Generate and copy your report, paste it into the Canvas assignment text entry, and submit. Verify successful submission in Canvas, then select Finish Lesson and Clear Responses below. Do not clear your responses before submitting.</p><div class="button-group"><button class="btn btn-primary" disabled id="generate-report" type="button">Generate Report</button><button class="btn btn-success" disabled id="copy-report" type="button">Copy Report</button></div><label for="report-output">Student Response Report</label><textarea class="report-output" id="report-output" readonly></textarea><button class="btn btn-reset btn-full" id="reset-lesson" type="button">Reset Lesson</button></section></main><footer class="lesson-footer"><p class="footer-motto">LEARN • APPLY • ACHIEVE</p><p class="footer-program">NCCTC Innovation and Multimedia Business Laboratory</p><p>Business, Marketing &amp; Finance I</p></footer></div></body></html>
