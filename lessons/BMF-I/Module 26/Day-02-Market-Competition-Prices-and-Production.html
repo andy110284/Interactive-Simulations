@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<!-- NCCTC Module 26 Day 02 | Version 1.0.0 | MDE Unit 06 Competency 2 (DOK 4) | Approved Module 25 Day 02 design; shared lesson.css v1.0.0 and lesson.js v1.1.0 with offline fallbacks. --><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1" name="viewport"><title>BMF I | Module 26 | Market Competition, Prices, and Production</title><style id="ncctc-style-fallback" media="not all">/* ==================================================
+   NCCTC MASTER INTERACTIVE LESSON STYLESHEET
+   Business, Marketing & Finance
+   Version: 1.0.0
+   ================================================== */
+
+/* 01. Institutional Branding */
+
+:root {
+    --navy: #040F26;
+    --gold: #BE902F;
+    --royal-blue: #2457A7;
+    --light-blue: #EAF0F6;
+    --light-gold: #F8F5ED;
+    --platinum: #D5DBE2;
+    --white: #FFFFFF;
+    --background: #F2F4F6;
+    --text: #222222;
+    --success: #287A45;
+    --error: #B42318;
+    --radius: 8px;
+}
+
+/* 02. Global Layout */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 16px;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.lesson-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+/* 03. Institutional Header */
+
+.lesson-header {
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 30px 20px;
+    border-bottom: 5px solid var(--gold);
+}
+
+.school-name {
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.course-name {
+    font-size: 22px;
+    margin: 12px 0;
+}
+
+.lesson-title {
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.lesson-identifier {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.lesson-duration {
+    font-size: 14px;
+}
+
+.gold-divider {
+    border: 0;
+    border-top: 2px solid var(--gold);
+    margin: 20px auto;
+    width: 85%;
+}
+
+/* 04. Main Lesson Content */
+
+.lesson-content {
+    padding: 25px;
+}
+
+h2 {
+    color: var(--navy);
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 8px;
+}
+
+h3, h4 {
+    color: var(--navy);
+}
+
+/* 05. Instructional Panels */
+
+.essential-question,
+.learning-objectives,
+.instructor-checkpoint {
+    background: var(--light-gold);
+    border-left: 5px solid var(--gold);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+.instructions,
+.learning-note,
+.guided-example {
+    background: var(--light-blue);
+    border-left: 5px solid var(--royal-blue);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+/* 06. Student Information */
+
+.student-information {
+    padding: 20px;
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 6px;
+}
+
+/* 07. Progress Indicator */
+
+.progress-container {
+    margin: 20px 0 25px;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    background: var(--platinum);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--gold);
+    transition: width 0.3s ease;
+}
+
+/* 08. Expandable Lesson Sections */
+
+.lesson-section {
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 18px;
+    background: var(--white);
+    color: var(--navy);
+    text-align: left;
+    border: 0;
+    cursor: pointer;
+}
+
+.section-header:hover {
+    background: var(--light-blue);
+}
+
+.section-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background: var(--navy);
+    color: var(--gold);
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+.section-heading {
+    flex: 1;
+}
+
+.section-title {
+    display: block;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.section-duration {
+    display: block;
+    color: #555555;
+    font-size: 13px;
+}
+
+.section-content {
+    padding: 20px;
+    border-top: 1px solid var(--platinum);
+}
+
+.section-content[hidden] {
+    display: none;
+}
+
+.lesson-section.completed {
+    border-color: var(--success);
+}
+
+.lesson-section.completed .section-number {
+    background: var(--success);
+    color: var(--white);
+}
+
+/* 09. Student Response Fields */
+
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #929CAA;
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 16px;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: var(--royal-blue);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid var(--royal-blue);
+    outline-offset: 2px;
+}
+
+.response-group {
+    margin-bottom: 20px;
+}
+
+/* 10. Vocabulary and Graphic Organizers */
+
+.vocabulary-card,
+.organizer-card {
+    border: 1px solid var(--platinum);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin: 15px 0;
+}
+
+.vocabulary-term {
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.organizer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+/* 11. Instructional Tables */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th {
+    background: var(--navy);
+    color: var(--white);
+    text-align: left;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid var(--platinum);
+    vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+    background: var(--background);
+}
+
+/* 12. Instructional Videos */
+
+.video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--navy);
+    overflow: hidden;
+    border-radius: var(--radius);
+    margin: 20px 0;
+}
+
+.video-container iframe,
+.video-container video {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* 13. Buttons and Navigation */
+
+button {
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-primary {
+    background: var(--royal-blue);
+    color: var(--white);
+}
+
+.btn-secondary {
+    background: var(--white);
+    color: var(--navy);
+    border-color: var(--navy);
+}
+
+.btn-success {
+    background: var(--success);
+    color: var(--white);
+}
+
+.btn-reset {
+    background: var(--white);
+    color: var(--error);
+    border-color: var(--error);
+}
+
+.btn-full {
+    width: 100%;
+    margin-top: 12px;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--royal-blue);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+/* 14. Feedback and Validation */
+
+.feedback {
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 6px;
+}
+
+.feedback-success {
+    background: #E8F5EC;
+    color: var(--success);
+    border-left: 4px solid var(--success);
+}
+
+.feedback-error {
+    background: #FDECEC;
+    color: var(--error);
+    border-left: 4px solid var(--error);
+}
+
+.invalid-response {
+    border: 2px solid var(--error) !important;
+}
+
+/* 15. Lesson Submission */
+
+.submission-panel {
+    background: var(--light-gold);
+    padding: 25px;
+    border: 1px solid var(--platinum);
+    border-top: 4px solid var(--gold);
+    border-radius: var(--radius);
+    margin-top: 30px;
+}
+
+.report-output {
+    min-height: 250px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: var(--white);
+}
+
+.save-status {
+    font-size: 13px;
+    color: #555555;
+}
+
+/* 16. Institutional Footer */
+
+.lesson-footer {
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 25px 15px;
+    border-top: 5px solid var(--gold);
+}
+
+.footer-motto {
+    color: var(--gold);
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.footer-program {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+/* 17. Responsive Design */
+
+@media (max-width: 600px) {
+    body {
+        padding: 5px;
+    }
+
+    .lesson-content {
+        padding: 15px;
+    }
+
+    .lesson-title {
+        font-size: 25px;
+    }
+
+    .course-name {
+        font-size: 19px;
+    }
+
+    .section-header {
+        padding: 12px;
+    }
+
+    .section-content {
+        padding: 15px;
+    }
+
+    .organizer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .button-group .btn {
+        width: 100%;
+    }
+}
+
+/* 18. Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* END OF MASTER LESSON STYLESHEET */
+</style><link href="../../../assets/css/lesson.css" rel="stylesheet" onerror="document.getElementById('ncctc-style-fallback').media='all'"><script id="ncctc-engine-fallback" type="text/plain">/* ==================================================
+   NCCTC MASTER INTERACTIVE LESSON ENGINE
+   Business, Marketing & Finance
+   Version: 1.1.0
+   ================================================== */
+
+"use strict";
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const sections = Array.from(
+        document.querySelectorAll(".lesson-section")
+    );
+
+    if (!sections.length) return;
+
+    const studentName = document.getElementById("student-name");
+    const progressFill = document.getElementById("progress-fill");
+    const progressText = document.getElementById("progress-text");
+    const reportOutput = document.getElementById("report-output");
+    const generateButton = document.getElementById("generate-report");
+    const copyButton = document.getElementById("copy-report");
+    const resetButton = document.getElementById("reset-lesson");
+    const saveStatus = document.getElementById("save-status");
+
+    const storageKey = "NCCTC-LESSON:" + window.location.pathname;
+
+    const completed = new Set();
+
+    const fields = Array.from(
+        document.querySelectorAll("[data-response]")
+    );
+
+    /* 01. Expandable Lesson Sections */
+
+    function openSection(index) {
+        sections.forEach((section, i) => {
+            const content = section.querySelector(".section-content");
+            const header = section.querySelector(".section-header");
+            const isOpen = i === index;
+
+            if (content) content.hidden = !isOpen;
+
+            if (header) {
+                header.setAttribute("aria-expanded", String(isOpen));
+            }
+        });
+    }
+
+    sections.forEach((section, index) => {
+        const header = section.querySelector(".section-header");
+
+        if (header) {
+            header.addEventListener("click", () => {
+                const content = section.querySelector(".section-content");
+                if (content) {
+                    openSection(content.hidden ? index : -1);
+                }
+            });
+        }
+    });
+
+    /* 02. Response Validation */
+
+    function hasResponse(field) {
+        if (field.type === "checkbox") {
+            return field.checked;
+        }
+
+        if (field.type === "radio") {
+            return fields.some(item =>
+                item.type === "radio" &&
+                item.name === field.name &&
+                item.checked
+            );
+        }
+
+        return String(field.value).trim().length > 0 &&
+               field.checkValidity();
+    }
+
+    function validateSection(section) {
+        const required = Array.from(
+            section.querySelectorAll("[data-response][required]")
+        );
+
+        let valid = true;
+        let firstInvalid = null;
+
+        required.forEach(field => {
+            const answered = hasResponse(field);
+
+            field.classList.toggle("invalid-response", !answered);
+
+            if (!answered) {
+                valid = false;
+                if (!firstInvalid) firstInvalid = field;
+            }
+        });
+
+        if (firstInvalid) firstInvalid.focus();
+
+        return valid;
+    }
+
+    /* 03. Progress Tracking */
+
+    function updateProgress() {
+        const percentage = Math.round(
+            completed.size / sections.length * 100
+        );
+
+        if (progressFill) {
+            progressFill.style.width = percentage + "%";
+            progressFill.setAttribute("aria-valuenow", percentage);
+        }
+
+        if (progressText) {
+            progressText.textContent = percentage + "%";
+        }
+
+        sections.forEach((section, index) => {
+            section.classList.toggle(
+                "completed",
+                completed.has(index)
+            );
+        });
+
+        if (generateButton) {
+            generateButton.disabled =
+                completed.size !== sections.length ||
+                !studentName ||
+                !studentName.value.trim();
+        }
+    }
+
+    /* 04. Complete and Continue */
+
+    sections.forEach((section, index) => {
+        const button = section.querySelector("[data-complete]");
+
+        if (!button) return;
+
+        button.addEventListener("click", () => {
+            if (!validateSection(section)) {
+                alert("Please complete all required responses.");
+                return;
+            }
+
+            completed.add(index);
+
+            updateProgress();
+            saveDraft();
+
+            if (index < sections.length - 1) {
+                openSection(index + 1);
+                sections[index + 1].scrollIntoView({
+                    block: "start"
+                });
+            } else {
+                openSection(-1);
+
+                const submission = document.querySelector(
+                    ".submission-panel"
+                );
+
+                if (submission) {
+                    submission.scrollIntoView({
+                        block: "start"
+                    });
+                }
+            }
+        });
+    });
+
+    /* 05. Automatic Session Saving */
+
+    function saveDraft() {
+        try {
+            const draft = {
+                studentName: studentName ? studentName.value : "",
+                completed: Array.from(completed),
+                responses: fields.map(field => ({
+                    id: field.id,
+                    value: field.value,
+                    checked: field.checked
+                }))
+            };
+
+            sessionStorage.setItem(
+                storageKey,
+                JSON.stringify(draft)
+            );
+
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Draft saved for this browser session.";
+            }
+
+        } catch (error) {
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Automatic saving is unavailable.";
+            }
+        }
+    }
+
+    function restoreDraft() {
+        try {
+            const saved = sessionStorage.getItem(storageKey);
+
+            if (!saved) return;
+
+            const draft = JSON.parse(saved);
+
+            if (studentName) {
+                studentName.value = draft.studentName || "";
+            }
+
+            (draft.responses || []).forEach(response => {
+                const field = fields.find(
+                    item => item.id === response.id
+                );
+
+                if (!field) return;
+
+                field.value = response.value;
+
+                if (
+                    field.type === "checkbox" ||
+                    field.type === "radio"
+                ) {
+                    field.checked = response.checked;
+                }
+            });
+
+            (draft.completed || []).forEach(index => {
+                if (
+                    sections[index] &&
+                    Array.from(sections[index].querySelectorAll(
+                        "[data-response][required]"
+                    )).every(hasResponse)
+                ) {
+                    completed.add(index);
+                }
+            });
+
+        } catch (error) {
+            if (saveStatus) {
+                saveStatus.textContent =
+                    "Previous draft could not be restored.";
+            }
+        }
+    }
+
+    /* 06. Monitor Response Changes */
+
+    function clearReport() {
+        if (reportOutput) reportOutput.value = "";
+        if (copyButton) copyButton.disabled = true;
+    }
+
+    function responseChanged(field) {
+        field.classList.remove("invalid-response");
+
+        const section = field.closest(".lesson-section");
+        const index = sections.indexOf(section);
+
+        if (index >= 0) {
+            completed.delete(index);
+        }
+
+        clearReport();
+        updateProgress();
+        saveDraft();
+    }
+
+    fields.forEach(field => {
+        field.addEventListener("input", () => responseChanged(field));
+        field.addEventListener("change", () => responseChanged(field));
+    });
+
+    if (studentName) {
+        studentName.addEventListener("input", () => {
+            clearReport();
+            updateProgress();
+            saveDraft();
+        });
+    }
+
+    /* 07. Practice Knowledge Check Feedback */
+
+    document.querySelectorAll("[data-check-answer]").forEach(button => {
+        button.addEventListener("click", () => {
+            const question = button.closest("[data-question]");
+
+            if (!question) return;
+
+            const selected = question.querySelector(
+                'input[type="radio"]:checked'
+            );
+
+            const feedback = question.querySelector(".feedback");
+
+            if (!feedback) return;
+
+            feedback.hidden = false;
+
+            if (!selected) {
+                feedback.textContent = "Select an answer first.";
+                feedback.className = "feedback feedback-error";
+                return;
+            }
+
+            const correct = selected.dataset.correct === "true";
+
+            feedback.textContent = correct
+                ? "Correct. Well done!"
+                : "Review the instructional material and try again.";
+
+            feedback.className = correct
+                ? "feedback feedback-success"
+                : "feedback feedback-error";
+        });
+    });
+
+    /* 08. Generate Student Response Report */
+
+    function generateReport() {
+        if (!studentName || !studentName.value.trim()) {
+            alert("Please enter your full name.");
+            if (studentName) studentName.focus();
+            return;
+        }
+
+        if (completed.size !== sections.length) {
+            alert("Complete every lesson section first.");
+            return;
+        }
+
+        for (let i = 0; i < sections.length; i++) {
+            const required = Array.from(
+                sections[i].querySelectorAll(
+                    "[data-response][required]"
+                )
+            );
+
+            if (!required.every(hasResponse)) {
+                completed.delete(i);
+                openSection(i);
+                validateSection(sections[i]);
+                updateProgress();
+                saveDraft();
+                return;
+            }
+        }
+
+        const lessonTitle =
+            document.querySelector(".lesson-title")?.textContent.trim()
+            || document.title;
+
+        const lessonIdentifier =
+            document.querySelector(".lesson-identifier")?.textContent.trim()
+            || "";
+
+        const lines = [
+            "NCCTC INTERACTIVE LESSON RESPONSE REPORT",
+            "========================================",
+            "",
+            "Student: " + studentName.value.trim(),
+            "Lesson: " + lessonTitle,
+            "Identifier: " + lessonIdentifier,
+            "Report Generated: " + new Date().toLocaleString(),
+            "Sections Completed: " + completed.size +
+                " of " + sections.length,
+            ""
+        ];
+
+        sections.forEach((section, index) => {
+            const title =
+                section.querySelector(".section-title")?.textContent.trim()
+                || "Section " + (index + 1);
+
+            lines.push("----------------------------------------");
+            lines.push((index + 1) + ". " + title);
+            lines.push("");
+
+            section.querySelectorAll("[data-response]").forEach(field => {
+
+                if (field.type === "radio" && !field.checked) return;
+
+                const label =
+                    field.dataset.label ||
+                    field.name ||
+                    field.id ||
+                    "Response";
+
+                let answer = field.value.trim();
+
+                if (field.type === "checkbox") {
+                    answer = field.checked ? "Yes" : "No";
+                }
+
+                lines.push(label + ":");
+                lines.push(answer || "Not answered");
+                lines.push("");
+            });
+        });
+
+        lines.push("END OF STUDENT RESPONSE REPORT");
+        lines.push("LEARN • APPLY • ACHIEVE");
+
+        if (reportOutput) {
+            reportOutput.value = lines.join("\n");
+        }
+
+        if (copyButton) copyButton.disabled = false;
+
+        saveDraft();
+    }
+
+    if (generateButton) {
+        generateButton.addEventListener("click", generateReport);
+    }
+
+    /* 09. Copy Report for Canvas Submission */
+
+    if (copyButton) {
+        copyButton.addEventListener("click", async () => {
+            if (!reportOutput || !reportOutput.value) return;
+
+            try {
+                await navigator.clipboard.writeText(
+                    reportOutput.value
+                );
+
+                alert(
+                    "Report copied. Paste it into your Canvas assignment."
+                );
+
+            } catch (error) {
+                reportOutput.focus();
+                reportOutput.select();
+
+                alert(
+                    "Press Ctrl+C or Command+C to copy your selected report."
+                );
+            }
+        });
+    }
+
+    /* 10. Reset Lesson */
+
+    if (resetButton) {
+        resetButton.addEventListener("click", () => {
+
+            const confirmed = confirm(
+                "Reset this lesson? All current responses will be erased."
+            );
+
+            if (!confirmed) return;
+
+            fields.forEach(field => {
+                if (
+                    field.type === "checkbox" ||
+                    field.type === "radio"
+                ) {
+                    field.checked = false;
+                } else {
+                    field.value = "";
+                }
+
+                field.classList.remove("invalid-response");
+            });
+
+            if (studentName) studentName.value = "";
+
+            document.querySelectorAll(".feedback").forEach(feedback => {
+                feedback.textContent = "";
+                feedback.hidden = true;
+            });
+
+            completed.clear();
+            clearReport();
+
+            try {
+                sessionStorage.removeItem(storageKey);
+            } catch (error) {
+                // Continue resetting if storage is unavailable.
+            }
+
+            updateProgress();
+            openSection(0);
+
+            if (saveStatus) {
+                saveStatus.textContent = "Lesson reset.";
+            }
+
+            window.scrollTo(0, 0);
+        });
+    }
+/* 10A. Finish Lesson and Clear Responses */
+
+const submissionPanel = document.querySelector(".submission-panel");
+
+if (submissionPanel && resetButton) {
+
+    const finishPanel = document.createElement("div");
+
+    finishPanel.className = "instructions";
+    finishPanel.style.marginTop = "25px";
+
+    finishPanel.innerHTML = `
+        <h3>Finish Your Lesson</h3>
+
+        <p>After submitting your student response report
+        in Canvas, confirm your submission below.</p>
+
+        <label style="display:flex; align-items:flex-start;
+                      gap:10px; font-weight:normal;">
+
+            <input type="checkbox"
+                   id="confirm-canvas-submission"
+                   style="margin-top:6px;">
+
+            <span>I have successfully submitted my
+            assignment in Canvas.</span>
+
+        </label>
+
+        <button type="button"
+                id="finish-lesson"
+                class="btn btn-success btn-full"
+                disabled>
+
+            Finish Lesson and Clear Responses
+
+        </button>
+
+        <p id="finish-status"
+           role="status"
+           aria-live="polite"></p>
+    `;
+
+    submissionPanel.appendChild(finishPanel);
+
+    const confirmation = document.getElementById(
+        "confirm-canvas-submission"
+    );
+
+    const finishButton = document.getElementById(
+        "finish-lesson"
+    );
+
+    const finishStatus = document.getElementById(
+        "finish-status"
+    );
+
+    function updateFinishButton() {
+        finishButton.disabled =
+            !confirmation.checked ||
+            completed.size !== sections.length ||
+            !reportOutput ||
+            !reportOutput.value.trim();
+    }
+
+    confirmation.addEventListener(
+        "change", updateFinishButton
+    );
+
+    if (generateButton) {
+        generateButton.addEventListener(
+            "click", updateFinishButton
+        );
+    }
+
+    fields.forEach(field => {
+        field.addEventListener("input", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+
+        field.addEventListener("change", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+    });
+
+    if (studentName) {
+        studentName.addEventListener("input", () => {
+            confirmation.checked = false;
+            updateFinishButton();
+        });
+    }
+
+    resetButton.addEventListener("click", () => {
+        confirmation.checked = false;
+        finishStatus.textContent = "";
+        updateFinishButton();
+    });
+
+    finishButton.addEventListener("click", () => {
+
+        if (finishButton.disabled) return;
+
+        const confirmed = confirm(
+            "Have you successfully submitted your report " +
+            "in Canvas? Your lesson responses will now " +
+            "be permanently cleared from this session."
+        );
+
+        if (!confirmed) return;
+
+        fields.forEach(field => {
+
+            if (
+                field.type === "checkbox" ||
+                field.type === "radio"
+            ) {
+                field.checked = false;
+            } else {
+                field.value = "";
+            }
+
+            field.classList.remove("invalid-response");
+        });
+
+        if (studentName) studentName.value = "";
+
+        document.querySelectorAll(".feedback")
+            .forEach(feedback => {
+                feedback.textContent = "";
+                feedback.hidden = true;
+            });
+
+        completed.clear();
+        clearReport();
+
+        try {
+            sessionStorage.removeItem(storageKey);
+        } catch (error) {
+            // Continue clearing visible responses.
+        }
+
+        confirmation.checked = false;
+
+        updateProgress();
+        updateFinishButton();
+        openSection(-1);
+
+        if (saveStatus) {
+            saveStatus.textContent = "Lesson responses cleared.";
+        }
+
+        finishStatus.className =
+            "feedback feedback-success";
+
+        finishStatus.textContent =
+            "Lesson finished. Your responses have been " +
+            "cleared. You may proceed to your next " +
+            "Canvas activity.";
+    });
+}
+
+    /* 11. Initialize Lesson */
+
+    restoreDraft();
+    clearReport();
+    updateProgress();
+
+    const firstIncomplete = sections.findIndex(
+        (section, index) => !completed.has(index)
+    );
+
+    openSection(firstIncomplete);
+
+});
+
+/* END OF MASTER INTERACTIVE LESSON ENGINE */
+</script><script defer src="../../../assets/js/lesson.js" onerror="var fallback=document.createElement('script');fallback.textContent=document.getElementById('ncctc-engine-fallback').textContent;document.head.appendChild(fallback);"></script></head><body><div class="lesson-container"><header class="lesson-header"><p class="school-name">Noxubee County Career &amp; Technical Center</p><p class="course-name">Business, Marketing &amp; Finance I</p><hr class="gold-divider"><h1 class="lesson-title">Market Competition, Prices, and Production</h1><p class="lesson-identifier">Module 26 | Day 02</p><p class="lesson-duration">45 Minutes • Guided Application • 25 Daily Points</p></header><main class="lesson-content"><noscript>JavaScript is required to complete this lesson. Contact your instructor.</noscript><div class="essential-question"><strong>Essential Question</strong><p>How can different market structures influence the prices customers pay, the quantity produced, and the choices a business makes?</p></div><div class="learning-objectives"><strong>Learning Objectives</strong><p>Compare the effects of four market structures on prices and quantities; calculate revenue, variable cost, and contribution in hypothetical markets; explain how product differentiation and rival decisions affect individual firms; and evaluate evidence for your venture’s competitive strategy.</p></div><div class="student-information"><label for="student-name">Student Name</label><input autocomplete="off" id="student-name" required="" type="text"><p class="save-status" id="save-status" role="status">Draft saving is limited to this browser session. On a shared computer, select Finish Lesson and Clear Responses after confirming submission in Canvas, then close the tab when finished.</p></div><div class="progress-container"><div class="progress-heading"><span>Lesson Progress</span><span id="progress-text">0%</span></div><div class="progress-track"><div aria-label="Lesson completion" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="progress-fill" id="progress-fill" role="progressbar"></div></div></div><section class="lesson-section"><button aria-controls="section-1" aria-expanded="true" class="section-header" type="button"><span class="section-number">01</span><span class="section-heading"><span class="section-title">Bell Ringer</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-1"><p>Imagine two hypothetical markets for identical event kits. In one, customers can choose among many sellers. In the other, there is a single seller with no close substitute. Both have the same production cost per kit and face the same total market demand.</p><div class="response-group"><label for="bell">Which market would you expect to give customers more pricing choices? Explain why greater market power does not mean buyers will pay any price.</label><textarea data-label="Which market would you expect to give customers more pricing choices? Explain why greater market power does not mean buyers will pay any price." data-response="" id="bell" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-2" aria-expanded="false" class="section-header" type="button"><span class="section-number">02</span><span class="section-heading"><span class="section-title">Know and Want to Know</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-2" hidden><div class="response-group"><label for="know">What do you already know about the four market structures from yesterday’s lesson?</label><textarea data-label="What do you already know about the four market structures from yesterday’s lesson?" data-response="" id="know" required></textarea></div><div class="response-group"><label for="want">What do you want to learn about how a business decides what price to charge and how many units to produce?</label><textarea data-label="What do you want to learn about how a business decides what price to charge and how many units to produce?" data-response="" id="want" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-3" aria-expanded="false" class="section-header" type="button"><span class="section-number">03</span><span class="section-heading"><span class="section-title">Reading and Vocabulary</span><span class="section-duration">9 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-3" hidden><div class="instructor-checkpoint"><strong>Guided application</strong><p>Read with your instructor and use the worked example before using the tools. Ask questions about the assumptions.</p></div>
+<h3>Competition, price, and output</h3><p>Yesterday, you classified markets using the number of sellers, product differences, entry barriers, and market power. Now we will compare pricing decisions. In perfect competition, each firm accepts the market price. With monopolistic competition, differentiated products may allow some price flexibility. In oligopoly, a few major firms consider how rivals may respond. A monopoly has one seller with no close substitutes in a defined market; it can influence price by choosing how much to produce, but is still limited by customer demand.</p>
+<p>For the same product, demand, and cost conditions, a simple competitive benchmark allows us to compare market-wide price and production with an unregulated single seller. A profit-maximizing single seller may choose a higher price and lower output. This is a model, not a rule about every actual industry. Regulation, costs, capacity, product differences, and demand can change results.</p>
+<h3>Key vocabulary</h3><div class="table-wrapper"><table><caption>Vocabulary for market decisions</caption><thead><tr><th scope="col">Term</th><th scope="col">Meaning</th><th scope="col">Business Lab example</th></tr></thead><tbody><tr><td>Market output</td><td>Total quantity produced by all sellers in a defined market.</td><td>All providers together produce 60 event kits.</td></tr><tr><td>Firm output</td><td>Quantity produced by one business.</td><td>One provider produces 20 programs.</td></tr><tr><td>Revenue</td><td>Price per unit multiplied by units sold.</td><td>20 programs × $12 = $240.</td></tr><tr><td>Variable cost</td><td>Cost that changes with how many units are produced.</td><td>20 programs × $8 materials and labor = $160.</td></tr><tr><td>Contribution</td><td>Revenue minus variable cost; the amount available for fixed costs and profit.</td><td>$240 − $160 = $80 before other costs.</td></tr><tr><td>Marginal cost</td><td>Additional cost of producing one more unit.</td><td>One more identical kit costs $8 to produce in today’s model.</td></tr><tr><td>Market power</td><td>Ability to influence price or other terms of an offer.</td><td>Fewer close substitutes may give a provider more pricing flexibility.</td></tr></tbody></table></div><h3>Calculation rules for today</h3><ul><li>Revenue = price per unit × units sold.</li><li>Variable cost = cost per unit × units produced.</li><li>Contribution = revenue − variable cost.</li></ul><p class="learning-note">All examples assume that the projected quantity is produced and sold, that unit variable cost is constant within an option, and that other costs are excluded. Contribution is not guaranteed profit. Actual sales, unsold inventory, fixed costs, and other expenses may change the result.</p><p class="learning-note"><strong>Reading source:</strong> Original instructional explanation aligned to the 2025 MDE Business, Marketing, and Finance curriculum, Unit 06, Competency 2, and OpenStax <em>Principles of Economics</em>, chapters on perfect competition, monopoly, and monopolistic competition and oligopoly. All numbers in this lesson are fictional classroom models, not actual market data.</p><div class="response-group"><label for="reading">A provider produces and sells 15 programs for $12 each at a variable cost of $8 per program. Calculate revenue, variable cost, and contribution. Explain why contribution is not the same as profit.</label><textarea data-label="A provider produces and sells 15 programs for $12 each at a variable cost of $8 per program. Calculate revenue, variable cost, and contribution. Explain why contribution is not the same as profit." data-response="" id="reading" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-4" aria-expanded="false" class="section-header" type="button"><span class="section-number">04</span><span class="section-heading"><span class="section-title">Market Competition Simulator</span><span class="section-duration">12 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-4" hidden><p>A hypothetical event-kit market has many customers and identical products. Each kit costs $8 to produce at any quantity. In the perfect competition model, sellers accept a price equal to the $8 additional production cost, and total market sales are 60 kits. In the monopoly model, one seller faces the very same demand schedule and costs and chooses a price from the listed options. Assume it supplies exactly the quantity customers will buy, with no fixed costs included.</p><div class="table-wrapper"><table><caption>Reference data: identical market demand in each model</caption><thead><tr><th scope="col">Market scenario</th><th scope="col">Price per kit</th><th scope="col">Market quantity demanded</th><th scope="col">Variable cost per kit</th></tr></thead><tbody><tr><td>Perfect competition benchmark — $8</td><td>$8</td><td>60</td><td>$8</td></tr><tr><td>Monopoly option — $8</td><td>$8</td><td>60</td><td>$8</td></tr><tr><td>Monopoly option — $10</td><td>$10</td><td>50</td><td>$8</td></tr><tr><td>Monopoly option — $12</td><td>$12</td><td>40</td><td>$8</td></tr><tr><td>Monopoly option — $14</td><td>$14</td><td>30</td><td>$8</td></tr><tr><td>Monopoly option — $16</td><td>$16</td><td>20</td><td>$8</td></tr><tr><td>Monopoly option — $18</td><td>$18</td><td>10</td><td>$8</td></tr><tr><td>Monopoly option — $20</td><td>$20</td><td>0</td><td>$8</td></tr></tbody></table></div><div class="organizer-card"><h3>Market-wide price and output</h3><div class="response-group"><label for="market-choice">Select an illustrative scenario for total market</label><select data-label="Select an illustrative scenario for total market" data-response="" id="market-choice" required><option value="">Choose one</option><option>Perfect competition benchmark — $8</option><option>Monopoly option — $8</option><option>Monopoly option — $10</option><option>Monopoly option — $12</option><option>Monopoly option — $14</option><option>Monopoly option — $16</option><option>Monopoly option — $18</option><option>Monopoly option — $20</option></select></div><div class="table-wrapper"><table><caption>Total market — calculated results</caption><thead><tr><th scope="col">Price per unit</th><th scope="col">Quantity produced and sold</th><th scope="col">Revenue</th><th scope="col">Variable cost</th><th scope="col">Contribution</th></tr></thead><tbody><tr><td id="market-price">—</td><td id="market-quantity">—</td><td id="market-revenue">—</td><td id="market-cost">—</td><td id="market-result">—</td></tr></tbody></table></div><p role="status" aria-live="polite" id="market-feedback">Choose a scenario to calculate the outcome.</p></div><p>Use the reference data if the tool cannot run. Compare the competitive benchmark with each monopoly option. The model’s contribution is the combined market contribution for the competitive benchmark and the single seller’s contribution for monopoly. Do not treat it as the revenue or result of an individual competitive firm.</p><div class="response-group"><label for="market-results">Test the competitive benchmark and each monopoly price. Record price, total market quantity, revenue, variable cost, and contribution for each. Leave one scenario selected for your report.</label><textarea data-label="Test the competitive benchmark and each monopoly price. Record price, total market quantity, revenue, variable cost, and contribution for each. Leave one scenario selected for your report." data-response="" id="market-results" required></textarea></div><div class="response-group"><label for="market-compare">Which tested monopoly price gives the highest contribution? Compare it with the competitive benchmark using the dollar difference in price and the difference in total market output. Explain one possible effect on buyers and one limitation of this model.</label><textarea data-label="Which tested monopoly price gives the highest contribution? Compare it with the competitive benchmark using the dollar difference in price and the difference in total market output. Explain one possible effect on buyers and one limitation of this model." data-response="" id="market-compare" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-5" aria-expanded="false" class="section-header" type="button"><span class="section-number">05</span><span class="section-heading"><span class="section-title">Mid-Lesson Check-In</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-5" hidden><fieldset data-question=""><legend>Why can a firm in perfect competition generally not charge more than the market price for an identical product?</legend><label><input data-correct="true" data-label="Why can a firm in perfect competition generally not charge more than the market price for an identical product?" data-response="" id="q1-0" name="q1" required type="radio" value="Customers have many alternative sellers of the same product."> Customers have many alternative sellers of the same product.</label><label><input data-correct="false" data-label="Why can a firm in perfect competition generally not charge more than the market price for an identical product?" data-response="" id="q1-1" name="q1" required type="radio" value="The firm always has higher costs than all other sellers."> The firm always has higher costs than all other sellers.</label><label><input data-correct="false" data-label="Why can a firm in perfect competition generally not charge more than the market price for an identical product?" data-response="" id="q1-2" name="q1" required type="radio" value="Customers are required to buy from that firm."> Customers are required to buy from that firm.</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><fieldset data-question=""><legend>A seller produces and sells 20 kits for $14 each at $8 variable cost per kit. What is the contribution before fixed and other costs?</legend><label><input data-correct="false" data-label="A seller produces and sells 20 kits for $14 each at $8 variable cost per kit. What is the contribution before fixed and other costs?" data-response="" id="q2-0" name="q2" required type="radio" value="$280"> $280</label><label><input data-correct="false" data-label="A seller produces and sells 20 kits for $14 each at $8 variable cost per kit. What is the contribution before fixed and other costs?" data-response="" id="q2-1" name="q2" required type="radio" value="$160"> $160</label><label><input data-correct="true" data-label="A seller produces and sells 20 kits for $14 each at $8 variable cost per kit. What is the contribution before fixed and other costs?" data-response="" id="q2-2" name="q2" required type="radio" value="$120"> $120</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><fieldset data-question=""><legend>Which comparison is valid for the market model you tested?</legend><label><input data-correct="false" data-label="Which comparison is valid for the market model you tested?" data-response="" id="q3-0" name="q3" required type="radio" value="Every monopoly has the same price in every real market."> Every monopoly has the same price in every real market.</label><label><input data-correct="true" data-label="Which comparison is valid for the market model you tested?" data-response="" id="q3-1" name="q3" required type="radio" value="With the same demand and costs, a single seller’s highest-contribution tested option may have a higher price and lower output than the competitive benchmark."> With the same demand and costs, a single seller’s highest-contribution tested option may have a higher price and lower output than the competitive benchmark.</label><label><input data-correct="false" data-label="Which comparison is valid for the market model you tested?" data-response="" id="q3-2" name="q3" required type="radio" value="A firm’s output and total market output are always equal."> A firm’s output and total market output are always equal.</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-6" aria-expanded="false" class="section-header" type="button"><span class="section-number">06</span><span class="section-heading"><span class="section-title">Workplace Application: Rival and Product Decisions</span><span class="section-duration">8 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-6" hidden><p>Now consider separate, hypothetical markets for event services. These numbers are forecasts for one firm, not total output for either market. In the first pair, many differentiated providers compete, and a firm considers changing its package. In the second pair, a few major providers compete, and a firm holds its price while a rival either keeps its offer or lowers its price. The scenarios are independent classroom estimates, not verified demand curves.</p><div class="table-wrapper"><table><caption>Reference data: one firm’s independent choices and forecasts</caption><thead><tr><th scope="col">Firm scenario</th><th scope="col">Price per package</th><th scope="col">Expected units produced and sold</th><th scope="col">Variable cost per package</th></tr></thead><tbody><tr><td>Monopolistic competition — standard package</td><td>$12</td><td>20</td><td>$8</td></tr><tr><td>Monopolistic competition — differentiated package</td><td>$15</td><td>16</td><td>$10</td></tr><tr><td>Oligopoly — rival keeps similar offer</td><td>$12</td><td>20</td><td>$8</td></tr><tr><td>Oligopoly — rival offers a lower price</td><td>$12</td><td>12</td><td>$8</td></tr></tbody></table></div><div class="organizer-card"><h3>One firm’s modeled decisions</h3><div class="response-group"><label for="firm-choice">Select an illustrative scenario for individual firm</label><select data-label="Select an illustrative scenario for individual firm" data-response="" id="firm-choice" required><option value="">Choose one</option><option>Monopolistic competition — standard package</option><option>Monopolistic competition — differentiated package</option><option>Oligopoly — rival keeps similar offer</option><option>Oligopoly — rival offers a lower price</option></select></div><div class="table-wrapper"><table><caption>Individual firm — calculated results</caption><thead><tr><th scope="col">Price per unit</th><th scope="col">Quantity produced and sold</th><th scope="col">Revenue</th><th scope="col">Variable cost</th><th scope="col">Contribution</th></tr></thead><tbody><tr><td id="firm-price">—</td><td id="firm-quantity">—</td><td id="firm-revenue">—</td><td id="firm-cost">—</td><td id="firm-result">—</td></tr></tbody></table></div><p role="status" aria-live="polite" id="firm-feedback">Choose a scenario to calculate the outcome.</p></div><div class="response-group"><label for="firm-results">Test all four firm scenarios. Record price, quantity, revenue, variable cost, and contribution. Leave one scenario selected for your report.</label><textarea data-label="Test all four firm scenarios. Record price, quantity, revenue, variable cost, and contribution. Leave one scenario selected for your report." data-response="" id="firm-results" required></textarea></div><div class="response-group"><label for="firm-reason">Compare the two differentiated offers: which has higher contribution, or are they equal? Explain a trade-off in price, production, or customer value. Compare the two rival-response forecasts: how does the rival’s lower price affect this firm’s quantity and contribution if it keeps its price? Explain one independent response the firm could consider and what evidence it needs.</label><textarea data-label="Compare the two differentiated offers: which has higher contribution, or are they equal? Explain a trade-off in price, production, or customer value. Compare the two rival-response forecasts: how does the rival’s lower price affect this firm’s quantity and contribution if it keeps its price? Explain one independent response the firm could consider and what evidence it needs." data-response="" id="firm-reason" required></textarea></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-7" aria-expanded="false" class="section-header" type="button"><span class="section-number">07</span><span class="section-heading"><span class="section-title">Business Laboratory Connection</span><span class="section-duration">4 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-7" hidden><p>Continue your approved 28-slide Venture Blueprint. Use yesterday’s market structure classification and today’s analysis to plan Slide 29 – Competition, Pricing, and Production. The figures in this lesson are illustrative classroom estimates, not sales forecasts for your venture.</p><div class="response-group"><label for="venture">Name your existing venture, its likely market structure, and two independent price, product, or production options. Explain how each might affect customer value, the quantity you could produce or sell, and costs. Identify one credible evidence source or approved research step for checking your estimates. Recommend which option to investigate first and why.</label><textarea data-label="Name your existing venture, its likely market structure, and two independent price, product, or production options. Explain how each might affect customer value, the quantity you could produce or sell, and costs. Identify one credible evidence source or approved research step for checking your estimates. Recommend which option to investigate first and why." data-response="" id="venture" required></textarea></div><p class="learning-note">Use your research and today’s reasoning in the Innovation Exchange and the Enterprise Challenge. Do not share planned prices with competitors. Do not contact potential customers or competitors or make commitments without instructor approval. Distinguish verified evidence from assumptions.</p><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="lesson-section"><button aria-controls="section-8" aria-expanded="false" class="section-header" type="button"><span class="section-number">08</span><span class="section-heading"><span class="section-title">End-of-Lesson Knowledge Check</span><span class="section-duration">3 minutes</span></span><span aria-hidden="true">⌄</span></button><div class="section-content" id="section-8" hidden><fieldset data-question=""><legend>A differentiated service provider raises its price but improves the package. Which statement is most accurate?</legend><label><input data-correct="false" data-label="A differentiated service provider raises its price but improves the package. Which statement is most accurate?" data-response="" id="q4-0" name="q4" required type="radio" value="Its sales and profit must increase."> Its sales and profit must increase.</label><label><input data-correct="true" data-label="A differentiated service provider raises its price but improves the package. Which statement is most accurate?" data-response="" id="q4-1" name="q4" required type="radio" value="Some customers may value the improvements, but sales and contribution depend on actual demand and costs."> Some customers may value the improvements, but sales and contribution depend on actual demand and costs.</label><label><input data-correct="false" data-label="A differentiated service provider raises its price but improves the package. Which statement is most accurate?" data-response="" id="q4-2" name="q4" required type="radio" value="It becomes a monopoly automatically."> It becomes a monopoly automatically.</label><button class="btn btn-secondary" data-check-answer="" type="button">Check Answer</button><div class="feedback" hidden role="status"></div></fieldset><div class="response-group"><label for="exit">Explain why competition can influence both price and quantity produced. Identify one question you still have about pricing, production, or fair competition.</label><textarea data-label="Explain why competition can influence both price and quantity produced. Identify one question you still have about pricing, production, or fair competition." data-response="" id="exit" required></textarea></div><div class="learning-note"><strong>Module 25 makeup reminder</strong><p>Tomorrow, Wednesday, February 24, at 11:59 p.m. Central Time, Module 25 daily makeup closes. Late daily work receives the normal 5% deduction of possible points per calendar day. Module 25 homework has no routine makeup period; its test was deferred to Module 26.</p><p>Today’s daily work is due at 11:10 a.m. for second block and 1:15 p.m. for third block. Module 26 late daily work closes Wednesday, March 3, at 11:59 p.m. Optional Innovation Exchange collaboration and the Enterprise Challenge close Friday, February 26, at 11:59 p.m. The combined Unit 06 test is planned for February 26; follow instructor directions if the NCCTC exam schedule changes. Homework has no routine makeup period.</p></div><button class="btn btn-primary btn-full" data-complete="" type="button">Mark Complete and Continue</button></div></section>
+<section class="submission-panel"><h2>Lesson Submission</h2><p>Complete all eight sections. Generate and copy your report, paste it into the Canvas assignment text entry, and submit. Verify successful submission in Canvas, then select Finish Lesson and Clear Responses below. Do not clear your responses before submitting.</p><div class="button-group"><button class="btn btn-primary" disabled id="generate-report" type="button">Generate Report</button><button class="btn btn-success" disabled id="copy-report" type="button">Copy Report</button></div><label for="report-output">Student Response Report</label><textarea class="report-output" id="report-output" readonly></textarea><button class="btn btn-reset btn-full" id="reset-lesson" type="button">Reset Lesson</button></section></main><footer class="lesson-footer"><p class="footer-motto">LEARN • APPLY • ACHIEVE</p><p class="footer-program">NCCTC Innovation and Multimedia Business Laboratory</p><p>Business, Marketing &amp; Finance I</p></footer></div><script id="market-competition-simulator">
+document.addEventListener("DOMContentLoaded",()=>{
+ const scenarios={"market": {"Perfect competition benchmark — $8": [8, 60, 8], "Monopoly option — $8": [8, 60, 8], "Monopoly option — $10": [10, 50, 8], "Monopoly option — $12": [12, 40, 8], "Monopoly option — $14": [14, 30, 8], "Monopoly option — $16": [16, 20, 8], "Monopoly option — $18": [18, 10, 8], "Monopoly option — $20": [20, 0, 8]}, "firm": {"Monopolistic competition — standard package": [12, 20, 8], "Monopolistic competition — differentiated package": [15, 16, 10], "Oligopoly — rival keeps similar offer": [12, 20, 8], "Oligopoly — rival offers a lower price": [12, 12, 8]}};
+ function render(prefix){
+  const choice=document.getElementById(prefix+"-choice");
+  const outputs=["price","quantity","revenue","cost","result"].map(key=>document.getElementById(prefix+"-"+key));
+  const note=document.getElementById(prefix+"-feedback");
+  const values=scenarios[prefix][choice.value];
+  if(!values){outputs.forEach(el=>el.textContent="—");note.textContent="Choose a scenario to calculate the outcome.";return;}
+  const [price,qty,unitCost]=values;
+  const revenue=price*qty, cost=unitCost*qty, contribution=revenue-cost;
+  const money=n=>"$"+n.toFixed(2);
+  [money(price),String(qty),money(revenue),money(cost),money(contribution)].forEach((v,i)=>outputs[i].textContent=v);
+  note.textContent="At "+money(price)+" per unit and "+qty+" projected units sold, contribution before fixed and other costs is "+money(contribution)+".";
+ }
+ function refresh(){Object.keys(scenarios).forEach(render);}
+ Object.keys(scenarios).forEach(prefix=>{
+  const choice=document.getElementById(prefix+"-choice");
+  choice.addEventListener("input",()=>render(prefix));
+  choice.addEventListener("change",()=>render(prefix));
+ });
+ // Run after all shared-engine DOMContentLoaded handlers restore saved responses.
+ setTimeout(()=>{
+  refresh();
+  for(const id of ["reset-lesson","finish-lesson"]){
+   document.getElementById(id)?.addEventListener("click",()=>setTimeout(refresh,0));
+  }
+ },0);
+});
+</script></body></html>
